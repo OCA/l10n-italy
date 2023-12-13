@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2021-11-19 16:10+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -101,6 +102,12 @@ msgid "Database Data"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/wizards/wizard_import_fatturapa.py:0
+#, python-format
+msgid "Define a sale journal for this company: '%s' (id: %d)."
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__description
 msgid "Description"
 msgstr ""
@@ -110,6 +117,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__display_name
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_in__display_name
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_out__display_name
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_wizard_import_fatturapa__display_name
 msgid "Display Name"
 msgstr "Nome visualizzato"
 
@@ -126,21 +134,11 @@ msgid "E-bill ZIP import"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_in
-msgid "E-bill import file"
-msgstr "File importato e-fattura"
-
-#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_bank_statement_line__attachment_out_import_zip_id
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_move__attachment_out_import_zip_id
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_payment__attachment_out_import_zip_id
 msgid "E-bills ZIP import"
 msgstr ""
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_out
-msgid "E-invoice Export File"
-msgstr "File esportato e-fattura"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_bank_statement_line__attachment_in_import_zip_id
@@ -150,8 +148,20 @@ msgid "E-invoices ZIP import"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
+#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_in
+#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_out
+msgid "Electronic Invoice"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__messages
 msgid "Error Messages"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/wizards/wizard_import_fatturapa.py:0
+#, python-format
+msgid "File %s is linked to invoices yet."
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
@@ -194,6 +204,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__id
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_in__id
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_out__id
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_wizard_import_fatturapa__id
 msgid "ID"
 msgstr ""
 
@@ -215,7 +226,6 @@ msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_has_error
-#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
@@ -232,6 +242,11 @@ msgstr ""
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__image_width
 msgid "Image Width"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_wizard_import_fatturapa
+msgid "Import E-bill"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
@@ -296,10 +311,16 @@ msgid "Journal Entry"
 msgstr "Registrazione contabile"
 
 #. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__key
+msgid "Key"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_move____last_update
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip____last_update
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_in____last_update
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_out____last_update
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_wizard_import_fatturapa____last_update
 msgid "Last Modified on"
 msgstr "Ultima modifica il"
 
@@ -395,11 +416,6 @@ msgid "Out invoices"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__ftpa_preview_link
-msgid "Preview link"
-msgstr ""
-
-#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_field
 msgid "Resource Field"
 msgstr ""
@@ -425,11 +441,6 @@ msgid "Responsible User"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_has_sms_error
-msgid "SMS Delivery error"
-msgstr ""
-
-#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__state
 msgid "State"
 msgstr ""
@@ -449,6 +460,13 @@ msgid "Stored Filename"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__key
+msgid ""
+"Technical field used to resolve multiple attachments in a multi-website "
+"environment."
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_model
 msgid "The database object this attachment will be attached to."
 msgstr ""
@@ -456,6 +474,11 @@ msgstr ""
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_id
 msgid "The record id this is attached to."
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__theme_template_id
+msgid "Theme Template"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
@@ -484,8 +507,18 @@ msgid "Url"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__website_id
+msgid "Website"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__website_message_ids
 msgid "Website Messages"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__website_url
+msgid "Website URL"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
@@ -514,11 +547,6 @@ msgid "XML Out Count"
 msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_tree
-msgid "Xml Attachment"
-msgstr ""
-
-#. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__type
 msgid ""
 "You can either upload a file from your computer or copy/paste an internet "
@@ -527,6 +555,11 @@ msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.view_fatturapa_in_attachment_form_zip_import
-#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.view_fatturapa_out_attachment_form_zip_import
 msgid "ZIP import"
 msgstr ""
+
+#~ msgid "E-bill import file"
+#~ msgstr "File importato e-fattura"
+
+#~ msgid "E-invoice Export File"
+#~ msgstr "File esportato e-fattura"
