@@ -304,7 +304,7 @@ class Report(models.TransientModel):
                 "to date %(to_date)s",
                 to_date=format_date(self, "date", "%d-%m-%Y"),
             )
-        self.report_name = report_name.strip()
+        self.report_name = report_name.strip() if report_name else ""
 
     def sort_assets(self, assets):
         sortable_assets = assets.filtered(self.asset_order_fname)
