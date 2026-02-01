@@ -2,6 +2,7 @@
 #  Copyright 2025 Simone Rubino
 #  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo.fields import Command
 from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -22,8 +23,9 @@ class TestSaleOrder(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.partner = cls.env.ref("base.res_partner_1")
-        cls.product = cls.env.ref("product.product_product_16")
+        group_sale_salesman = cls.env.ref("sales_team.group_sale_salesman")
+        cls.env.user.write({"group_ids": [Command.link(group_sale_salesman.id)]})
+
         cls.sale_order = _init_sale_order(cls.env, cls.partner, cls.product)
 
     def _get_selection_context(self, record):
