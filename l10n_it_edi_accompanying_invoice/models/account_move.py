@@ -31,13 +31,15 @@ class AccountMove(models.Model):
             # Need a common UoM to show in the e-invoice:
             # use the smallest one
             # and convert the other weight
-            if gross_weight_uom.factor > net_weight_uom.factor:
+            if gross_weight_uom.factor < net_weight_uom.factor:
                 common_uom = gross_weight_uom
-                net_weight = net_weight_uom._compute_quantity(net_weight, common_uom)
+                net_weight = net_weight_uom._compute_quantity(
+                    net_weight, common_uom, rounding_method="HALF-UP"
+                )
             else:
                 common_uom = net_weight_uom
                 gross_weight = gross_weight_uom._compute_quantity(
-                    gross_weight, common_uom
+                    gross_weight, common_uom, rounding_method="HALF-UP"
                 )
         else:
             common_uom = gross_weight_uom if gross_weight else net_weight_uom
