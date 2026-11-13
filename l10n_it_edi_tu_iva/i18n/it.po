@@ -1,0 +1,54 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_it_edi_tu_iva
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 09:33+0000\n"
+"PO-Revision-Date: 2026-12-09 09:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model,name:l10n_it_edi_tu_iva.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Modello piano dei conti"
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model,name:l10n_it_edi_tu_iva.model_account_move
+msgid "Journal Entry"
+msgstr "Registrazione contabile"
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model.fields,field_description:l10n_it_edi_tu_iva.field_account_tax__l10n_it_law_reference_until_2026
+msgid "Law Reference until 2026"
+msgstr "Riferimento normativo fino al 2026"
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model.fields,help:l10n_it_edi_tu_iva.field_account_tax__l10n_it_law_reference_until_2026
+msgid ""
+"Reference cited by the documents dated before the Testo Unico IVA applies. It"
+" is filled from the law reference of the tax, once: a wording already stored"
+" here is kept."
+msgstr ""
+"Riferimento citato dai documenti datati prima dell'applicazione del Testo "
+"Unico IVA. Viene compilato dal riferimento normativo dell'imposta, una volta "
+"sola: una dicitura già presente viene mantenuta."
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model.fields,field_description:l10n_it_edi_tu_iva.field_account_bank_statement_line__l10n_it_tu_iva_note
+#: model:ir.model.fields,field_description:l10n_it_edi_tu_iva.field_account_move__l10n_it_tu_iva_note
+msgid "TU IVA note"
+msgstr "Nota TU IVA"
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model,name:l10n_it_edi_tu_iva.model_account_tax
+msgid "Tax"
+msgstr "Imposta"
