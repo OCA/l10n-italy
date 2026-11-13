@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Odoo Community Association (OCA)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="report_invoice_document"
+        inherit_id="account.report_invoice_document"
+        priority="20"
+    >
+        <xpath
+            expr="//p[@name='note']//span[@t-field='o.fiscal_position_id.note']"
+            position="attributes"
+        >
+            <attribute name="t-field">o.l10n_it_tu_iva_note</attribute>
+        </xpath>
+    </template>
+</odoo>
