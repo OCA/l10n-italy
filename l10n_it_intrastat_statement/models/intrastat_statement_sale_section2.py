@@ -52,6 +52,17 @@ class IntrastatStatementSaleSection2(models.Model):
         # Period Ref
         ref_period = statement_id._get_period_ref()
 
+        if inv_intra_line.invoice_id.reversed_entry_id:
+            ref_period = {
+                "month": inv_intra_line.invoice_id.reversed_entry_id.date.month,
+                "quarterly": (
+                    inv_intra_line.invoice_id.reversed_entry_id.date.month - 1
+                )
+                // 3
+                + 1,
+                "year_id": inv_intra_line.invoice_id.reversed_entry_id.date.year,
+            }
+
         # Sign variation
         sign_variation = False
         if inv_intra_line.invoice_id.move_type == "out_refund":
