@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-l10n-italy"
-version = "18.0.20261130.0"
+version = "18.0.20261130.1"
 dependencies = [
     "odoo-addon-l10n_it_abicab==18.0.*",
     "odoo-addon-l10n_it_accompanying_invoice==18.0.*",
@@ -32,6 +32,7 @@ dependencies = [
     "odoo-addon-l10n_it_financial_statement_eu==18.0.*",
     "odoo-addon-l10n_it_financial_statements_report==18.0.*",
     "odoo-addon-l10n_it_fiscalcode_sale==18.0.*",
+    "odoo-addon-l10n_it_hr_payroll_document==18.0.*",
     "odoo-addon-l10n_it_intrastat==18.0.*",
     "odoo-addon-l10n_it_intrastat_statement==18.0.*",
     "odoo-addon-l10n_it_location_nuts==18.0.*",
