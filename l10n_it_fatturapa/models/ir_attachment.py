@@ -144,7 +144,7 @@ class FatturaPAAttachment(models.Model):
             raise UserError(_("Invalid xml %s.") % e.args) from e
 
     @api.model
-    def get_fattura_elettronica_preview(self, attachment):
+    def get_fattura_elettronica_preview(self, attachment, preview_style=None):
         xml_string = self.get_xml_string(attachment)
         xml_file = BytesIO(xml_string)
         recovering_parser = ET.XMLParser(recover=True)
@@ -159,7 +159,10 @@ class FatturaPAAttachment(models.Model):
         if root_tag == "FatturaElettronicaSemplificata":
             preview_style = company.fatturapa_simple_preview_style
         elif root_tag == "FatturaElettronica":
-            preview_style = company.fatturapa_preview_style
+            if not preview_style and attachment.res_model and attachment.res_id:
+                linked_record = self.env[attachment.res_model].browse(attachment.res_id)
+                preview_style = getattr(linked_record, "fatturapa_preview_style", False)
+            preview_style = preview_style or company.fatturapa_preview_style
         else:
             raise ValidationError(_("Unexpected root element: %s", root_tag))
 
