@@ -77,6 +77,7 @@
                     <group>
                         <field name="has_pdf_invoice_print" />
                         <field name="invoice_partner_id" />
+                        <field name="fatturapa_preview_style" />
                     </group>
                     <group string="Invoices" colspan="2">
                         <separator string="Invoices" />
