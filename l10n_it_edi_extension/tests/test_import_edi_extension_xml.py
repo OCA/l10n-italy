@@ -142,6 +142,34 @@ class TestFatturaPAXMLValidation(Common):
         self.assertEqual(move.l10n_it_edi_stabile_organizzazione_comune, "Parma")
         self.assertEqual(move.l10n_it_edi_stabile_organizzazione_provincia, "PR")
         self.assertEqual(move.l10n_it_edi_stabile_organizzazione_nazione, "IT")
+        self.assertEqual(move.partner_id.name, "Test Seller Company SA")
+        self.assertEqual(move.partner_id.street, "Viale Tunisia 17")
+        self.assertEqual(move.partner_id.zip, "43121")
+        self.assertEqual(move.partner_id.city, "Parma")
+        self.assertEqual(move.partner_id.state_id.code, "PR")
+        self.assertEqual(move.partner_id.country_id.code, "IT")
+        self.assertEqual(move.partner_id.vat, "IT99490540210")
+
+    def test_06_xml_import_stabile_organizzazione_existing_partner(self):
+        partner = self.env["res.partner"].create(
+            {
+                "name": "Test Seller Company SA",
+                "is_company": True,
+                "vat": "IT99490540210",
+                "country_id": self.env.ref("base.ad").id,
+                "street": "10 Estero Road",
+                "zip": "00000",
+                "city": "Test City",
+            }
+        )
+        move = self._edi_import_invoice("IT99490540210_EESO5.xml")
+        move._extend_with_attachments(move.l10n_it_edi_attachment_id, new=True)
+        self.assertEqual(move.partner_id, partner)
+        # Core does not rewrite the address of an existing partner, so the
+        # province of the imported address is not written either
+        self.assertEqual(move.partner_id.country_id.code, "AD")
+        self.assertEqual(move.partner_id.street, "10 Estero Road")
+        self.assertFalse(move.partner_id.state_id)
 
     def test_import_zip(self):
         zip_name = "xml_import.zip"

@@ -537,6 +537,11 @@ visualizzato un messaggio:<ul>
 </li>
 <li>I dati del partner possono essere aggiornati per corrispondere a
 quelli nella fattura elettronica.</li>
+<li>Se il documento riporta <tt class="docutils literal">&lt;StabileOrganizzazione&gt;</tt>, l’indirizzo
+della stabile organizzazione, che per lo SdI rappresenta la
+controparte, viene importato come indirizzo della controparte
+(fornitore o cliente) creata dall’importazione; la partita IVA
+resta quella di <tt class="docutils literal">&lt;IdFiscaleIVA&gt;</tt>.</li>
 </ul>
 </li>
 <li>Aggiunge di un wizard per calcolare i codici fiscali</li>
@@ -713,6 +718,11 @@ than the amount in the XML a message is shown in the bill:<ul>
 </ul>
 </li>
 <li>Partner’s data can be updated to match the data in the e-bill</li>
+<li>When the document declares a <tt class="docutils literal">&lt;StabileOrganizzazione&gt;</tt>, the
+address of the permanent establishment, i.e. the counterpart for
+the SdI, is imported as the address of the counterpart (supplier or
+customer) created by the import; the VAT number stays the one in
+<tt class="docutils literal">&lt;IdFiscaleIVA&gt;</tt>.</li>
 </ul>
 </li>
 <li>Adds a wizard to calculate fiscal codes</li>

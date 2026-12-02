@@ -81,6 +81,8 @@ Le funzionalità principali incluse sono:
 
     - I dati del partner possono essere aggiornati per corrispondere a quelli nella fattura elettronica.
 
+    - Se il documento riporta `<StabileOrganizzazione>`, l'indirizzo della stabile organizzazione, che per lo SdI rappresenta la controparte, viene importato come indirizzo della controparte (fornitore o cliente) creata dall'importazione; la partita IVA resta quella di `<IdFiscaleIVA>`.
+
 4. Aggiunge di un wizard per calcolare i codici fiscali
 
 5. Invio massivo delle autofatture allo SdI:
@@ -176,6 +178,8 @@ The main features included are:
       - total including VAT
 
     - Partner's data can be updated to match the data in the e-bill
+
+    - When the document declares a `<StabileOrganizzazione>`, the address of the permanent establishment, i.e. the counterpart for the SdI, is imported as the address of the counterpart (supplier or customer) created by the import; the VAT number stays the one in `<IdFiscaleIVA>`.
 
 4. Adds a wizard to calculate fiscal codes
 

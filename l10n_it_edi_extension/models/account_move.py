@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 import logging
+import string
 
 from odoo import api, fields, models, osv
 from odoo.exceptions import UserError
@@ -583,6 +584,11 @@ class AccountMoveInherit(models.Model):
         register data, firstname/lastname split).
         """
         vals = self._l10n_it_edi_extension_prepare_partner_values(xml_tree, role)
+        if vals.get("state_id") and partner.country_id.id != vals.get("country_id"):
+            # The province belongs to the imported address, that core does not
+            # rewrite on an existing partner: keep the partner consistent with
+            # the country it already has
+            vals.pop("state_id")
         for field_name in self._l10n_it_edi_extension_core_partner_fields():
             vals.pop(field_name, None)
         if vals:
@@ -874,31 +880,119 @@ class AccountMoveInherit(models.Model):
             ),
         )
 
-    def _l10n_it_edi_extend_partner_info(self, partner_role, partner_info):
-        if partner_role == "buyer":
-            partner_info_xpath = "//CessionarioCommittente"
-        elif partner_role == "seller":
-            partner_info_xpath = "//CedentePrestatore"
-        elif partner_role == "tax_representative":
-            partner_info_xpath = "//RappresentanteFiscale"
-        else:
-            raise UserError(
-                self.env._(
-                    "Role %(role)s is not supported for partner creation/update",
-                    role=partner_role,
-                )
+    def _l10n_it_edi_extension_get_stabile_organizzazione(self, node):
+        """Return the permanent establishment node of the counterpart ``node``.
+
+        A counterpart with a permanent establishment in Italy is represented by
+        the establishment in the SdI, and its VAT number is the Italian one of
+        the establishment: import it only when the VAT country matches, so that
+        country, VAT and address describe the same subject. Otherwise the legal
+        seat is kept.
+        """
+        elements_stabile_organizzazione = node.xpath("./StabileOrganizzazione[Nazione]")
+        if not elements_stabile_organizzazione:
+            return None
+        vat_country = get_text(node, "./DatiAnagrafici/IdFiscaleIVA/IdPaese")
+        element_stabile_organizzazione = elements_stabile_organizzazione[0]
+        if (
+            get_text(element_stabile_organizzazione, "./Nazione").upper()
+            != vat_country.upper()
+        ):
+            return None
+        return element_stabile_organizzazione
+
+    def _l10n_it_edi_get_partner_info(self, node, is_simplified=False):
+        """Import the address of the permanent establishment, when declared.
+
+        Core imports the address of `Sede` (the legal seat), that can be
+        abroad, together with the VAT country taken from `IdFiscaleIVA`; the
+        counterpart of a document with a permanent establishment in Italy is
+        the establishment, so import its address instead. VAT number and
+        country are left as core computes them.
+        """
+        partner_info = super()._l10n_it_edi_get_partner_info(
+            node, is_simplified=is_simplified
+        )
+        if is_simplified:
+            return partner_info
+        element_stabile_organizzazione = (
+            self._l10n_it_edi_extension_get_stabile_organizzazione(node)
+        )
+        if element_stabile_organizzazione is None:
+            return partner_info
+        address = " ".join(
+            filter(
+                None,
+                (
+                    get_text(element_stabile_organizzazione, "./Indirizzo"),
+                    get_text(element_stabile_organizzazione, "./NumeroCivico"),
+                ),
             )
+        )
+        partner_info.update(
+            {
+                "street": string.capwords(address) or False,
+                "city": string.capwords(
+                    get_text(element_stabile_organizzazione, "./Comune")
+                )
+                or False,
+                "zip_code": get_text(element_stabile_organizzazione, "./CAP") or False,
+            }
+        )
+        return partner_info
+
+    def _l10n_it_edi_extension_get_partner_section_xpath(self, partner_role):
+        if partner_role == "buyer":
+            return "//CessionarioCommittente"
+        if partner_role == "seller":
+            return "//CedentePrestatore"
+        if partner_role == "tax_representative":
+            return "//RappresentanteFiscale"
+        raise UserError(
+            self.env._(
+                "Role %(role)s is not supported for partner creation/update",
+                role=partner_role,
+            )
+        )
+
+    def _l10n_it_edi_extension_get_address_paths(self, tree, partner_role):
+        """Return the value xpaths of the address imported for ``partner_role``.
+
+        See `_l10n_it_edi_get_partner_info` for the address the partner gets:
+        the establishment one when the document identifies the counterpart
+        through it, the legal seat one otherwise.
+        """
+        section_xpath = self._l10n_it_edi_extension_get_partner_section_xpath(
+            partner_role
+        )
+        address_xpath = f"{section_xpath}/Sede"
+        sections = tree.xpath(section_xpath)
+        if sections and (
+            self._l10n_it_edi_extension_get_stabile_organizzazione(sections[0])
+            is not None
+        ):
+            address_xpath = f"{section_xpath}/StabileOrganizzazione"
+        return {
+            "city_xpath": f"{address_xpath}/Comune",
+            "state_xpath": f"{address_xpath}/Provincia",
+            "street_number_xpath": f"{address_xpath}/NumeroCivico",
+            "street_xpath": f"{address_xpath}/Indirizzo",
+            "zip_xpath": f"{address_xpath}/CAP",
+        }
+
+    def _l10n_it_edi_extend_partner_info(self, partner_role, partner_info):
+        partner_info_xpath = self._l10n_it_edi_extension_get_partner_section_xpath(
+            partner_role
+        )
 
         partner_anagrafica_xpath = f"{partner_info_xpath}//DatiAnagrafici"
-        partner_sede_xpath = f"{partner_info_xpath}//Sede"
         partner_vat_xpath = f"{partner_anagrafica_xpath}//IdFiscaleIVA"
         partner_contact_xpath = f"{partner_info_xpath}//Contatti"
 
         partner_info.update(
             {
-                "city_xpath": f"{partner_sede_xpath}//Comune",
                 "codice_fiscale_xpath": f"{partner_anagrafica_xpath}//CodiceFiscale",
-                "country_code_xpath": f"{partner_info_xpath}//IdPaese",
+                "country_code_xpath": f"{partner_vat_xpath}/IdPaese",
                 "email_xpath": f"{partner_contact_xpath}//Email",
                 "eori_code_xpath": f"{partner_anagrafica_xpath}//CodEORI",
                 "first_name_xpath": f"{partner_anagrafica_xpath}//Nome",
@@ -913,11 +1007,7 @@ class AccountMoveInherit(models.Model):
                 ),
                 "register_state_xpath": f"{partner_anagrafica_xpath}//ProvinciaAlbo",
                 "register_xpath": f"{partner_anagrafica_xpath}//AlboProfessionale",
-                "state_xpath": f"{partner_sede_xpath}//Provincia",
-                "street_number_xpath": f"{partner_sede_xpath}//NumeroCivico",
-                "street_xpath": f"{partner_sede_xpath}//Indirizzo",
-                "vat_xpath": f"{partner_vat_xpath}//IdCodice",
-                "zip_xpath": f"{partner_sede_xpath}//CAP",
+                "vat_xpath": f"{partner_vat_xpath}/IdCodice",
             }
         )
 
@@ -931,10 +1021,11 @@ class AccountMoveInherit(models.Model):
     def _l10n_it_edi_extension_get_partner_info_by_role(self, tree, role):
         if role in ("buyer", "seller"):
             buyer_seller_info = self._l10n_it_buyer_seller_info()
-            partner_info = buyer_seller_info[role]
+            partner_info = dict(buyer_seller_info[role])
         else:
             partner_info = dict()
             self._l10n_it_edi_extend_partner_info(role, partner_info)
+        partner_info.update(self._l10n_it_edi_extension_get_address_paths(tree, role))
         return partner_info
 
     def _l10n_it_edi_extension_prepare_partner_values(self, tree, role):
