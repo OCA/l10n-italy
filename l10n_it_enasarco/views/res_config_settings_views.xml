@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LorenzoC0, Innovyou
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.enasarco</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block id="default_accounts" position="after">
+                <block title="Enasarco" id="enasarco_settings">
+                    <setting
+                        string="Journal Entries"
+                        help="Draft entries of the company share of the confirmed contributions and FIRR"
+                    >
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label
+                                    for="enasarco_journal_id"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="enasarco_journal_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="enasarco_expense_account_id"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="enasarco_expense_account_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="enasarco_payable_account_id"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="enasarco_payable_account_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="enasarco_firr_expense_account_id"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="enasarco_firr_expense_account_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="enasarco_firr_payable_account_id"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="enasarco_firr_payable_account_id" />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>
