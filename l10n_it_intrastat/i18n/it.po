@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 12.0+e-20191007\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-09-16 15:53+0000\n"
-"PO-Revision-Date: 2026-09-21 20:06+0000\n"
+"PO-Revision-Date: 2026-12-02 16:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: \n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_it_intrastat
 #: model:report.intrastat.code,description:l10n_it_intrastat.intrastat_category_2014_33074100
@@ -40111,7 +40111,7 @@ msgstr "Vetri riuniti in vetrate (escl. > 100 anni di età)"
 msgid "Leaf-springs and leaves therefor, of iron or steel (excl. hot-worked)"
 msgstr ""
 "Molle e foglie di molle, di ferro o di acciaio (escl. quelle formate a "
-"caldo, molle per orologi, nonchè ammortizzatori e molle per aste rotanti e "
+"caldo, molle per orologi, nonché ammortizzatori e molle per aste rotanti e "
 "di torsione della sezione XVII)"
 
 #. module: l10n_it_intrastat
@@ -40121,7 +40121,7 @@ msgid ""
 "laminated)"
 msgstr ""
 "Molle e foglie di molle, di ferro o di acciaio, formate a caldo (escl. molle "
-"paraboliche e loro foglie, molle per orologi, nonchè ammortizzatori e molle "
+"paraboliche e loro foglie, molle per orologi, nonché ammortizzatori e molle "
 "per aste rotanti e di torsione della sezione XVII)"
 
 #. module: l10n_it_intrastat
@@ -65242,7 +65242,7 @@ msgstr ""
 "unicamente con una fonte di energia esterna, incl. quelli che possono anche "
 "ricevere la radiotelefonia e la radiotelegrafia, combinati con un "
 "apparecchio per la registrazione o la riproduzione del suono (escl. con "
-"sistema di lettura mediante fascio laser nonchè a cassette, con sistema di "
+"sistema di lettura mediante fascio laser nonché a cassette, con sistema di "
 "lettura analogico-numerico (digitale))"
 
 #. module: l10n_it_intrastat
@@ -65287,8 +65287,8 @@ msgstr ""
 "autoveicoli, che possono funzionare unicamente con una fonte di energia "
 "esterna, incl. quelli che possono anche ricevere la radiotelefonia e la "
 "radiotelegrafia, combinati con un apparecchio per la registrazione o la "
-"riproduzione del suono (escl. con sistema di lettrua mediante fascio laser, "
-"con sistema numerico RDS (radio-data-system) nonchè a cassette, con sistema "
+"riproduzione del suono (escl. con sistema di lettura mediante fascio laser, "
+"con sistema numerico RDS (radio-data-system) nonché a cassette, con sistema "
 "di lettura analogico-numerico (digitale))"
 
 #. module: l10n_it_intrastat
@@ -75833,10 +75833,11 @@ msgid ""
 "watch springs, springs for sticks and handles of umbrellas or parasols, and "
 "shock absorbers and torque rod or torsion bar springs of Section 17)"
 msgstr ""
-"Molle e foglie di molle, di ferro o di acciaio (escl. molle a spirale piana, "
-"molle a disco, molle ad elica, molle a balestra e loro foglie, molle per "
-"orologi, rosette elastiche, rondelle elastiche, nonchè ammortizzatori e "
-"molle per aste rotanti e di torsione della sezione XVII)"
+"Molle e foglie per molle, di ferro o di acciaio (escl. molle a dischi, molle "
+"piatte a spirale, molle elicoidali, molle a balestra e relative foglie, "
+"molle per orologi, molle per bastoni e manici di ombrelli o ombrelloni, "
+"nonché ammortizzatori e molle a barra di torsione o a barra di torsione "
+"della sezione 17)"
 
 #. module: l10n_it_intrastat
 #: model:report.intrastat.code,description:l10n_it_intrastat.intrastat_category_2014_91141000
@@ -86489,7 +86490,7 @@ msgid ""
 "Video camera recorders able to record television programmes and sound and "
 "images taken by the television camera"
 msgstr ""
-"VIdeocamere che permettono di registrare programmi televisivi, suoni e "
+"Videocamere che permettono di registrare programmi televisivi, suoni e "
 "immagini prese dalla telecamera"
 
 #. module: l10n_it_intrastat
@@ -94757,7 +94758,13 @@ msgid ""
 "layers of parallel textile yarns superimposed on each other at acute or "
 "right angles, the layers being bonded at the intersections of the yarns by "
 "an adhesive or by thermal bonding"
-msgstr "Tessuti previsti nella nota 9 della sezione XI"
+msgstr ""
+"Tessuti ottenuti da filati di filamenti sintetici, compresi i monofilamenti "
+"di titolo pari o superiore a 67 decitex e con una dimensione della sezione "
+"trasversale pari o inferiore a 1 mm, costituiti da strati di filati tessili "
+"paralleli sovrapposti gli uni agli altri ad angoli acuti o retti, con gli "
+"strati uniti in corrispondenza dei punti di intersezione dei filati mediante "
+"un adesivo o per termofissaggio"
 
 #. module: l10n_it_intrastat
 #: model:report.intrastat.code,description:l10n_it_intrastat.intrastat_category_2014_54082290
