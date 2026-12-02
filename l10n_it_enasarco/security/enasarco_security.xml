@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LorenzoC0, Innovyou
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="rule_enasarco_contribution_multi_company" model="ir.rule">
+        <field name="name">Enasarco contribution multi company rule</field>
+        <field name="model_id" ref="model_enasarco_contribution" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

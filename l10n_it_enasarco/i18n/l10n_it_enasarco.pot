@@ -1,0 +1,681 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_it_enasarco
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 15:10+0000\n"
+"PO-Revision-Date: 2026-11-25 15:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_parameter_form
+msgid "Above Limit 2 Rate (%)"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_contribution__minimum_amount
+msgid ""
+"Added by the company to reach the minimum contribution; negative when the "
+"integration of a previous quarter is recovered."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__agent_id
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_search
+msgid "Agent"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__agent_amount
+msgid "Agent Share"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__agent_ids
+msgid "Agents"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_account_tax__enasarco_bracket_from
+msgid "Bracket From"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_account_tax__enasarco_bracket_to
+msgid "Bracket To"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_compute_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_tax_form_enasarco
+msgid "Capital Companies"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__res_partner__enasarco_type__capital
+msgid "Capital Company"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_account_tax__enasarco_bracket_to
+msgid ""
+"Capital companies: yearly commissions where the bracket ends. Leave it empty"
+" for the last bracket."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_account_tax__enasarco_bracket_from
+msgid ""
+"Capital companies: yearly commissions where the bracket starts, e.g. "
+"13,000,000 for the bracket from 13,000,000.01. Leave both bracket limits "
+"empty for individuals and partnerships."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_account_tax__enasarco_limit_ids
+msgid "Ceilings and Minimums"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__base_amount
+msgid "Commissions"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_contribution__base_amount
+msgid "Commissions matured in the period, from the agent settlements."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__company_amount
+msgid "Company Share"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_company__enasarco_expense_account_id
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_config_settings__enasarco_expense_account_id
+msgid ""
+"Company share of the quarterly contributions, minimum adjustment included."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_compute_form
+msgid "Compute"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.actions.act_window,name:l10n_it_enasarco.action_enasarco_contribution_compute
+#: model:ir.ui.menu,name:l10n_it_enasarco.menu_enasarco_contribution_compute
+msgid "Compute Contributions"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_enasarco_contribution_compute
+msgid "Compute Enasarco Contributions"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_partner__enasarco_firr
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_users__enasarco_firr
+msgid "Compute the yearly FIRR of the agent."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_form
+msgid "Confirm"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Confirm the previous quarters of %s first."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution__state__confirmed
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_search
+msgid "Confirmed"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_compute_form
+msgid ""
+"Confirmed contributions are kept. Computing a quarter also\n"
+"                    recomputes the previous draft quarters of the year."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Confirmed contributions cannot be deleted."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_contribution__company_amount
+msgid "Contribution borne by the company, minimum adjustment included."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_account_tax__enasarco_company_rate
+msgid ""
+"Contribution borne by the company, negative like the tax amount, which is "
+"the share withheld from the agent."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_contribution__agent_amount
+msgid "Contribution withheld from the agent."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__create_uid
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__create_uid
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__create_uid
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__create_date
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__create_date
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__create_date
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_company__enasarco_payable_account_id
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_config_settings__enasarco_payable_account_id
+msgid ""
+"Debt to Enasarco: set the same account on the Enasarco taxes, so the agent "
+"shares withheld on the bills and the company shares are paid together."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__display_name
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__display_name
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__display_name
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution__state__draft
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_search
+msgid "Draft"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.res_config_settings_view_form
+msgid ""
+"Draft entries of the company share of the confirmed contributions and FIRR"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.ui.menu,name:l10n_it_enasarco.menu_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_tax_form_enasarco
+msgid "Enasarco"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_enasarco_tax_limit
+msgid "Enasarco Ceilings and Minimums"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_account_tax__enasarco_company_rate
+msgid "Enasarco Company Rate (%)"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_enasarco_contribution
+msgid "Enasarco Contribution"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Enasarco Contributions"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_company__enasarco_expense_account_id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_config_settings__enasarco_expense_account_id
+msgid "Enasarco Expense Account"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_company__enasarco_journal_id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_config_settings__enasarco_journal_id
+msgid "Enasarco Journal"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.actions.act_window,name:l10n_it_enasarco.action_enasarco_parameter
+#: model:ir.model,name:l10n_it_enasarco.model_enasarco_parameter
+#: model:ir.ui.menu,name:l10n_it_enasarco.menu_enasarco_parameter
+msgid "Enasarco Parameters"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_company__enasarco_payable_account_id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_config_settings__enasarco_payable_account_id
+msgid "Enasarco Payable Account"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_partner__enasarco_tax_id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_users__enasarco_tax_id
+msgid "Enasarco Tax"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_partner__enasarco_type
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_users__enasarco_type
+msgid "Enasarco Type"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.constraint,message:l10n_it_enasarco.constraint_enasarco_parameter_year_uniq
+msgid "Enasarco parameters already exist for this year."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.actions.act_window,name:l10n_it_enasarco.action_enasarco_contribution_firr
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_partner__enasarco_firr
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_users__enasarco_firr
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution__period__firr
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution_compute__period__firr
+#: model:ir.ui.menu,name:l10n_it_enasarco.menu_enasarco_contribution_firr
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_parameter_form
+msgid "FIRR"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_company__enasarco_firr_expense_account_id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_config_settings__enasarco_firr_expense_account_id
+msgid "FIRR Expense Account"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__firr_multi_limit_1
+msgid "FIRR Multi-firm Limit 1"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__firr_multi_limit_2
+msgid "FIRR Multi-firm Limit 2"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_company__enasarco_firr_payable_account_id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_config_settings__enasarco_firr_payable_account_id
+msgid "FIRR Payable Account"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__firr_rate_1
+msgid "FIRR Rate 1 (%)"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__firr_rate_2
+msgid "FIRR Rate 2 (%)"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__firr_rate_3
+msgid "FIRR Rate 3 (%)"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__firr_single_limit_1
+msgid "FIRR Single-firm Limit 1"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__firr_single_limit_2
+msgid "FIRR Single-firm Limit 2"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_search
+msgid "Group By"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__id
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__res_partner__enasarco_type__individual
+msgid "Individual or Partnership"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_account_tax__enasarco_limit_ids
+msgid "Individuals and partnerships: ceilings and minimums of each year."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_partner__enasarco_tax_id
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_users__enasarco_tax_id
+msgid ""
+"Individuals and partnerships: the tax withholding the agent share on the "
+"bills, with the company rate, the ceilings and the minimums."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.res_config_settings_view_form
+msgid "Journal Entries"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_account_move
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__move_id
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_company__enasarco_journal_id
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_config_settings__enasarco_journal_id
+msgid ""
+"Journal of the entries of the confirmed contributions. Leave empty for not "
+"creating journal entries."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__write_uid
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__write_uid
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__write_uid
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__write_date
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__write_date
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__write_date
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_contribution_compute__agent_ids
+msgid "Leave empty to compute all the Enasarco agents."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_partner__enasarco_type
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_users__enasarco_type
+msgid "Leave empty when the agent is not subject to Enasarco."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_partner__enasarco_date_end
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_users__enasarco_date_end
+msgid "Mandate End"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_partner__enasarco_date_start
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_res_users__enasarco_date_start
+msgid "Mandate Start"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__minimum_amount
+msgid "Minimum Adjustment"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_tax_limit__multi_minimum
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_tax_limit__single_minimum
+msgid "Minimum yearly contribution."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__multi_ceiling
+msgid "Multi-firm Ceiling"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__multi_minimum
+msgid "Multi-firm Minimum"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__period
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__period
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_search
+msgid "Period"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution__period__1
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution_compute__period__1
+msgid "Q1"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution__period__2
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution_compute__period__2
+msgid "Q2"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution__period__3
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution_compute__period__3
+msgid "Q3"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution__period__4
+#: model:ir.model.fields.selection,name:l10n_it_enasarco.selection__enasarco_contribution_compute__period__4
+msgid "Q4"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.actions.act_window,name:l10n_it_enasarco.action_enasarco_contribution_quarter
+#: model:ir.ui.menu,name:l10n_it_enasarco.menu_enasarco_contribution_quarter
+msgid "Quarterly Contributions"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Reset the journal entries of the contributions to draft."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Reset the next quarters of %s to draft first."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Set the Enasarco accounts in the accounting settings."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/account.py:0
+msgid "Set the Enasarco ceilings and minimums of %(year)s on the tax %(tax)s."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Set the Enasarco parameters of %s first."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Set the Enasarco tax of the agent %s."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid "Set the Enasarco taxes of the capital companies."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/enasarco.py:0
+msgid ""
+"Set the withholding reason of the Enasarco agents: Q for single-firm agents,"
+" R for multi-firm agents."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_commission_settlement
+msgid "Settlement"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__settlement_ids
+msgid "Settlements"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__single_ceiling
+msgid "Single-firm Ceiling"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__single_minimum
+msgid "Single-firm Minimum"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__state
+msgid "Status"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model,name:l10n_it_enasarco.model_account_tax
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__tax_id
+msgid "Tax"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_partner__enasarco_date_start
+#: model:ir.model.fields,help:l10n_it_enasarco.field_res_users__enasarco_date_start
+msgid ""
+"The quarters and the months outside the mandate count neither for the "
+"Enasarco minimum nor for the FIRR brackets."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/account.py:0
+msgid "The tax %(tax)s does not fit the Enasarco settings of %(agent)s."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.constraint,message:l10n_it_enasarco.constraint_enasarco_tax_limit_year_uniq
+msgid "The tax already has the ceilings and minimums of this year."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.constraint,message:l10n_it_enasarco.constraint_enasarco_contribution_period_uniq
+msgid "There is already a contribution for this agent and period."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_list
+msgid "Total"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__total_amount
+msgid "Total Due"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/account.py:0
+msgid ""
+"With this bill the %(year)s commissions of %(agent)s go from %(lower)s to "
+"%(upper)s, outside the bracket of the tax %(tax)s."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#. odoo-python
+#: code:addons/l10n_it_enasarco/models/account.py:0
+msgid ""
+"With this bill the %(year)s commissions of %(agent)s subject to Enasarco "
+"reach %(billed)s, above the ceiling of %(ceiling)s: only %(left)s can still "
+"be subject to Enasarco."
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution__year
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_contribution_compute__year
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_parameter__year
+#: model:ir.model.fields,field_description:l10n_it_enasarco.field_enasarco_tax_limit__year
+#: model_terms:ir.ui.view,arch_db:l10n_it_enasarco.view_enasarco_contribution_search
+msgid "Year"
+msgstr ""
+
+#. module: l10n_it_enasarco
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_tax_limit__multi_ceiling
+#: model:ir.model.fields,help:l10n_it_enasarco.field_enasarco_tax_limit__single_ceiling
+msgid "Yearly commissions above which no contribution is due."
+msgstr ""
