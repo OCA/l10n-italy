@@ -376,12 +376,15 @@ class StockDeliveryNote(models.Model):
     ]
 
     @api.depends("name", "partner_id", "partner_ref", "partner_id.display_name")
+    @api.depends_context("tz", "uid")
     def _compute_display_name(self):
         for note in self:
             if not note.name:
                 name = f"{note.partner_id.display_name}"
                 if note.create_date:
-                    create_date = note.create_date.strftime(DATETIME_FORMAT)
+                    create_date = fields.Datetime.context_timestamp(
+                        note, note.create_date
+                    ).strftime(DATETIME_FORMAT)
                     name += f" - {create_date}"
 
             else:
@@ -664,7 +667,7 @@ class StockDeliveryNote(models.Model):
 
             note.state = DOMAIN_DELIVERY_NOTE_STATES[1]
             if not note.date:
-                note.date = datetime.date.today()
+                note.date = fields.Date.context_today(note)
 
             if not note.name:
                 # Avoid duplicates

@@ -1,6 +1,10 @@
 # Copyright 2021 Alex Comba - Agile Business Group
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from datetime import date, datetime
+
+from freezegun import freeze_time
+
 from odoo.exceptions import UserError
 from odoo.fields import Command
 from odoo.tests import Form, new_test_user
@@ -330,3 +334,33 @@ class StockDeliveryNote(StockDeliveryNoteCommon):
         self.assertNotIn(
             picking_backorder.move_ids, delivery_note.mapped("line_ids.move_id")
         )
+
+    def test_dates_in_user_timezone(self):
+        """Draft name and default dates follow the time zone of the user."""
+        delivery_note = self.create_delivery_note()
+        self.env.cr.execute(
+            "UPDATE stock_delivery_note SET create_date = %s WHERE id = %s",
+            (datetime(2026, 12, 1, 23, 30), delivery_note.id),
+        )
+        delivery_note.invalidate_recordset()
+        self.assertTrue(
+            delivery_note.with_context(tz="UTC").display_name.endswith(
+                "01/12/2026 23:30:00"
+            )
+        )
+        self.assertTrue(
+            delivery_note.with_context(tz="Europe/Rome").display_name.endswith(
+                "02/12/2026 00:30:00"
+            )
+        )
+
+        wizard_model = self.env["stock.delivery.note.create.wizard"]
+        with freeze_time("2026-12-01 23:30:00"):
+            self.assertEqual(
+                wizard_model.with_context(tz="UTC")._default_date(),
+                date(2026, 12, 1),
+            )
+            self.assertEqual(
+                wizard_model.with_context(tz="Europe/Rome")._default_date(),
+                date(2026, 12, 2),
+            )
