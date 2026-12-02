@@ -4,12 +4,15 @@
 import base64
 import io
 import logging
+import random
 import re
+import string
 import zipfile
 
 from lxml import etree
 
 from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 from odoo.fields import first
 
 FATTURAPA_IN_REGEX = (
@@ -44,7 +47,7 @@ class SdiChannel(models.Model):
         help="Channels (Pec, Web, Sftp) could be provided by external modules.",
     )
 
-    def send(self, attachment_out_ids):
+    def send(self, attachment_out_ids, send_as_zip=None):
         """
         Send `attachment_out_ids` to SdI.
 
@@ -56,12 +59,64 @@ class SdiChannel(models.Model):
 
         The method will take care of updating the state
         of each Electronic Invoice that has managed to send.
+
+        By default, multiple Electronic Invoices are sent in a single ZIP
+        archive; set `send_as_zip` to force or prevent this behavior.
         """
         self.ensure_one()
-        channel_type = self.channel_type
+        if send_as_zip is None:
+            send_as_zip = self.env.context.get("send_as_zip")
+        if send_as_zip is None:
+            send_as_zip = len(attachment_out_ids) > 1
+        channel = self.with_context(send_as_zip=send_as_zip)
+        channel_type = channel.channel_type
         send_method_name = "send_via_" + channel_type
-        send_method = getattr(self, send_method_name)
+        send_method = getattr(channel, send_method_name)
         return send_method(attachment_out_ids)
+
+    @api.model
+    def _get_sdi_zip_file_name(self):
+        """Get a unique file name for a ZIP archive of Electronic Invoices."""
+        attachment_model = self.env["fatturapa.attachment.out"]
+        ir_attachment_model = self.env["ir.attachment"]
+        vat = attachment_model.get_file_vat()
+        while True:
+            progressive = "".join(
+                random.choice(string.ascii_uppercase + string.digits)
+                for _dummy in range(5)
+            )
+            zip_name = f"{vat}_{progressive}.zip"
+            if not ir_attachment_model.search_count(
+                [("name", "=", zip_name)]
+            ) and not attachment_model.file_name_exists(progressive):
+                return zip_name
+
+    @api.model
+    def _prepare_sdi_zip(self, attachment_out_ids):
+        """Create a ZIP archive containing `attachment_out_ids`."""
+        for attachment in attachment_out_ids:
+            if not attachment.datas or not attachment.name:
+                raise UserError(_("File content and file name are mandatory"))
+
+        zip_content = io.BytesIO()
+        with zipfile.ZipFile(
+            zip_content,
+            mode="w",
+            compression=zipfile.ZIP_DEFLATED,
+        ) as zip_file:
+            for attachment in attachment_out_ids:
+                zip_file.writestr(
+                    attachment.name,
+                    base64.b64decode(attachment.datas),
+                )
+        return self.env["ir.attachment"].create(
+            {
+                "name": self._get_sdi_zip_file_name(),
+                "datas": base64.encodebytes(zip_content.getvalue()),
+                "mimetype": "application/zip",
+                "type": "binary",
+            }
+        )
 
     @api.model
     def _prepare_attachment_in_values(
@@ -225,7 +280,7 @@ class SdiChannel(models.Model):
                 ]
             )
             if len(attachment) > 1:
-                _logger.info("More than 1 out invoice found for incoming" "message")
+                _logger.info("More than 1 out invoice found for incomingmessage")
                 attachment = first(attachment)
         return attachment
 

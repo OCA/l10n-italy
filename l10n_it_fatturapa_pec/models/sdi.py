@@ -129,47 +129,121 @@ class SdiChannel(models.Model):
         if not server:
             raise UserError(_("No incoming PEC server found. Please configure it."))
 
+    def _create_pec_mail_message(
+        self,
+        attachment_out_ids,
+        subject,
+        body,
+        mail_attachments,
+        res_id,
+    ):
+        """Create the message that will be sent through PEC.
+
+        `mail_attachments` are attached to the message,
+        while `attachment_out_ids` are the e-invoices it refers to.
+        """
+        company = attachment_out_ids[0].company_id
+        channel = attachment_out_ids[0].channel_id
+        return self.env["mail.message"].create(
+            {
+                "model": attachment_out_ids._name,
+                "res_id": res_id,
+                "subject": subject,
+                "body": body,
+                "attachment_ids": [(6, 0, mail_attachments.ids)],
+                "email_from": company.email_from_for_fatturaPA,
+                "reply_to": company.email_from_for_fatturaPA,
+                "mail_server_id": channel.pec_server_id.id,
+            }
+        )
+
+    def _create_pec_mail(self, mail_message, company):
+        return self.env["mail.mail"].create(
+            {
+                "mail_message_id": mail_message.id,
+                "body_html": mail_message.body,
+                "email_to": company.email_exchange_system,
+                "headers": {"Return-Path": company.email_from_for_fatturaPA},
+            }
+        )
+
+    def _send_pec_mail(self, mail, attachment_out_ids):
+        """Send `mail` and update `attachment_out_ids` accordingly."""
+        try:
+            mail.send(raise_exception=True)
+            attachment_out_ids.write(
+                {
+                    "state": "sent",
+                    "sending_date": fields.Datetime.now(),
+                    "sending_user": self.env.user.id,
+                }
+            )
+            channel = attachment_out_ids[0].company_id.sdi_channel_id
+            channel.update_after_first_pec_sending()
+        except MailDeliveryException as e:
+            attachment_out_ids.write({"state": "sender_error"})
+            mail.body = str(e)
+        return True
+
+    def _send_via_pec_zip(self, attachment_out_ids):
+        """Send all `attachment_out_ids` in a single ZIP archive."""
+        zip_attachment = self._prepare_sdi_zip(attachment_out_ids)
+        company = attachment_out_ids[0].company_id
+        attachment_names = ", ".join(attachment_out_ids.mapped("name"))
+        body = _(
+            "XML files for FatturaPA %(attachment_names)s sent to Exchange System "
+            "in ZIP archive %(zip_name)s to the email address %(email)s."
+        ) % {
+            "attachment_names": attachment_names,
+            "zip_name": zip_attachment.name,
+            "email": company.email_exchange_system,
+        }
+        mail_message = self._create_pec_mail_message(
+            attachment_out_ids,
+            zip_attachment.name,
+            body,
+            zip_attachment,
+            res_id=attachment_out_ids[0].id,
+        )
+        attachment_out_ids.write(
+            {
+                "sending_mail_message_id": mail_message.id,
+                "sending_zip_id": zip_attachment.id,
+            }
+        )
+        mail = self._create_pec_mail(mail_message, company)
+        return self._send_pec_mail(mail, attachment_out_ids)
+
+    def _send_via_pec_attachments(self, attachment_out_ids):
+        """Send each e-invoice in `attachment_out_ids` in its own PEC message."""
+        for attachment in attachment_out_ids:
+            company = attachment.company_id
+            if not attachment.datas or not attachment.name:
+                raise UserError(_("File content and file name are mandatory"))
+            body = (
+                f"XML file for FatturaPA {attachment.name} sent to Exchange System to "
+                f"the email address {company.email_exchange_system}."
+            )
+            mail_message = self._create_pec_mail_message(
+                attachment,
+                attachment.name,
+                body,
+                attachment.ir_attachment_id,
+                res_id=attachment.id,
+            )
+            attachment.sending_mail_message_id = mail_message
+            attachment.sending_zip_id = False
+            mail = self._create_pec_mail(mail_message, company)
+            self._send_pec_mail(mail, attachment)
+        return True
+
     def send_via_pec(self, attachment_out_ids):
         self._check_fetchmail()
         self.check_first_pec_sending()
-        user = self.env.user
-        for att in attachment_out_ids:
-            company = att.company_id
-            channel_id = att.channel_id
-            if not att.datas or not att.name:
-                raise UserError(_("File content and file name are mandatory"))
-            mail_message = self.env["mail.message"].create(
-                {
-                    "model": att._name,
-                    "res_id": att.id,
-                    "subject": att.name,
-                    "body": "XML file for FatturaPA {} sent to Exchange System to "
-                    "the email address {}.".format(
-                        att.name, company.email_exchange_system
-                    ),
-                    "attachment_ids": [(6, 0, att.ir_attachment_id.ids)],
-                    "email_from": (company.email_from_for_fatturaPA),
-                    "reply_to": (company.email_from_for_fatturaPA),
-                    "mail_server_id": channel_id.pec_server_id.id,
-                }
-            )
-
-            mail = self.env["mail.mail"].create(
-                {
-                    "mail_message_id": mail_message.id,
-                    "body_html": mail_message.body,
-                    "email_to": company.email_exchange_system,
-                    "headers": {"Return-Path": company.email_from_for_fatturaPA},
-                }
-            )
-
-            if mail:
-                try:
-                    mail.send(raise_exception=True)
-                    att.state = "sent"
-                    att.sending_date = fields.Datetime.now()
-                    att.sending_user = user.id
-                    company.sdi_channel_id.update_after_first_pec_sending()
-                except MailDeliveryException as e:
-                    att.state = "sender_error"
-                    mail.body = str(e)
+        send_as_zip = self.env.context.get(
+            "send_as_zip",
+            len(attachment_out_ids) > 1,
+        )
+        if send_as_zip:
+            return self._send_via_pec_zip(attachment_out_ids)
+        return self._send_via_pec_attachments(attachment_out_ids)

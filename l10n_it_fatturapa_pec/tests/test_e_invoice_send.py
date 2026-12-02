@@ -1,6 +1,10 @@
 # Copyright 2018 Simone Rubino - Agile Business Group
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+import base64
+import io
+import zipfile
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
@@ -62,6 +66,90 @@ class TestEInvoiceSend(EInvoiceCommon):
         wiz = self.env["wizard.fatturapa.send_to_sdi"].create({})
         wiz.with_context(active_ids=e_invoice.ids).send_to_sdi()
         self.assertEqual(e_invoice.state, "sent")
+
+    def _get_zip_mails(self):
+        return self.env["mail.mail"].search(
+            [
+                (
+                    "mail_message_id.attachment_ids.mimetype",
+                    "=",
+                    "application/zip",
+                ),
+            ]
+        )
+
+    def _assert_sent_in_zip(self, e_invoices):
+        """Assert that `e_invoices` have been sent in a single ZIP archive."""
+        self.assertEqual(set(e_invoices.mapped("state")), {"sent"})
+        zip_mails = self._get_zip_mails()
+        self.assertEqual(len(zip_mails), 1)
+        zip_attachment = zip_mails.mail_message_id.attachment_ids
+        self.assertEqual(len(zip_attachment), 1)
+        self.assertRegex(zip_attachment.name, r"^IT[0-9]+_[A-Z0-9]{5}\.zip$")
+        self.assertEqual(
+            e_invoices.mapped("sending_mail_message_id"),
+            zip_mails.mail_message_id,
+        )
+        self.assertEqual(e_invoices.mapped("sending_zip_id"), zip_attachment)
+        with zipfile.ZipFile(
+            io.BytesIO(base64.b64decode(zip_attachment.datas))
+        ) as zip_file:
+            self.assertEqual(
+                set(zip_file.namelist()),
+                set(e_invoices.mapped("name")),
+            )
+
+    def test_send_multiple_as_zip(self):
+        """Multiple e-invoices are sent in a single ZIP archive by default."""
+        e_invoices = self._create_e_invoice() | self._create_e_invoice()
+
+        self._create_fetchmail_pec_server()
+        e_invoices.send_to_sdi()
+
+        self._assert_sent_in_zip(e_invoices)
+        found_attachments = self.env["mail.thread"].find_attachment_by_subject(
+            "CONSEGNA: " + e_invoices[0].sending_zip_id.name
+        )
+        self.assertEqual(found_attachments, e_invoices)
+
+    def test_send_single_as_zip(self):
+        """An e-invoice can be explicitly sent in a ZIP archive."""
+        e_invoice = self._create_e_invoice()
+
+        self._create_fetchmail_pec_server()
+        e_invoice.send_to_sdi(send_as_zip=True)
+
+        self._assert_sent_in_zip(e_invoice)
+
+    def test_send_multiple_without_zip(self):
+        """Multiple e-invoices can be sent in separate PEC messages."""
+        e_invoices = self._create_e_invoice() | self._create_e_invoice()
+
+        self._create_fetchmail_pec_server()
+        e_invoices.send_to_sdi(send_as_zip=False)
+
+        self.assertEqual(set(e_invoices.mapped("state")), {"sent"})
+        self.assertFalse(self._get_zip_mails())
+        for e_invoice in e_invoices:
+            self.assertEqual(
+                e_invoice.sending_mail_message_id.attachment_ids,
+                e_invoice.ir_attachment_id,
+            )
+
+    def test_wizard_send_multiple_as_zip(self):
+        """The wizard defaults to sending multiple e-invoices in one ZIP."""
+        e_invoices = self._create_e_invoice() | self._create_e_invoice()
+
+        self._create_fetchmail_pec_server()
+        wiz = (
+            self.env["wizard.fatturapa.send_to_sdi"]
+            .with_context(active_ids=e_invoices.ids)
+            .create({})
+        )
+        self.assertTrue(wiz.send_as_zip)
+        wiz.with_context(active_ids=e_invoices.ids).send_to_sdi()
+
+        self._assert_sent_in_zip(e_invoices)
 
     def test_resend_reset(self):
         """Re-sending e-invoice raises UserError"""
