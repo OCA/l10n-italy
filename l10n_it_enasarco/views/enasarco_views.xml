@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LorenzoC0, Innovyou
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_enasarco_contribution_list" model="ir.ui.view">
+        <field name="name">enasarco.contribution.list</field>
+        <field name="model">enasarco.contribution</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'confirmed'">
+                <field name="agent_id" />
+                <field name="year" options="{'format': false}" />
+                <field name="period" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+                <field name="currency_id" column_invisible="1" />
+                <field name="base_amount" sum="Total" />
+                <field name="agent_amount" sum="Total" />
+                <field name="company_amount" sum="Total" />
+                <field name="minimum_amount" sum="Total" optional="show" />
+                <field name="total_amount" sum="Total" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'confirmed'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_enasarco_contribution_form" model="ir.ui.view">
+        <field name="name">enasarco.contribution.form</field>
+        <field name="model">enasarco.contribution</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                        groups="commission_oca.group_commission_manager"
+                    />
+                    <button
+                        name="action_draft"
+                        type="object"
+                        string="Reset to Draft"
+                        invisible="state != 'confirmed'"
+                        groups="commission_oca.group_commission_manager"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="agent_id" readonly="state == 'confirmed'" />
+                            <field
+                                name="year"
+                                readonly="state == 'confirmed'"
+                                options="{'format': false}"
+                            />
+                            <field name="period" readonly="state == 'confirmed'" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                readonly="state == 'confirmed'"
+                            />
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1" />
+                            <field name="base_amount" readonly="state == 'confirmed'" />
+                            <field
+                                name="agent_amount"
+                                readonly="state == 'confirmed'"
+                            />
+                            <field
+                                name="company_amount"
+                                readonly="state == 'confirmed'"
+                            />
+                            <field
+                                name="minimum_amount"
+                                readonly="state == 'confirmed'"
+                            />
+                            <field
+                                name="total_amount"
+                                readonly="state == 'confirmed'"
+                            />
+                            <field name="move_id" invisible="not move_id" />
+                        </group>
+                    </group>
+                    <field name="settlement_ids">
+                        <list>
+                            <field name="name" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="total" />
+                            <field name="state" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_enasarco_contribution_search" model="ir.ui.view">
+        <field name="name">enasarco.contribution.search</field>
+        <field name="model">enasarco.contribution</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="agent_id" />
+                <field name="year" />
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="confirmed"
+                    string="Confirmed"
+                    domain="[('state', '=', 'confirmed')]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_agent"
+                        string="Agent"
+                        context="{'group_by': 'agent_id'}"
+                    />
+                    <filter
+                        name="group_year"
+                        string="Year"
+                        context="{'group_by': 'year'}"
+                    />
+                    <filter
+                        name="group_period"
+                        string="Period"
+                        context="{'group_by': 'period'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_enasarco_contribution_quarter" model="ir.actions.act_window">
+        <field name="name">Quarterly Contributions</field>
+        <field name="res_model">enasarco.contribution</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('period', '!=', 'firr')]</field>
+    </record>
+
+    <record id="action_enasarco_contribution_firr" model="ir.actions.act_window">
+        <field name="name">FIRR</field>
+        <field name="res_model">enasarco.contribution</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('period', '=', 'firr')]</field>
+        <field name="context">{'default_period': 'firr'}</field>
+    </record>
+
+    <record id="view_enasarco_contribution_compute_form" model="ir.ui.view">
+        <field name="name">enasarco.contribution.compute.form</field>
+        <field name="model">enasarco.contribution.compute</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="year" options="{'format': false}" />
+                        <field name="period" />
+                    </group>
+                    <group>
+                        <field name="agent_ids" widget="many2many_tags" />
+                    </group>
+                </group>
+                <p class="text-muted">
+                    Confirmed contributions are kept. Computing a quarter also
+                    recomputes the previous draft quarters of the year.
+                </p>
+                <footer>
+                    <button
+                        name="action_compute"
+                        type="object"
+                        string="Compute"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_enasarco_contribution_compute" model="ir.actions.act_window">
+        <field name="name">Compute Contributions</field>
+        <field name="res_model">enasarco.contribution.compute</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_enasarco_parameter_list" model="ir.ui.view">
+        <field name="name">enasarco.parameter.list</field>
+        <field name="model">enasarco.parameter</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="year" options="{'format': false}" />
+                <field name="firr_single_limit_1" />
+                <field name="firr_single_limit_2" />
+                <field name="firr_multi_limit_1" />
+                <field name="firr_multi_limit_2" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_enasarco_parameter_form" model="ir.ui.view">
+        <field name="name">enasarco.parameter.form</field>
+        <field name="model">enasarco.parameter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="year" options="{'format': false}" />
+                    </group>
+                    <group string="FIRR">
+                        <group>
+                            <field name="firr_single_limit_1" />
+                            <field name="firr_single_limit_2" />
+                            <field name="firr_multi_limit_1" />
+                            <field name="firr_multi_limit_2" />
+                        </group>
+                        <group>
+                            <field name="firr_rate_1" />
+                            <field name="firr_rate_2" />
+                            <field name="firr_rate_3" string="Above Limit 2 Rate (%)" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_enasarco_parameter" model="ir.actions.act_window">
+        <field name="name">Enasarco Parameters</field>
+        <field name="res_model">enasarco.parameter</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_enasarco"
+        name="Enasarco"
+        parent="commission_oca.menu_commission"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_enasarco_contribution_quarter"
+        parent="menu_enasarco"
+        action="action_enasarco_contribution_quarter"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_enasarco_contribution_firr"
+        parent="menu_enasarco"
+        action="action_enasarco_contribution_firr"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_enasarco_contribution_compute"
+        parent="menu_enasarco"
+        action="action_enasarco_contribution_compute"
+        groups="commission_oca.group_commission_manager"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_enasarco_parameter"
+        parent="commission_oca.menu_commission_management"
+        action="action_enasarco_parameter"
+        sequence="50"
+    />
+</odoo>
