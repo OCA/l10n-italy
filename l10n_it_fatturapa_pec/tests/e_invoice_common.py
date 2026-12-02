@@ -80,7 +80,6 @@ class EInvoiceCommon(FatturaPACommon):
         }
         return self.invoice_model.create(
             dict(
-                name="Test Invoice",
                 invoice_line_ids=[(0, 0, invoice_line_data)],
                 partner_id=self.partner.id,
                 move_type="out_invoice",

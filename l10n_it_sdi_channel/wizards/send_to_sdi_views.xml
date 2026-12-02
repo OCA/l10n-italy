@@ -15,6 +15,15 @@
                             colspan="2"
                             string="Selected files will be sent to the Exchange System"
                         />
+                        <field name="send_as_zip" />
+                        <div
+                            colspan="2"
+                            class="text-muted"
+                            attrs="{'invisible':[('send_as_zip', '=', False)]}"
+                        >
+                            All the selected files will be sent in a single ZIP
+                            archive, using a single email.
+                        </div>
                     </group>
                 </sheet>
                 <footer>
