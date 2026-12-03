@@ -364,3 +364,44 @@ class StockDeliveryNote(StockDeliveryNoteCommon):
                 wizard_model.with_context(tz="Europe/Rome")._default_date(),
                 date(2026, 12, 2),
             )
+
+    def test_confirm_date_in_user_timezone(self):
+        """Confirming a note without date uses the date in the user time zone."""
+        note_utc = self.create_delivery_note()
+        note_rome = self.create_delivery_note()
+        with freeze_time("2026-12-01 23:30:00"):
+            note_utc.with_context(tz="UTC")._action_confirm()
+            note_rome.with_context(tz="Europe/Rome")._action_confirm()
+        self.assertEqual(note_utc.date, date(2026, 12, 1))
+        self.assertEqual(note_rome.date, date(2026, 12, 2))
+
+    def test_confirm_date_falls_back_to_user_tz(self):
+        """Without a tz in the context, the time zone of the user is used."""
+        user = new_test_user(
+            self.env,
+            login="tz_user",
+            groups="stock.group_stock_manager",
+            tz="Europe/Rome",
+        )
+        note = self.create_delivery_note()
+        with freeze_time("2026-12-01 23:30:00"):
+            note.with_user(user).sudo().with_context(tz=None)._action_confirm()
+        self.assertEqual(note.date, date(2026, 12, 2))
+
+    def test_confirm_keeps_existing_date(self):
+        """A date already set on the note is not overwritten on confirm."""
+        note = self.create_delivery_note(date=date(2026, 11, 15))
+        with freeze_time("2026-12-01 23:30:00"):
+            note.with_context(tz="Europe/Rome")._action_confirm()
+        self.assertEqual(note.date, date(2026, 11, 15))
+
+    def test_display_name_confirmed_note_ignores_timezone(self):
+        """Once the note has a name, the display name does not depend on tz."""
+        note = self.create_delivery_note()
+        note._action_confirm()
+        self.assertTrue(note.name)
+        self.assertEqual(
+            note.with_context(tz="UTC").display_name,
+            note.with_context(tz="Europe/Rome").display_name,
+        )
+        self.assertEqual(note.with_context(tz="Europe/Rome").display_name, note.name)
