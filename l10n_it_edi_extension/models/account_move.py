@@ -894,11 +894,17 @@ class AccountMoveInherit(models.Model):
         partner_vat_xpath = f"{partner_anagrafica_xpath}//IdFiscaleIVA"
         partner_contact_xpath = f"{partner_info_xpath}//Contatti"
 
+        # <RappresentanteFiscale> has no <Sede>: its country is the one of
+        # the VAT number
+        country_code_xpath = f"{partner_sede_xpath}//Nazione"
+        if partner_role == "tax_representative":
+            country_code_xpath = f"{partner_vat_xpath}//IdPaese"
+
         partner_info.update(
             {
                 "city_xpath": f"{partner_sede_xpath}//Comune",
                 "codice_fiscale_xpath": f"{partner_anagrafica_xpath}//CodiceFiscale",
-                "country_code_xpath": f"{partner_sede_xpath}//Nazione",
+                "country_code_xpath": country_code_xpath,
                 "email_xpath": f"{partner_contact_xpath}//Email",
                 "eori_code_xpath": f"{partner_anagrafica_xpath}//CodEORI",
                 "first_name_xpath": f"{partner_anagrafica_xpath}//Nome",
