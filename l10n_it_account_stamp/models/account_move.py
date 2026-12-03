@@ -34,6 +34,7 @@ class AccountMove(models.Model):
     @api.depends(
         "l10n_it_account_stamp_is_stamp_duty_applied",
         "company_id.l10n_it_account_stamp_stamp_duty_product_id.list_price",
+        "state",
     )
     def _compute_l10n_it_stamp_duty(self):
         for invoice in self:
@@ -89,9 +90,12 @@ class AccountMove(models.Model):
         "move_type",
         "l10n_it_account_stamp_manually_apply_stamp_duty",
         "invoice_line_ids.tax_ids",
+        "state",
     )
     def _compute_l10n_it_account_stamp_is_stamp_duty_applied(self):
         for invoice in self:
+            if invoice.state != "draft":
+                continue
             invoice.l10n_it_account_stamp_is_stamp_duty_applied = False
             if invoice.l10n_it_account_stamp_auto_compute_stamp_duty:
                 invoice.l10n_it_account_stamp_is_stamp_duty_applied = (
@@ -216,6 +220,13 @@ class AccountMove(models.Model):
         return income_vals, expense_vals
 
     def _post(self, soft=True):
+        drafts = self.filtered(lambda move: move.state == "draft")
+        drafts.flush_recordset(
+            [
+                "l10n_it_account_stamp_is_stamp_duty_applied",
+                "l10n_it_stamp_duty",
+            ]
+        )
         res = super()._post(soft=soft)
         for inv in self:
             posted = False

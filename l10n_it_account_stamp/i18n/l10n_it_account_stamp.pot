@@ -209,9 +209,7 @@ msgstr ""
 #. module: l10n_it_account_stamp
 #: model:product.template,description_sale:l10n_it_account_stamp.l10n_it_account_stamp_2_euro_product_template
 msgid ""
-"Stamp duty payment under the terms of Art. 6, Subsection 2 of MEF Decree June\n"
-"            17, 2014\n"
-"        "
+"Stamp duty payment under the terms of Art. 6, Subsection 2 of MEF Decree June 17, 2014"
 msgstr ""
 
 #. module: l10n_it_account_stamp

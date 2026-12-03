@@ -205,3 +205,58 @@ class InvoicingTest(TestAccountInvoiceReport):
             new_price,
             "Stamp duty should reflect updated product price",
         )
+
+    def test_stamp_duty_create_and_post_same_transaction(self):
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2024-01-01",
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "Service",
+                            "price_unit": 100.0,
+                            "quantity": 1,
+                            "tax_ids": [Command.set(self.tax_id.ids)],
+                        }
+                    )
+                ],
+            }
+        )
+
+        invoice.action_post()
+
+        self.assertEqual(
+            len(invoice.line_ids.filtered(lambda line: line.is_stamp_line)), 2
+        )
+        self.assertEqual(
+            invoice.l10n_it_stamp_duty,
+            self.env.company.l10n_it_account_stamp_stamp_duty_product_id.list_price,
+        )
+
+    def test_stamp_duty_flag_is_not_recomputed_on_posted_invoice(self):
+        stamp_product = self.env.company.l10n_it_account_stamp_stamp_duty_product_id
+        stamp_product.l10n_it_account_stamp_auto_compute = False
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2024-01-01",
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "Service",
+                            "price_unit": 100.0,
+                            "quantity": 1,
+                        }
+                    )
+                ],
+            }
+        )
+        invoice.action_post()
+
+        invoice.l10n_it_account_stamp_manually_apply_stamp_duty = True
+
+        self.assertFalse(invoice.l10n_it_account_stamp_is_stamp_duty_applied)
+        self.assertFalse(invoice.line_ids.filtered(lambda line: line.is_stamp_line))
