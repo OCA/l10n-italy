@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record id="portal_entry_delivery_notes" model="portal.entry">
+        <field name="name">Your Delivery Notes</field>
+        <field name="description">Follow or download your delivery notes</field>
+        <field name="url">/my/delivery-notes</field>
+        <field name="placeholder_count">dn_count</field>
+    </record>
+</odoo>
