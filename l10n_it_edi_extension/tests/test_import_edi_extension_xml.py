@@ -130,6 +130,19 @@ class TestFatturaPAXMLValidation(Common):
             orig_attachment_data = orig_attachment.read()
             self.assertEqual(attachments[0].raw, orig_attachment_data)
 
+    def test_05_xml_import_stabile_organizzazione(self):
+        move = self._edi_import_invoice("IT99490540210_00000.xml")
+        move._extend_with_attachments(move.l10n_it_edi_attachment_id, new=True)
+        self.assertEqual(move.ref, "111111")
+        self.assertEqual(
+            move.l10n_it_edi_stabile_organizzazione_indirizzo, "Viale Tunisia"
+        )
+        self.assertEqual(move.l10n_it_edi_stabile_organizzazione_civico, "17")
+        self.assertEqual(move.l10n_it_edi_stabile_organizzazione_cap, "43121")
+        self.assertEqual(move.l10n_it_edi_stabile_organizzazione_comune, "Parma")
+        self.assertEqual(move.l10n_it_edi_stabile_organizzazione_provincia, "PR")
+        self.assertEqual(move.l10n_it_edi_stabile_organizzazione_nazione, "IT")
+
     def test_import_zip(self):
         zip_name = "xml_import.zip"
         moves = self._import_moves_from_zip(zip_name)
