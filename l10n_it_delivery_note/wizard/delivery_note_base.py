@@ -35,9 +35,7 @@ class StockDeliveryNoteBaseWizard(models.AbstractModel):
 
     date = fields.Date()
     type_id = fields.Many2one(
-        "stock.delivery.note.type",
-        string="Type",
-        domain=lambda self: self._domain_type_id(),
+        "stock.delivery.note.type", domain=lambda self: self._domain_type_id()
     )
 
     error_message = fields.Html(compute="_compute_fields")

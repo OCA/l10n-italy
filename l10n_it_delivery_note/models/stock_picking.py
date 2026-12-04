@@ -19,9 +19,7 @@ class StockPicking(models.Model):
     _name = "stock.picking"
     _inherit = ["stock.picking", "shipping.information.updater.mixin"]
 
-    delivery_note_id = fields.Many2one(
-        "stock.delivery.note", string="Delivery Note", copy=False
-    )
+    delivery_note_id = fields.Many2one("stock.delivery.note", copy=False)
     delivery_note_sequence_id = fields.Many2one(
         "ir.sequence",
         string="Delivery Note Sequence",
@@ -351,7 +349,7 @@ class StockPicking(models.Model):
     def update_delivery_note_fields(self, vals):
         note_fields = self._delivery_note_fields
 
-        if any(key in note_fields for key in vals.keys()):
+        if any(key in note_fields for key in vals):
             delivery_note_vals = {
                 note_fields[key].related.split(".")[1]: value
                 for key, value in vals.items()
@@ -371,11 +369,14 @@ class StockPicking(models.Model):
 
         return res
 
-    def _create_backorder(self, backorder_moves=None):
+    def _create_backorder(self, backorder_moves=None, from_manual_backorder=False):
         """When we make a backorder of a picking the delivery note lines needed
         to be updated otherwise stock_delivery_note_line_move_uniq
         constraint is raised"""
-        backorders = super()._create_backorder(backorder_moves=backorder_moves)
+        backorders = super()._create_backorder(
+            backorder_moves=backorder_moves,
+            from_manual_backorder=from_manual_backorder,
+        )
         for backorder in backorders:
             backorder.backorder_id.delivery_note_id.update_detail_lines()
         return backorders

@@ -286,8 +286,10 @@ class StockDeliveryNote(StockDeliveryNoteCommon):
 
     def test_delivery_note_line_product_onchange(self):
         delivery_note = self.create_delivery_note()
-        with Form(delivery_note) as delivery_note_form:
-            with delivery_note_form.line_ids.new() as line:
-                line.product_id = self.product_8
+        with (
+            Form(delivery_note) as delivery_note_form,
+            delivery_note_form.line_ids.new() as line,
+        ):
+            line.product_id = self.product_8
         self.assertEqual(delivery_note.line_ids.product_id, self.product_8)
         self.assertEqual(delivery_note.line_ids.name, self.product_8.name)

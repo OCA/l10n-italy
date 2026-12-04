@@ -9,9 +9,7 @@ class StockDeliveryNoteSelectWizard(models.TransientModel):
     _inherit = "stock.delivery.note.base.wizard"
     _description = "Delivery Note Selector"
 
-    delivery_note_id = fields.Many2one(
-        "stock.delivery.note", string="Delivery Note", required=True
-    )
+    delivery_note_id = fields.Many2one("stock.delivery.note", required=True)
 
     partner_shipping_id = fields.Many2one(
         "res.partner", related="delivery_note_id.partner_shipping_id"

@@ -181,9 +181,9 @@ class AccountInvoice(models.Model):
         # There is no DdT to defer the invoice to
         return True
 
-    def _l10n_it_edi_get_values(self, pdf_values=None):
+    def _l10n_it_edi_get_values(self, pdf_values=None, extra_attachments=None):
         """Extend to add dati_ddt_list for delivery notes."""
-        values = super()._l10n_it_edi_get_values(pdf_values)
+        values = super()._l10n_it_edi_get_values(pdf_values, extra_attachments)
         values["dati_ddt_list"] = self._get_dati_ddt(values["base_lines"])
         if values["dati_ddt_list"] or not self._export_pickings_as_ddt():
             # Do not export the pickings of l10n_it_stock_ddt

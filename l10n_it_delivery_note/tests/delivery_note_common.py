@@ -74,7 +74,7 @@ class StockDeliveryNoteCommon(TransactionCase):
                     {
                         "product_id": self.product_8.id,
                         "product_uom_qty": 1,
-                        "product_uom": self.product_8.uom_id.id,
+                        "uom_id": self.product_8.uom_id.id,
                         "location_id": self.env.ref("stock.stock_location_stock").id,
                         "location_dest_id": self.env.ref(
                             "stock.stock_location_customers"

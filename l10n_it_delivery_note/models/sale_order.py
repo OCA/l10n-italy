@@ -127,8 +127,8 @@ class SaleOrder(models.Model):
         invoices = self.env["account.move"].browse(invoice_ids)
         invoices.update_delivery_note_lines()
 
-    def _create_invoices(self, grouped=False, final=False, date=None):
-        invoice_ids = super()._create_invoices(grouped=grouped, final=final, date=date)
+    def _create_invoices(self, grouped=False, final=False):
+        invoice_ids = super()._create_invoices(grouped=grouped, final=final)
 
         self._assign_delivery_notes_invoices(invoice_ids.ids)
         self._generate_delivery_note_lines(invoice_ids.ids)

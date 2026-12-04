@@ -10,18 +10,10 @@ class DNCustomerPortal(CustomerPortal):
     def _get_delivery_note_domain(self):
         return Domain("state", "in", ["confirm", "invoiced", "done"])
 
-    def _prepare_home_portal_values(self, counters):
-        values = super()._prepare_home_portal_values(counters)
-        if "dn_count" in counters:
-            dn_count = (
-                request.env["stock.delivery.note"].search_count(
-                    self._get_delivery_note_domain()
-                )
-                if request.env["stock.delivery.note"].has_access("read")
-                else 0
-            )
-            values["dn_count"] = dn_count
-        return values
+    def _prepare_portal_counter_values(self, counter):
+        if counter == "dn_count":
+            return "stock.delivery.note", self._get_delivery_note_domain(), "read"
+        return super()._prepare_portal_counter_values(counter)
 
     def _get_delivery_notes_searchbar_sortings(self):
         return {

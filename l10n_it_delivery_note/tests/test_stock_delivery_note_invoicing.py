@@ -1,5 +1,6 @@
-from datetime import datetime, timedelta
+from datetime import timedelta
 
+from odoo import fields
 from odoo.tests import Form
 
 from .delivery_note_common import StockDeliveryNoteCommon
@@ -54,7 +55,9 @@ class StockDeliveryNoteInvoicingTest(StockDeliveryNoteCommon):
         self.assertTrue(result)
 
         delivery_note = self.create_delivery_note()
-        delivery_note.transport_datetime = datetime.now() + timedelta(days=1, hours=3)
+        delivery_note.transport_datetime = fields.Datetime.now() + timedelta(
+            days=1, hours=3
+        )
         delivery_note.picking_ids = picking
         delivery_note.action_confirm()
         self.assertEqual(len(delivery_note.line_ids), 4)
@@ -261,7 +264,7 @@ class StockDeliveryNoteInvoicingTest(StockDeliveryNoteCommon):
         wizard.process()
 
         first_delivery_note = self.create_delivery_note()
-        first_delivery_note.transport_datetime = datetime.now() + timedelta(
+        first_delivery_note.transport_datetime = fields.Datetime.now() + timedelta(
             days=1, hours=3
         )
         first_delivery_note.picking_ids = picking
@@ -304,7 +307,7 @@ class StockDeliveryNoteInvoicingTest(StockDeliveryNoteCommon):
         self.assertTrue(result)
 
         second_delivery_note = self.create_delivery_note()
-        second_delivery_note.transport_datetime = datetime.now() + timedelta(
+        second_delivery_note.transport_datetime = fields.Datetime.now() + timedelta(
             days=1, hours=3
         )
         second_delivery_note.picking_ids = backorder
@@ -610,7 +613,9 @@ class StockDeliveryNoteInvoicingTest(StockDeliveryNoteCommon):
 
         pickings = first_picking | second_picking
         delivery_note = self.create_delivery_note()
-        delivery_note.transport_datetime = datetime.now() + timedelta(days=1, hours=3)
+        delivery_note.transport_datetime = fields.Datetime.now() + timedelta(
+            days=1, hours=3
+        )
         delivery_note.picking_ids = pickings
         delivery_note.action_confirm()
         self.assertEqual(len(delivery_note.line_ids), 6)
@@ -900,7 +905,7 @@ class StockDeliveryNoteInvoicingTest(StockDeliveryNoteCommon):
 
         pickings = first_picking | second_picking
         first_delivery_note = self.create_delivery_note()
-        first_delivery_note.transport_datetime = datetime.now() + timedelta(
+        first_delivery_note.transport_datetime = fields.Datetime.now() + timedelta(
             days=1, hours=3
         )
         first_delivery_note.picking_ids = pickings
@@ -969,7 +974,7 @@ class StockDeliveryNoteInvoicingTest(StockDeliveryNoteCommon):
 
         backorders = first_backorder | second_backorder
         second_delivery_note = self.create_delivery_note()
-        second_delivery_note.transport_datetime = datetime.now() + timedelta(
+        second_delivery_note.transport_datetime = fields.Datetime.now() + timedelta(
             days=1, hours=3
         )
         second_delivery_note.picking_ids = backorders

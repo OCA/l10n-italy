@@ -51,9 +51,7 @@ class StockDeliveryNoteType(models.Model):
 
     sequence_id = fields.Many2one("ir.sequence", string="Numeration", required=True)
     next_sequence_number = fields.Integer(related="sequence_id.number_next_actual")
-    company_id = fields.Many2one(
-        "res.company", string="Company", default=lambda self: self.env.company
-    )
+    company_id = fields.Many2one("res.company", default=lambda self: self.env.company)
     note = fields.Html(string="Internal note")
 
     _name_uniq = models.Constraint(

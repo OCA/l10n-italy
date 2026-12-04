@@ -9,7 +9,5 @@ from odoo import fields, models
 class AccountInvoiceLine(models.Model):
     _inherit = "account.move.line"
 
-    delivery_note_id = fields.Many2one(
-        "stock.delivery.note", string="Delivery Note", readonly=True, copy=False
-    )
+    delivery_note_id = fields.Many2one("stock.delivery.note", readonly=True, copy=False)
     note_dn = fields.Boolean(string="Note DN")

@@ -2,8 +2,9 @@
 # Copyright 2023 Nextev Srl
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import date, datetime, timedelta
+from datetime import timedelta
 
+from odoo import fields
 from odoo.fields import Command
 from odoo.tests import Form
 from odoo.tests.common import users
@@ -159,8 +160,9 @@ class StockDeliveryNoteSequence(StockDeliveryNoteCommon):
                 ("company_id", "=", company_id),
             ]
         )
-        current_year = datetime.today().year
-        old_year = (datetime.today() - relativedelta(years=1)).year
+        today = fields.Date.context_today(self)
+        current_year = today.year
+        old_year = (today - relativedelta(years=1)).year
         for sequence_year in [current_year, old_year]:
             sequence.write(
                 {
@@ -168,10 +170,10 @@ class StockDeliveryNoteSequence(StockDeliveryNoteCommon):
                     "date_range_ids": [
                         Command.create(
                             {
-                                "date_from": date.today().replace(
+                                "date_from": today.replace(
                                     month=1, day=1, year=sequence_year
                                 ),
-                                "date_to": date.today().replace(
+                                "date_to": today.replace(
                                     month=12, day=31, year=sequence_year
                                 ),
                             },
@@ -180,7 +182,7 @@ class StockDeliveryNoteSequence(StockDeliveryNoteCommon):
                 }
             )
         date_range_sequence = sequence.date_range_ids.filtered(
-            lambda x: x.date_from == date.today().replace(month=1, day=1, year=old_year)
+            lambda x: x.date_from == today.replace(month=1, day=1, year=old_year)
         )
         date_range_sequence.write({"number_next_actual": 50})
         sale_order = self.create_sales_order(
@@ -207,8 +209,10 @@ class StockDeliveryNoteSequence(StockDeliveryNoteCommon):
         wizard = dn_form.save()
         wizard.confirm()
         delivery_note = picking.delivery_note_id
-        delivery_note.transport_datetime = datetime.now() + timedelta(days=1, hours=3)
-        delivery_note.date = date.today().replace(year=old_year)
+        delivery_note.transport_datetime = fields.Datetime.now() + timedelta(
+            days=1, hours=3
+        )
+        delivery_note.date = today.replace(year=old_year)
         delivery_note.action_confirm()
 
         self.assertEqual(delivery_note.type_id.sequence_id, sequence)

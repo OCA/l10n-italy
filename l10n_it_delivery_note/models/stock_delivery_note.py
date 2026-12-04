@@ -3,7 +3,6 @@
 # Copyright 2023 Simone Rubino - Aion Tech
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import datetime
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -108,11 +107,7 @@ class StockDeliveryNote(models.Model):
         domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]",
     )
 
-    carrier_id = fields.Many2one(
-        "res.partner",
-        string="Carrier",
-        tracking=True,
-    )
+    carrier_id = fields.Many2one("res.partner", tracking=True)
     delivery_method_id = fields.Many2one(
         "delivery.carrier",
         string="Delivery method",
@@ -122,7 +117,6 @@ class StockDeliveryNote(models.Model):
     date = fields.Date(copy=False)
     type_id = fields.Many2one(
         "stock.delivery.note.type",
-        string="Type",
         default=lambda self: self._default_type(),
         readonly=True,
         required=True,
@@ -454,7 +448,7 @@ class StockDeliveryNote(models.Model):
             ga = sales.mapped("default_goods_appearance_id")
             tr = sales.mapped("default_transport_reason_id")
             tm = sales.mapped("default_transport_method_id")
-            note.sales_transport_check = all([len(x) < 2 for x in [tc, ga, tr, tm]])
+            note.sales_transport_check = all(len(x) < 2 for x in [tc, ga, tr, tm])
 
     def _compute_boolean_flags(self):
         can_change_number = self.env.user.has_group(
@@ -583,7 +577,7 @@ class StockDeliveryNote(models.Model):
 
             note.state = DOMAIN_DELIVERY_NOTE_STATES[1]
             if not note.date:
-                note.date = datetime.date.today()
+                note.date = fields.Date.context_today(note)
 
             if not note.name:
                 # Avoid duplicates
@@ -835,7 +829,7 @@ class StockDeliveryNote(models.Model):
         return f"Delivery Note - {self.name}"
 
     def update_transport_datetime(self):
-        self.transport_datetime = datetime.datetime.now()
+        self.transport_datetime = fields.Datetime.now()
 
     def goto(self, **kwargs):
         self.ensure_one()
