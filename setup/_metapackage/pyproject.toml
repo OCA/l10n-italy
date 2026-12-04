@@ -1,10 +1,11 @@
 [project]
 name = "odoo-addons-oca-l10n-italy"
-version = "18.0.20261130.1"
+version = "18.0.20261204.0"
 dependencies = [
     "odoo-addon-l10n_it_abicab==18.0.*",
     "odoo-addon-l10n_it_accompanying_invoice==18.0.*",
     "odoo-addon-l10n_it_account==18.0.*",
+    "odoo-addon-l10n_it_account_date_warning==18.0.*",
     "odoo-addon-l10n_it_account_invoice_start_end_dates==18.0.*",
     "odoo-addon-l10n_it_account_stamp==18.0.*",
     "odoo-addon-l10n_it_account_vat_period_end_settlement==18.0.*",
