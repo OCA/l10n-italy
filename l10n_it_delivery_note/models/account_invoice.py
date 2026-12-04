@@ -134,8 +134,7 @@ class AccountInvoice(models.Model):
                         "delivery_note_ids.line_ids"
                     ) & line.mapped("sale_line_ids.delivery_note_line_ids")
                     for delivery_note_id in delivery_note_line.filtered(
-                        lambda l: l.invoice_status  # noqa: E741
-                        == DOMAIN_INVOICE_STATUSES[2]
+                        lambda l: l.invoice_status == DOMAIN_INVOICE_STATUSES[2]
                     ).mapped("delivery_note_id"):
                         line.delivery_note_id = delivery_note_id.id
                         new_lines.append(
@@ -229,8 +228,9 @@ class AccountInvoice(models.Model):
         )
         sale_lines = delivery_note.line_ids.sale_line_id
         return invoice_lines.filtered(
-            lambda line, dn=delivery_note: line.sale_line_ids & sale_lines
-            or line.delivery_note_id == dn
+            lambda line, dn=delivery_note: (
+                line.sale_line_ids & sale_lines or line.delivery_note_id == dn
+            )
         )
 
     def _get_dati_ddt(self, base_lines):

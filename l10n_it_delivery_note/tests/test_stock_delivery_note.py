@@ -235,7 +235,7 @@ class StockDeliveryNote(StockDeliveryNoteCommon):
         dn_form = Form(
             self.env["stock.delivery.note.create.wizard"]
             .with_user(user)
-            .with_context(**{"active_id": picking.id, "active_ids": picking.ids})
+            .with_context(active_id=picking.id, active_ids=picking.ids)
         )
         dn = dn_form.save()
         dn.with_user(user).confirm()

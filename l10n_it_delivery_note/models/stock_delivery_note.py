@@ -751,11 +751,11 @@ class StockDeliveryNote(models.Model):
             if not sale_ids:
                 continue
             orders_lines = sale_ids.mapped("order_line").filtered(
-                lambda l: l.product_id  # noqa: E741
+                lambda l: l.product_id
             )
 
-            downpayment_lines = orders_lines.filtered(lambda l: l.is_downpayment)  # noqa: E741
-            invoiceable_lines = orders_lines.filtered(lambda l: l.is_invoiceable)  # noqa: E741
+            downpayment_lines = orders_lines.filtered(lambda l: l.is_downpayment)
+            invoiceable_lines = orders_lines.filtered(lambda l: l.is_invoiceable)
 
             cache = self._fix_quantities_to_invoice(
                 invoiceable_lines - downpayment_lines, invoice_method
@@ -764,10 +764,10 @@ class StockDeliveryNote(models.Model):
             for downpayment in downpayment_lines:
                 order = downpayment.order_id
                 order_lines = order.order_line.filtered(
-                    lambda l: l.product_id and not l.is_downpayment  # noqa: E741
+                    lambda l: l.product_id and not l.is_downpayment
                 )
 
-                if order_lines.filtered(lambda l: l.need_to_be_invoiced):  # noqa: E741
+                if order_lines.filtered(lambda l: l.need_to_be_invoiced):
                     cache[downpayment] = downpayment.fix_qty_to_invoice()
 
             invoice_ids = sale_ids.filtered(

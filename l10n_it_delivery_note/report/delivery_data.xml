@@ -9,27 +9,27 @@
     <template id="delivery_data">
         <div id="delivery_data_information" class="row mb-4">
             <div
-                class="col"
                 t-if="doc.delivery_transport_reason_id"
+                class="col"
                 name="transport_reason"
             >
                 <strong>Reason of Transport</strong>
                 <div t-field="doc.delivery_transport_reason_id" />
             </div>
-            <div class="col" t-if="doc.delivery_transport_condition_id">
+            <div t-if="doc.delivery_transport_condition_id" class="col">
                 <strong>Carriage Condition</strong>
                 <div t-field="doc.delivery_transport_condition_id" />
             </div>
             <div
-                class="col"
                 t-if="doc.delivery_transport_method_id and doc.company_id.display_carrier_dn_report"
+                class="col"
             >
                 <strong>Method of Transport:</strong>
                 <div t-field="doc.delivery_transport_method_id" />
             </div>
             <div
-                class="col"
                 t-if="doc.delivery_transport_method_id and not doc.company_id.display_carrier_dn_report"
+                class="col"
             >
                 <strong>Method of Transport / Carrier</strong>
                 <div t-field="doc.delivery_transport_method_id" />
@@ -88,15 +88,15 @@
             <div class="col border border-bottom-0" name="note">
                 <div class="px-2 pt-2" style="font-size:10px;">Notes</div>
                 <div
+                    t-if="doc.delivery_note"
                     class="px-2 pb-2"
                     style="font-size:12px;"
-                    t-if="doc.delivery_note"
                     t-field="doc.delivery_note"
                 />
                 <div
+                    t-if="not doc.delivery_note"
                     class="m-3 p-3"
                     style="font-size:12px;"
-                    t-if="not doc.delivery_note"
                 />
             </div>
         </div>

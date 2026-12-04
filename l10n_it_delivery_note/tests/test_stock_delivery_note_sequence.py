@@ -28,49 +28,57 @@ class StockDeliveryNoteSequence(StockDeliveryNoteCommon):
         )
         self.assertTrue(
             dn_types.filtered(
-                lambda d: d.name == self.env._("Incoming")
-                and d.sequence_id
-                == self.env["ir.sequence"].search(
-                    [
-                        ("code", "=", f"stock.delivery.note.din.c{company.id}"),
-                        ("company_id", "=", company.id),
-                    ]
+                lambda d: (
+                    d.name == self.env._("Incoming")
+                    and d.sequence_id
+                    == self.env["ir.sequence"].search(
+                        [
+                            ("code", "=", f"stock.delivery.note.din.c{company.id}"),
+                            ("company_id", "=", company.id),
+                        ]
+                    )
                 )
             )
         )
         self.assertTrue(
             dn_types.filtered(
-                lambda d: d.name == self.env._("Outgoing")
-                and d.sequence_id
-                == self.env["ir.sequence"].search(
-                    [
-                        ("code", "=", f"stock.delivery.note.ddt.c{company.id}"),
-                        ("company_id", "=", company.id),
-                    ]
+                lambda d: (
+                    d.name == self.env._("Outgoing")
+                    and d.sequence_id
+                    == self.env["ir.sequence"].search(
+                        [
+                            ("code", "=", f"stock.delivery.note.ddt.c{company.id}"),
+                            ("company_id", "=", company.id),
+                        ]
+                    )
                 )
             )
         )
         self.assertTrue(
             dn_types.filtered(
-                lambda d: d.name == self.env._("Outgoing (with prices)")
-                and d.sequence_id
-                == self.env["ir.sequence"].search(
-                    [
-                        ("code", "=", f"stock.delivery.note.ddt.c{company.id}"),
-                        ("company_id", "=", company.id),
-                    ]
+                lambda d: (
+                    d.name == self.env._("Outgoing (with prices)")
+                    and d.sequence_id
+                    == self.env["ir.sequence"].search(
+                        [
+                            ("code", "=", f"stock.delivery.note.ddt.c{company.id}"),
+                            ("company_id", "=", company.id),
+                        ]
+                    )
                 )
             )
         )
         self.assertTrue(
             dn_types.filtered(
-                lambda d: d.name == self.env._("Internal transfer")
-                and d.sequence_id
-                == self.env["ir.sequence"].search(
-                    [
-                        ("code", "=", f"stock.delivery.note.int.c{company.id}"),
-                        ("company_id", "=", company.id),
-                    ]
+                lambda d: (
+                    d.name == self.env._("Internal transfer")
+                    and d.sequence_id
+                    == self.env["ir.sequence"].search(
+                        [
+                            ("code", "=", f"stock.delivery.note.int.c{company.id}"),
+                            ("company_id", "=", company.id),
+                        ]
+                    )
                 )
             )
         )
@@ -87,49 +95,57 @@ class StockDeliveryNoteSequence(StockDeliveryNoteCommon):
             )
             self.assertTrue(
                 dn_types.filtered(
-                    lambda d, c=company: d.name == self.env._("Incoming")
-                    and d.sequence_id
-                    == self.env["ir.sequence"].search(
-                        [
-                            ("code", "=", f"stock.delivery.note.din.c{c.id}"),
-                            ("company_id", "=", c.id),
-                        ]
+                    lambda d, c=company: (
+                        d.name == self.env._("Incoming")
+                        and d.sequence_id
+                        == self.env["ir.sequence"].search(
+                            [
+                                ("code", "=", f"stock.delivery.note.din.c{c.id}"),
+                                ("company_id", "=", c.id),
+                            ]
+                        )
                     )
                 )
             )
             self.assertTrue(
                 dn_types.filtered(
-                    lambda d, c=company: d.name == self.env._("Outgoing")
-                    and d.sequence_id
-                    == self.env["ir.sequence"].search(
-                        [
-                            ("code", "=", f"stock.delivery.note.ddt.c{c.id}"),
-                            ("company_id", "=", c.id),
-                        ]
+                    lambda d, c=company: (
+                        d.name == self.env._("Outgoing")
+                        and d.sequence_id
+                        == self.env["ir.sequence"].search(
+                            [
+                                ("code", "=", f"stock.delivery.note.ddt.c{c.id}"),
+                                ("company_id", "=", c.id),
+                            ]
+                        )
                     )
                 )
             )
             self.assertTrue(
                 dn_types.filtered(
-                    lambda d, c=company: d.name == self.env._("Outgoing (with prices)")
-                    and d.sequence_id
-                    == self.env["ir.sequence"].search(
-                        [
-                            ("code", "=", f"stock.delivery.note.ddt.c{c.id}"),
-                            ("company_id", "=", c.id),
-                        ]
+                    lambda d, c=company: (
+                        d.name == self.env._("Outgoing (with prices)")
+                        and d.sequence_id
+                        == self.env["ir.sequence"].search(
+                            [
+                                ("code", "=", f"stock.delivery.note.ddt.c{c.id}"),
+                                ("company_id", "=", c.id),
+                            ]
+                        )
                     )
                 )
             )
             self.assertTrue(
                 dn_types.filtered(
-                    lambda d, c=company: d.name == self.env._("Internal transfer")
-                    and d.sequence_id
-                    == self.env["ir.sequence"].search(
-                        [
-                            ("code", "=", f"stock.delivery.note.int.c{c.id}"),
-                            ("company_id", "=", c.id),
-                        ]
+                    lambda d, c=company: (
+                        d.name == self.env._("Internal transfer")
+                        and d.sequence_id
+                        == self.env["ir.sequence"].search(
+                            [
+                                ("code", "=", f"stock.delivery.note.int.c{c.id}"),
+                                ("company_id", "=", c.id),
+                            ]
+                        )
                     )
                 )
             )

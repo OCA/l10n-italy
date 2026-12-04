@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
     Copyright (c) 2019, Link IT Europe Srl
     @author: Matteo Bilotta <mbilotta@linkeurope.it>
@@ -6,14 +6,14 @@
 <odoo>
     <template id="stock_delivery_note_wizard_error_message_template">
         <div class="o_horizontal_separator">
-            <t t-esc="title" />
+            <t t-out="title" />
         </div>
         <div class="o_horizontal_separator" />
         <p>There are one or more problems with the pickings you've selected:</p>
         <ul>
             <t t-foreach="errors" t-as="error">
                 <li>
-                    <t t-esc="error" />
+                    <t t-out="error" />
                 </li>
             </t>
         </ul>

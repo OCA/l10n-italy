@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
     Copyright (c) 2019, Link IT Europe Srl
     @author: Matteo Bilotta <mbilotta@linkeurope.it>
@@ -11,7 +11,7 @@
 
             <div class="row">
                 <!--if is an outgoing move -->
-                <t id="partner_outgoing" t-if="doc.type_code=='outgoing'">
+                <t t-if="doc.type_code=='outgoing'" id="partner_outgoing">
                     <div class="col-6">
                         <t t-set="information_block">
                             <h4>Customer</h4>
@@ -71,7 +71,7 @@
                 </t>
 
                 <!--if is an internal move -->
-                <t id="partner_outgoing" t-if="doc.type_code=='internal'">
+                <t t-if="doc.type_code=='internal'" id="partner_outgoing">
                     <t t-set="address">
                         <h4>Delivery address</h4>
                         <address
@@ -121,18 +121,18 @@
                         </div>
                     </div>
                     <div
-                        id="carrier"
                         t-if="doc.carrier_id and doc.company_id.display_carrier_dn_report"
+                        id="carrier"
                     >
                         <strong>Carrier:</strong>
-                        <t t-esc="doc.carrier_id.name" />
+                        <t t-out="doc.carrier_id.name" />
                     </div>
                     <div
-                        id="delivery_method"
                         t-if="doc.delivery_method_id and doc.company_id.display_delivery_method_dn_report"
+                        id="delivery_method"
                     >
                         <strong>Delivery Method:</strong>
-                        <t t-esc="doc.delivery_method_id.name" />
+                        <t t-out="doc.delivery_method_id.name" />
                     </div>
 
                     <div id="dn_terms">
@@ -154,30 +154,30 @@
                                 <th name="th_quantity" class="text-start">Quantity</th>
                                 <th
                                     t-if="doc.print_prices"
-                                    name="th_priceunit"
                                     t-attf-class="text-end text-nowrap {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
+                                    name="th_priceunit"
                                 >
                                     Unit Price
                                 </th>
                                 <th
                                     t-if="doc.print_prices and doc.show_discount"
-                                    name="th_discount"
                                     t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
+                                    name="th_discount"
                                     groups="sale.group_discount_per_so_line"
                                 >
                                     Discount
                                 </th>
                                 <th
                                     t-if="doc.print_prices"
-                                    name="th_taxes"
                                     t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
+                                    name="th_taxes"
                                 >
                                     Taxes
                                 </th>
                                 <th
                                     t-if="doc.company_id.display_total_in_dn_with_prices and doc.print_prices"
-                                    name="th_amount"
                                     class="text-end"
+                                    name="th_amount"
                                 >
                                     Amount
                                 </th>
@@ -215,7 +215,7 @@
                                                 t-as="attrib_value"
                                             >
                                                 <span
-                                                    t-esc=" '%s: %s' % (attrib_value.attribute_id.name,attrib_value.name)"
+                                                    t-out=" '%s: %s' % (attrib_value.attribute_id.name,attrib_value.name)"
                                                 />
                                             </t>
                                         </td>
@@ -228,8 +228,8 @@
                                         </td>
                                         <td
                                             t-if="doc.print_prices"
-                                            name="td_price_unit"
                                             t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
+                                            name="td_price_unit"
                                         >
                                             <span
                                                 class="text-nowrap"
@@ -238,8 +238,8 @@
                                         </td>
                                         <td
                                             t-if="doc.print_prices and doc.show_discount"
-                                            name="td_discount"
                                             t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
+                                            name="td_discount"
                                             groups="sale.group_discount_per_so_line"
                                         >
                                             <span
@@ -253,15 +253,15 @@
                                         />
                                         <td
                                             t-if="doc.print_prices"
-                                            name="td_taxes"
                                             t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }} {{ 'text-nowrap' if len(taxes) &lt; 10 else '' }}"
+                                            name="td_taxes"
                                         >
-                                            <span t-esc="taxes" />
+                                            <span t-out="taxes" />
                                         </td>
                                         <td
                                             t-if="doc.company_id.display_total_in_dn_with_prices and doc.print_prices"
-                                            name="td_amount"
                                             class="text-end"
+                                            name="td_amount"
                                         >
                                             <span t-field="line.untaxed_amount" />
                                         </td>
@@ -269,13 +269,13 @@
                                             t-if="doc.lines_have_so_number"
                                             name="td_rif_order"
                                         >
-                                            <span t-esc="line.sale_order_number" />
+                                            <span t-out="line.sale_order_number" />
                                         </td>
                                         <td
                                             t-if="doc.lines_have_customer_ref"
                                             name="td_rif_customer"
                                         >
-                                            <span t-esc="line.sale_order_client_ref" />
+                                            <span t-out="line.sale_order_client_ref" />
                                         </td>
                                     </t>
                                     <t t-else="">
@@ -332,9 +332,9 @@
                     </table>
                     <br />
                     <div
+                        t-if="doc.company_id.display_total_in_dn_with_prices and doc.print_prices"
                         class="clearfix"
                         name="so_total_summary"
-                        t-if="doc.company_id.display_total_in_dn_with_prices and doc.print_prices"
                     >
                         <div id="total" class="row justify-content-end" name="total">
                             <div
@@ -348,7 +348,7 @@
                                         <td class="text-end">
                                             <t t-if="doc.line_ids">
                                                 <span
-                                                    t-esc="doc.untaxed_amount_total"
+                                                    t-out="doc.untaxed_amount_total"
                                                     t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"
                                                 />
                                             </t>
@@ -364,11 +364,11 @@
                                     >
                                         <tr>
                                             <td>
-                                                <t t-esc="tax.display_name" />
+                                                <t t-out="tax.display_name" />
                                             </td>
                                             <td class="text-end">
                                                 <span
-                                                    t-esc="tax_amounts.get(tax.id, 0)"
+                                                    t-out="tax_amounts.get(tax.id, 0)"
                                                     t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"
                                                 />
                                             </td>
