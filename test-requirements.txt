@@ -1,0 +1,3 @@
+odoo-addon-account_fiscal_year @ git+https://github.com/OCA/account-financial-tools@refs/pull/2419/head#subdirectory=account_fiscal_year
+odoo-addon-account_financial_report @ git+https://github.com/OCA/account-financial-reporting@refs/pull/1584/head#subdirectory=account_financial_report
+odoo-addon-l10n_it_account @ git+https://github.com/OCA/l10n-italy@refs/pull/5437/head#subdirectory=l10n_it_account
