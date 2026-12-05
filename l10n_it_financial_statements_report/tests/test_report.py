@@ -42,20 +42,21 @@ class TestReport(AccountTestInvoicingCommon):
         # Do not use entire account code, so it does not cause false positives
         # when looking for the account code in the reports
         group_code = account.code[:-1]
-        cls.account_group = cls.env["account.group"].create(
+        cls.account_group = cls.env["account.account"].create(
             {
                 "name": "Test Group",
-                "code_prefix_start": group_code,
-                "code_prefix_end": group_code,
+                "code": group_code,
+                "account_type": account.account_type,
             }
         )
+        account.parent_id = cls.account_group
 
     def _get_report_action(self, wizard_values, report_type):
         wizard_action = self.env.ref(
             "l10n_it_financial_statements_report.action_financial_statements_wizard"
         )
         wizard_model = wizard_action.res_model
-        wizard_context = safe_eval(wizard_action.context) or dict()
+        wizard_context = safe_eval(wizard_action.context) or {}
 
         wiz = (
             self.env[wizard_model]
@@ -70,7 +71,7 @@ class TestReport(AccountTestInvoicingCommon):
         elif report_type == "xlsx":
             report_action = wiz.button_export_xlsx()
         else:
-            raise Exception(f"Report Type {report_type} not supported")
+            raise ValueError(f"Report Type {report_type} not supported")
         return report_action
 
     def _render_report(self, report, report_data, report_type, wizard_ids):
@@ -88,7 +89,7 @@ class TestReport(AccountTestInvoicingCommon):
                 report_data,
             )
         else:
-            raise Exception(f"Report Type {report_type} not supported")
+            raise ValueError(f"Report Type {report_type} not supported")
         return report_content
 
     def _get_report_content(self, wizard_values, report_type="pdf"):
@@ -186,7 +187,7 @@ class TestReport(AccountTestInvoicingCommon):
         group_row_index = 12
         self.assertEqual(
             sheet.cell(group_row_index, code_column_index).value,
-            account_group.complete_code,
+            account_group.code,
         )
         self.assertEqual(
             sheet.cell(group_row_index, name_column_index).value, account_group.name
@@ -198,7 +199,7 @@ class TestReport(AccountTestInvoicingCommon):
         # Account line
         account_row_index = 13
         account = invoice.invoice_line_ids.account_id
-        self.assertEqual(account_group, account.group_id)
+        self.assertEqual(account_group, account.parent_id)
         self.assertEqual(
             sheet.cell(account_row_index, code_column_index).value, account.code
         )
@@ -212,6 +213,6 @@ class TestReport(AccountTestInvoicingCommon):
         # Totals line
         totals_row_index = 15
         account = invoice.invoice_line_ids.account_id
-        self.assertEqual(account_group, account.group_id)
+        self.assertEqual(account_group, account.parent_id)
         total_string = sheet.cell(totals_row_index, code_column_index).value
         self.assertIn(str(invoice.amount_untaxed), total_string)

@@ -96,13 +96,13 @@ class ReportFinancialStatementsReport(models.AbstractModel):
 
             if line_type == "account_type":
                 account = self.env["account.account"].browse(line_id)
-                account_group = self.env["account.group"].browse()
+                account_group = self.env["account.account"].browse()
             elif line_type == "group_type":
                 account = self.env["account.account"].browse()
-                account_group = self.env["account.group"].browse(line_id)
+                account_group = self.env["account.account"].browse(line_id)
             else:
                 account = self.env["account.account"].browse()
-                account_group = self.env["account.group"].browse()
+                account_group = self.env["account.account"].browse()
 
             section = self.get_report_section(account, account_group)
             if not (section and section in valid_sections):
@@ -127,7 +127,7 @@ class ReportFinancialStatementsReport(models.AbstractModel):
                     "date_to": date_to,
                     "account_id": account.id,
                     "group_id": account_group.id,
-                    "compute_account_ids": account_group.compute_account_ids.ids,
+                    "compute_account_ids": trial_balance_line.get("account_ids", []),
                     "report_partner_ids": [
                         {
                             "date_from": date_from,
@@ -212,8 +212,8 @@ class ReportFinancialStatementsReport(models.AbstractModel):
 
     def get_report_section(self, account=None, group=None):
         section = ""
-        if not account and group and group.account_ids:
-            account = group.account_ids[0]
+        if not account and group:
+            account = group
         if account:
             section = account.financial_statements_report_section
         return section

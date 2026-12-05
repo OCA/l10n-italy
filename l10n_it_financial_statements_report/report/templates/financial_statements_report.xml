@@ -220,7 +220,7 @@
                     </span>
                 </t>
                 <t t-elif="group_id">
-                    <t t-set="res_model" t-value="'account.group'" />
+                    <t t-set="res_model" t-value="'account.account'" />
                     <span>
                         <a
                             t-att-res-id="group_id"
@@ -252,7 +252,7 @@
                     </span>
                 </t>
                 <t t-elif="group_id">
-                    <t t-set="res_model" t-value="'account.group'" />
+                    <t t-set="res_model" t-value="'account.account'" />
                     <span>
                         <a
                             t-att-res-id="line.get('group_id')"
