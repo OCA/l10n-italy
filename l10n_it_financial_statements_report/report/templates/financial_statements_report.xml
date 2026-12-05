@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
   ~ Copyright 2023 Simone Rubino - Aion Tech
   ~ License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
@@ -118,7 +118,7 @@
 
     <template id="financial_statements_report_title">
         <h1 style="text-align:center;">
-            <span t-esc="title" />
+            <span t-out="title" />
         </h1>
     </template>
 
@@ -136,9 +136,9 @@
             <div class="act_as_row">
                 <div class="act_as_cell" style="width: 25%;">
                     From: <span
-                    t-esc="date_from"
+                    t-out="date_from"
                     t-options="{'widget': 'date'}"
-                /> To: <span t-esc="date_to" t-options="{'widget': 'date'}" />
+                /> To: <span t-out="date_to" t-options="{'widget': 'date'}" />
                 </div>
                 <div class="act_as_cell" style="width: 25%;">
                     <t t-if="only_posted_moves">All posted entries</t>
@@ -150,7 +150,7 @@
                 </div>
                 <div class="act_as_cell" style="width: 25%;">
                     <t t-if="limit_hierarchy_level">
-                        Level <span t-esc="show_hierarchy_level" />
+                        Level <span t-out="show_hierarchy_level" />
                     </t>
                     <t t-if="not limit_hierarchy_level">
                         No limit
@@ -164,10 +164,10 @@
         <div class="act_as_table data_table" style="width: 100%;">
             <div class="act_as_row labels">
                 <div class="act_as_cell" style="width: 50%; font-size: 12px;">
-                    <span t-esc="left_col_name" />
+                    <span t-out="left_col_name" />
                 </div>
                 <div class="act_as_cell" style="width: 50%; font-size: 12px;">
-                    <span t-esc="right_col_name" />
+                    <span t-out="right_col_name" />
                 </div>
             </div>
         </div>
@@ -321,7 +321,7 @@
                     />
                     <!-- currency_name -->
                     <div class="act_as_cell" style="width: 4.43%;">
-                        <span t-esc="currency.display_name" />
+                        <span t-out="currency.display_name" />
                     </div>
                     <!-- Ending balance cur. -->
                     <div class="act_as_cell amount">
@@ -507,7 +507,7 @@
                     <span
                         style="font-size: 14px; margin-right: 4px; text-align: right; font-weight: bold;"
                     >
-                        <span t-esc="left_col_name" /> BALANCE: <t
+                        <span t-out="left_col_name" /> BALANCE: <t
                         t-out="total_debit"
                         t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"
                     />
@@ -518,7 +518,7 @@
                     <span
                         style="font-size: 14px; margin-right: 4px; text-align: right; font-weight: bold;"
                     >
-                        <span t-esc="right_col_name" /> BALANCE: <t
+                        <span t-out="right_col_name" /> BALANCE: <t
                         t-out="total_credit"
                         t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"
                     />

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="report_financial_statements_report_html" model="ir.actions.report">
         <field name="model">trial.balance.report.wizard</field>
