@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_it_fatturapa_tu_iva
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 09:13+0000\n"
+"PO-Revision-Date: 2026-12-09 09:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_it_fatturapa_tu_iva
+#: model:ir.model,name:l10n_it_fatturapa_tu_iva.model_wizard_export_fatturapa
+msgid "Export E-invoice"
+msgstr "Esporta e-fattura"
+
+#. module: l10n_it_fatturapa_tu_iva
+#: model:ir.model,name:l10n_it_fatturapa_tu_iva.model_account_invoice
+msgid "Invoice"
+msgstr "Fattura"
+
+#. module: l10n_it_fatturapa_tu_iva
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_tu_iva.field_account_tax__law_reference_until_2026
+msgid "Law reference until 2026"
+msgstr "Riferimento normativo fino al 2026"
+
+#. module: l10n_it_fatturapa_tu_iva
+#: model:ir.model.fields,help:l10n_it_fatturapa_tu_iva.field_account_tax__law_reference_until_2026
+msgid ""
+"Reference cited on the documents dated before the Testo Unico IVA applies (1"
+" January 2027). The law reference of the tax is copied here, and replaced by"
+" the Testo Unico IVA one, when the module is installed, so the standard "
+"field is the one used from 2027."
+msgstr ""
+"Riferimento citato nei documenti datati prima dell'applicazione del Testo "
+"Unico IVA (1° gennaio 2027). Il riferimento normativo dell'imposta viene "
+"copiato qui e sostituito con quello del Testo Unico IVA all'installazione "
+"del modulo, pertanto dal 2027 viene utilizzato il campo standard."
+
+#. module: l10n_it_fatturapa_tu_iva
+#: model:ir.model,name:l10n_it_fatturapa_tu_iva.model_account_tax
+msgid "Tax"
+msgstr "Imposta"
