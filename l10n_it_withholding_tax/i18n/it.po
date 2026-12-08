@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: l10n-italy (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-10-28 05:14+0000\n"
-"PO-Revision-Date: 2024-07-08 08:59+0000\n"
+"PO-Revision-Date: 2026-12-08 13:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: Italian (http://www.transifex.com/oca/OCA-l10n-italy-8-0/"
 "language/it/)\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_it_withholding_tax
 #: model:ir.model,name:l10n_it_withholding_tax.model_account_move
@@ -51,12 +51,12 @@ msgstr "Conto di credito"
 #. module: l10n_it_withholding_tax
 #: field:withholding.tax.voucher.line,voucher_line_id:0
 msgid "Account Voucher Line"
-msgstr "Account Voucher Line"
+msgstr "Riga del documento contabile"
 
 #. module: l10n_it_withholding_tax
 #: field:withholding.tax.statement,move_id:0
 msgid "Account move"
-msgstr "Registrazione Contabile"
+msgstr "Registrazione contabile"
 
 #. module: l10n_it_withholding_tax
 #: model:ir.model,name:l10n_it_withholding_tax.model_account_voucher
