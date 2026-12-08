@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: l10n-italy (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-10-28 05:14+0000\n"
-"PO-Revision-Date: 2023-11-07 09:39+0000\n"
+"PO-Revision-Date: 2026-12-08 13:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: Italian (http://www.transifex.com/oca/OCA-l10n-italy-8-0/"
 "language/it/)\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_it_withholding_tax_payment
 #: field:withholding.tax.move.payment,account_id:0
@@ -34,7 +34,7 @@ msgstr "Contabilità"
 #. module: l10n_it_withholding_tax_payment
 #: field:withholding.tax.move.payment,move_id:0
 msgid "Account move"
-msgstr "Account move"
+msgstr "Movimento contabile"
 
 #. module: l10n_it_withholding_tax_payment
 #: view:wizard.wt.move.payment.create:l10n_it_withholding_tax_payment.wizard_wt_move_payment_create_view
@@ -81,8 +81,8 @@ msgid ""
 "Datas required for account move creation:                         Date "
 "payment, journal, account"
 msgstr ""
-"Datas required for account move creation:                         Date "
-"payment, journal, account"
+"Dati richiesti per la creazione del movimento del "
+"conto:                          data pagamento, registro, conto"
 
 #. module: l10n_it_withholding_tax_payment
 #: field:withholding.tax.move.payment,date:0
