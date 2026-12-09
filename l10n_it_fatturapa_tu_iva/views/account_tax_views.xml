@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Odoo Community Association (OCA)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_tax_form_account_tax_kind_tu_iva" model="ir.ui.view">
+        <field name="name">account.tax.form.account.tax.kind.tu.iva</field>
+        <field name="model">account.tax</field>
+        <field
+            name="inherit_id"
+            ref="l10n_it_account_tax_kind.view_tax_form_account_tax_kind"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='law_reference']" position="after">
+                <field
+                    name="law_reference_until_2026"
+                    attrs="{'invisible': [('type_tax_use', '=', 'purchase')]}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
