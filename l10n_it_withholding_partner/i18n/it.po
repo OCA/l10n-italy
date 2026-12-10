@@ -1,0 +1,291 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_it_withholding_partner
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:14+0000\n"
+"PO-Revision-Date: 2026-12-10 14:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model,name:l10n_it_withholding_partner.model_res_partner
+msgid "Contact"
+msgstr "Contatto"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields,help:l10n_it_withholding_partner.field_res_partner__l10n_it_withholding_reason
+#: model:ir.model.fields,help:l10n_it_withholding_partner.field_res_users__l10n_it_withholding_reason
+msgid ""
+"Reason of the withholdings on the payments to the partner, when it depends "
+"on the partner rather than on the tax, e.g. Q for the single-firm agents and"
+" R for the multi-firm agents."
+msgstr ""
+"Causale delle ritenute sui pagamenti al partner, quando dipende dal "
+"partner più che dall'imposta, per esempio Q per gli agenti monomandatari e R "
+"per i plurimandatari."
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields,field_description:l10n_it_withholding_partner.field_res_partner__l10n_it_withholding_reason
+#: model:ir.model.fields,field_description:l10n_it_withholding_partner.field_res_users__l10n_it_withholding_reason
+msgid "Withholding Reason"
+msgstr "Causale ritenuta"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__a
+msgid "[A] Autonomous work in the fields of art or profession"
+msgstr ""
+"[A] Prestazioni di lavoro autonomo rientranti nell’esercizio di arte o "
+"professione abituale"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__b
+msgid ""
+"[B] Income from the use of intellectual properties or patents or processes, "
+"formulas and informations in the fields of science, commerce or science"
+msgstr ""
+"[B] Utilizzazione economica, da parte dell’autore o dell’inventore, di opere "
+"dell’ingegno, di brevetti industriali e di processi, relativi a esperienze "
+"acquisite in campo industriale, commerciale o scientifico"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__c
+msgid ""
+"[C] Income from work as part of association groups or other cooperation "
+"determined by contracts"
+msgstr ""
+"[C] Utili derivanti da contratti di associazione in partecipazione e da "
+"contratti di cointeressenza, quando l’apporto è costituito esclusivamente "
+"dalla prestazione di lavoro"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__d
+msgid "[D] Income as partner or founder of a corporation"
+msgstr ""
+"[D] Utili spettanti ai soci promotori e ai soci fondatori delle società di "
+"capitali"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__e
+msgid "[E] Income from client-related bill protests made by town secretaries"
+msgstr "[E] Levata di protesti cambiari da parte dei segretari comunali"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__g
+msgid "[G] Compensation for the end of a professional sport career"
+msgstr ""
+"[G] Indennità corrisposte per la cessazione di attività sportiva "
+"professionale"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__h
+msgid ""
+"[H] Compensation for the end of a societary career (excluded those earned "
+"before 31.12.2003) and already taxed"
+msgstr ""
+"[H] Indennità corrisposte per la cessazione dei rapporti di agenzia delle "
+"persone fisiche e delle società di persone, con esclusione delle somme "
+"maturate entro il 31.12.2003, già imputate per competenza"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__i
+msgid "[I] Compensation for the end of a notary career"
+msgstr "[I] Indennità corrisposte per la cessazione da funzioni notarili"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__k
+msgid "[K] Civil service checks, ref art. 16 D.lgs. n.40 6/03/2017"
+msgstr ""
+"[K] Assegni di servizio civile di cui all’art. 16 del D.lgs. n. 40 del 6 "
+"marzo 2017"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__l1
+msgid ""
+"[L1] Income from the use of intellectual properties or patents or processes,"
+" formulas and informations in the fields of science, commerce or science, "
+"from someone who actively bought the use rights"
+msgstr ""
+"[L1] Redditi derivanti dall’utilizzazione economica di opere dell’ingegno, "
+"di brevetti industriali e di processi, che sono percepiti da soggetti che "
+"abbiano acquistato a titolo oneroso i diritti alla loro utilizzazione"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__l
+msgid ""
+"[L] Income from the use of intellectual properties or patents or processes, "
+"formulas and informations in the fields of science, commerce or science, but"
+" not made by the author/inventor"
+msgstr ""
+"[L] Utilizzazione economica, da parte di soggetto diverso dall’autore o "
+"dall’inventore, di opere dell’ingegno, di brevetti industriali e di "
+"processi, formule e informazioni relative a esperienze acquisite"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__m1
+msgid "[M1] Incomes due for an obligation to act, not to act, or to allow"
+msgstr ""
+"[M1] Redditi derivanti dall’assunzione di obblighi di fare, di non fare o "
+"permettere"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__m2
+msgid ""
+"[M2] Autonomous work which isn't part of usual professional/artistic duties,"
+" or incomes due for an obligation to act, not to act, or to allow - that "
+"require being registered to the \"Gestione separata\""
+msgstr ""
+"[M2] Prestazioni di lavoro autonomo non esercitate abitualmente per le quali "
+"sussiste l’obbligo di iscrizione alla Gestione Separata ENPAPI"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__m
+msgid ""
+"[M] Autonomous work which isn't part of usual professional/artistic duties, "
+"or incomes due for an obligation to act, not to act, or to allow"
+msgstr ""
+"[M] Prestazioni di lavoro autonomo non esercitate abitualmente, obblighi di "
+"fare, di non fare o permettere"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__n
+msgid ""
+"[N] Compensation for travel, expenses, prizes, or other compensations for "
+"amateur sport activities"
+msgstr ""
+"[N] Indennità di trasferta, rimborso forfettario di spese, premi e compensi "
+"erogati nell’esercizio diretto di attività sportive dilettantistiche"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__o1
+msgid ""
+"[O1] Incomes due for an obligation to act, not to act, or to allow - that do"
+" not require being registered to the \"Gestione Separata\""
+msgstr ""
+"[O1] Redditi derivanti dall’assunzione di obblighi di fare, di non fare o "
+"permettere, per le quali non sussiste l’obbligo di iscrizione alla gestione "
+"separata (Circ. INPS n. 104/2001)"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__o
+msgid ""
+"[O] Autonomous work which isn't part of usual professional/artistic duties, "
+"or incomes due for an obligation to act, not to act, or to allow - that do "
+"not require being registered to the \"Gestione separata\""
+msgstr ""
+"[O] Prestazioni di lavoro autonomo non esercitate abitualmente, obblighi di "
+"fare, di non fare o permettere, per le quali non sussiste l’obbligo di "
+"iscrizione alla gestione separata (Circ. Inps 104/2001)"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__p
+msgid ""
+"[P] Compensation for people residing abroad for continuous use or concession"
+" of industrial machinery, commercial or scientific tools that are on the "
+"Italian soil"
+msgstr ""
+"[P] Compensi corrisposti a soggetti non residenti privi di stabile "
+"organizzazione per l’uso o la concessione in uso di attrezzature "
+"industriali, commerciali o scientifiche che si trovano nel territorio dello "
+"Stato"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__q
+msgid "[Q] Provisions for exclusive agents or sales representatives' work"
+msgstr ""
+"[Q] Provvigioni corrisposte ad agente o rappresentante di commercio "
+"monomandatario"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__r
+msgid "[R] Provisions for non-exclusive agents or sales representatives' work"
+msgstr ""
+"[R] Provvigioni corrisposte ad agente o rappresentante di commercio "
+"plurimandatario"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__s
+msgid "[S] Provisions for commissioner work"
+msgstr "[S] Provvigioni corrisposte a commissionario"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__t
+msgid "[T] Provisions for mediator work"
+msgstr "[T] Provvigioni corrisposte a mediatore"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__u
+msgid "[U] Provisions for procurer work"
+msgstr "[U] Provvigioni corrisposte a procacciatore di affari"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__v1
+msgid ""
+"[V1] Income from unusual commercial activities (such as provisions for "
+"occasional work or sales representative, mediator, procurer)"
+msgstr ""
+"[V1] Redditi derivanti da attività commerciali non esercitate abitualmente "
+"(ad esempio, provvigioni corrisposte per prestazioni occasionali ad agente o "
+"rappresentante di commercio, mediatore, procacciatore d’affari);"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__v2
+msgid ""
+"[V2] Income from unusual work activities from door-to-door sales "
+"representatives"
+msgstr ""
+"[V2] Redditi derivanti dalle prestazioni non esercitate abitualmente rese "
+"dagli incaricati alla vendita diretta a domicilio;"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__v
+msgid ""
+"[V] Provisions for door-to-door sales persons and newspaper selling in "
+"kiosks"
+msgstr ""
+"[V] Provvigioni corrisposte a incaricato per le vendite a domicilio e "
+"provvigioni corrisposte a incaricato per la vendita porta a porta e per la "
+"vendita ambulante di giornali quotidiani e periodici (L. 25.02.1987, n. 67)"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__w
+msgid ""
+"[W] Income from 2015 tinders subject to law art. 25-ter D.P.R. 600/1973"
+msgstr "[W] Redditi da appalti soggetti all’art. 25-ter del D.P.R. 600/1973"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__x
+msgid ""
+"[X] Income from 2014 for foreign companies or institutions subject to law "
+"art. 26-quater, c. 1, lett. a) and b) D.P.R. 600/1973"
+msgstr ""
+"[X] Canoni corrisposti nel 2004 da società o enti residenti, ovvero da "
+"stabili organizzazioni di società estere di cui all’art. 26-quater, c. 1, "
+"lett. a) e b) D.P.R. 600/1973"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__y
+msgid ""
+"[Y] Income from 1.01.2005 to 26.07.2005 from companies or institutions not "
+"included in the description above"
+msgstr ""
+"[Y] Canoni corrisposti dal 1.01.2005 al 26.07.2005 da soggetti di cui al "
+"punto precedente"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__zo
+msgid "[ZO] Other reason"
+msgstr "[Z0] Titolo diverso dai precedenti"
+
+#. module: l10n_it_withholding_partner
+#: model:ir.model.fields.selection,name:l10n_it_withholding_partner.selection__res_partner__l10n_it_withholding_reason__z
+msgid "[Z] Deprecated"
+msgstr "[Z] Obsoleto"
