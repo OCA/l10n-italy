@@ -439,6 +439,30 @@ class TestFatturaPAXMLValidation(Common):
         # Assert
         self.assertEqual(len(invoice.invoice_line_ids), 2)
 
+    def test_max_import_detail_level_simplified_invoice(self):
+        """A simplified invoice (FSM10) has no NumeroLinea in its lines:
+        it is imported with the maximum detail level too."""
+        # pre-condition
+        self.assertEqual(self.company.l10n_it_edi_import_detail_level, "max")
+
+        # Act
+        invoice = self._assert_import_invoice(
+            "IT01234567890_FSM10.xml",
+            [
+                {
+                    "move_type": "in_refund",
+                    "company_id": self.company.id,
+                },
+            ],
+        )
+
+        # Assert
+        self.assertEqual(
+            invoice.l10n_it_edi_line_ids.mapped("name"),
+            ["IVA ANNO PRECEDENTE", "TOTALE IMPORTO IN ADDEBITO"],
+        )
+        self.assertEqual(invoice.l10n_it_edi_line_ids.mapped("line_number"), [0, 0])
+
     def test_partner_import_detail_level(self):
         """If import detail level is Maximum in the Company
         and minimum in the partner,
