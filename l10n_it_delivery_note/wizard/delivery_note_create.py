@@ -1,8 +1,6 @@
 # Copyright (c) 2019, Link IT Europe Srl
 # @author: Matteo Bilotta <mbilotta@linkeurope.it>
 
-import datetime
-
 from odoo import api, fields, models
 
 
@@ -12,7 +10,7 @@ class StockDeliveryNoteCreateWizard(models.TransientModel):
     _description = "Delivery Note Creator"
 
     def _default_date(self):
-        return datetime.date.today()
+        return fields.Date.context_today(self)
 
     def _default_type(self):
         active_ids = self.env.context.get("active_ids", [])
