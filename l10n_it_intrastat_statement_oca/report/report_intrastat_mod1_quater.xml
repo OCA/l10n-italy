@@ -148,7 +148,7 @@
                                                 </td>
                                                 <td>
                                                     <span
-                                                        t-field="l.intrastat_code_id"
+                                                        t-field="l.l10n_it_intrastat_code_id"
                                                     />
                                                 </td>
                                                 <td>

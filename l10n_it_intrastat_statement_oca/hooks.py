@@ -11,6 +11,18 @@ def pre_absorb_old_module(env):
     if not openupgrade.is_module_installed(env.cr, OLD_MODULE_NAME):
         return
 
+    openupgrade.rename_fields(
+        env,
+        [
+            (
+                "account.intrastat.statement.section",
+                "account.intrastat.statement.section",
+                "intrastat_code_id",
+                "l10n_it_intrastat_code_id",
+            ),
+        ],
+    )
+
     openupgrade.update_module_names(
         env.cr,
         [

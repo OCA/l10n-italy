@@ -87,7 +87,7 @@ class TestIntrastatStatement(TransactionCase):
                 "weight": 0.01,
                 "default_code": "E-COM11",
                 "intrastat_type": "good",
-                "intrastat_code_id": self.intrastat_01012100.id,
+                "l10n_it_intrastat_code_id": self.intrastat_01012100.id,
             }
         )
         self.service01 = self.env["product.product"].create(
@@ -96,7 +96,7 @@ class TestIntrastatStatement(TransactionCase):
                 "type": "service",
                 "list_price": 30.75,
                 "intrastat_type": "service",
-                "intrastat_code_id": self.intrastat_01012100.id,
+                "l10n_it_intrastat_code_id": self.intrastat_01012100.id,
             }
         )
         # Demo tax is in another company than current user's company.
