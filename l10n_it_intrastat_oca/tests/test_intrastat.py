@@ -43,7 +43,7 @@ class TestIntrastat(AccountTestInvoicingCommon):
                 "weight": 0.01,
                 "default_code": "E-COM11",
                 "intrastat_type": "good",
-                "intrastat_code_id": cls.intrastat_01012100.id,
+                "l10n_it_intrastat_code_id": cls.intrastat_01012100.id,
             }
         )
         cls.account_account_model = cls.env["account.account"]
@@ -139,7 +139,7 @@ class TestIntrastat(AccountTestInvoicingCommon):
                 "weight": 0.0,
                 "default_code": "E-COM11",
                 "intrastat_type": "good",
-                "intrastat_code_id": self.intrastat_01012100.id,
+                "l10n_it_intrastat_code_id": self.intrastat_01012100.id,
                 "attribute_line_ids": [
                     Command.create(
                         {
@@ -178,7 +178,7 @@ class TestIntrastat(AccountTestInvoicingCommon):
                 "type": "consu",
                 "uom_id": self.env.ref("uom.product_uom_gram").id,
                 "intrastat_type": "good",
-                "intrastat_code_id": self.intrastat_01012100.id,
+                "l10n_it_intrastat_code_id": self.intrastat_01012100.id,
             }
         )
         invoice = self.init_invoice(

@@ -27,6 +27,30 @@ def pre_absorb_old_module(env):
     if not openupgrade.is_module_installed(env.cr, OLD_MODULE_NAME):
         return
 
+    openupgrade.rename_fields(
+        env,
+        [
+            (
+                "product.category",
+                "product.category",
+                "intrastat_code_id",
+                "l10n_it_intrastat_code_id",
+            ),
+            (
+                "product.template",
+                "product.template",
+                "intrastat_code_id",
+                "l10n_it_intrastat_code_id",
+            ),
+            (
+                "account.invoice.intrastat",
+                "account.invoice.intrastat",
+                "intrastat_code_id",
+                "l10n_it_intrastat_code_id",
+            ),
+        ],
+    )
+
     if _is_oca_version(env):
         openupgrade.update_module_names(
             env.cr,
