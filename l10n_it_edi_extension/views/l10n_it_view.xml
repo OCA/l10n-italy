@@ -42,6 +42,7 @@
                     string="Other Data"
                     readonly="1"
                     column_invisible="parent.country_code != 'IT'"
+                    optional="show"
                 />
                 <button
                     name="action_open_other_data"
