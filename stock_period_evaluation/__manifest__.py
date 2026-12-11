@@ -7,7 +7,7 @@
 {
     "name": "Stock Period Evaluation",
     "summary": "Stock evaluation with FIFO, LIFO and average methods",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "author": "Pordenone Linux User Group (PNLUG), Odoo Community Association (OCA), "
     "Dinamiche Aziendali srl, Sergio Corato",
     "category": "Warehouse",
