@@ -33,11 +33,6 @@ msgstr ""
 "        "
 
 #. module: stock_period_evaluation
-#: model:ir.model.fields.selection,name:stock_period_evaluation.selection__stock_close_period__force_evaluation_method__lifo
-msgid "  LIFO (continuous)"
-msgstr "  LIFO (continuo)"
-
-#. module: stock_period_evaluation
 #: model_terms:ir.ui.view,arch_db:stock_period_evaluation.stock_period_evaluation_line_form
 msgid "Amount"
 msgstr "Importo"
@@ -197,8 +192,8 @@ msgstr "Esporta chiusura di magazzino in XLSX"
 
 #. module: stock_period_evaluation
 #: model:ir.model.fields.selection,name:stock_period_evaluation.selection__stock_close_period__force_evaluation_method__fifo
-msgid "FIFO"
-msgstr "FIFO"
+msgid "FIFO (continuous)"
+msgstr ""
 
 #. module: stock_period_evaluation
 #: model:ir.model.fields,field_description:stock_period_evaluation.field_stock_close_import_wizard__file
@@ -213,7 +208,8 @@ msgstr "Forza metodo di valutazione"
 #. module: stock_period_evaluation
 #: model:ir.model.fields,help:stock_period_evaluation.field_stock_close_period__force_evaluation_method
 msgid "Force Evaluation method will be used only for compute purchase costs."
-msgstr "Forza metodo di valutazione utilizzato solo per calcolo costi acquisti."
+msgstr ""
+"Forza metodo di valutazione utilizzato solo per calcolo costi acquisti."
 
 #. module: stock_period_evaluation
 #: model_terms:ir.ui.view,arch_db:stock_period_evaluation.stock_period_evaluation_line_search
@@ -259,7 +255,13 @@ msgstr "Riferimento interno"
 msgid ""
 "It's not possible to continue the execution.There are products with "
 "quantities < 0."
-msgstr "Non è possibile continuare l'esecuzione. Ci sono prodotti con quantità < 0."
+msgstr ""
+"Non è possibile continuare l'esecuzione. Ci sono prodotti con quantità < 0."
+
+#. module: stock_period_evaluation
+#: model:ir.model.fields.selection,name:stock_period_evaluation.selection__stock_close_period__force_evaluation_method__lifo
+msgid "LIFO (continuous)"
+msgstr ""
 
 #. module: stock_period_evaluation
 #: model:ir.model.fields,field_description:stock_period_evaluation.field_stock_close_period__last_close_date
@@ -532,7 +534,6 @@ msgstr "Totale"
 
 #. module: stock_period_evaluation
 #. odoo-python
-#: code:addons/stock_period_evaluation/models/stock_move.py:0
 #: code:addons/stock_period_evaluation/models/stock_move_line.py:0
 msgid "Total: %s"
 msgstr "Totale: %s"
@@ -593,3 +594,9 @@ msgstr "es. Chiusura anno ANNO"
 #: model_terms:ir.ui.view,arch_db:stock_period_evaluation.stock_period_evaluation_line_search
 msgid "stock Close Period Lines"
 msgstr "Righe chiusura di magazzino"
+
+#~ msgid "  LIFO (continuous)"
+#~ msgstr "  LIFO (continuo)"
+
+#~ msgid "FIFO"
+#~ msgstr "FIFO"
