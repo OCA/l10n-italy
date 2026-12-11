@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -25,6 +25,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_it_edi_extension/models/account_move.py:0
 msgid "%(count)s self-invoices sent to the SdI."
+msgstr ""
+
+#. module: l10n_it_edi_extension
+#. odoo-python
+#: code:addons/l10n_it_edi_extension/models/account_move.py:0
+msgid ".//DatiVeicoli"
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -112,11 +118,6 @@ msgstr ""
 msgid ""
 "At least one of Text Reference, Number Reference, or Date Reference must be "
 "provided."
-msgstr ""
-
-#. module: l10n_it_edi_extension
-#: model:ir.model,name:l10n_it_edi_extension.model_ir_attachment
-msgid "Attachment"
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -264,6 +265,8 @@ msgid "Discount and Supplement Details"
 msgstr ""
 
 #. module: l10n_it_edi_extension
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_activity_progress__display_name
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_article_code__display_name
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_discount_rise_price__display_name
@@ -273,6 +276,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_summary_data__display_name
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_city_it_code__display_name
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_city_it_code_distinct__display_name
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_partner__display_name
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_wizard_compute_fc__display_name
 msgid "Display Name"
 msgstr ""
@@ -376,6 +382,12 @@ msgid "E-invoice activity progress"
 msgstr ""
 
 #. module: l10n_it_edi_extension
+#. odoo-python
+#: code:addons/l10n_it_edi_extension/wizards/l10n_it_edi_import_file_wizard.py:0
+msgid "E-invoice already exists: %s"
+msgstr ""
+
+#. module: l10n_it_edi_extension
 #: model:ir.model,name:l10n_it_edi_extension.model_l10n_it_edi_line_other_data
 msgid "E-invoice line other data"
 msgstr ""
@@ -440,6 +452,8 @@ msgid ""
 msgstr ""
 
 #. module: l10n_it_edi_extension
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move_line__id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_activity_progress__id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_article_code__id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_discount_rise_price__id
@@ -449,6 +463,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_summary_data__id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_city_it_code__id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_city_it_code_distinct__id
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_res_partner__id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_wizard_compute_fc__id
 msgid "ID"
 msgstr ""
@@ -475,6 +492,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_bank_statement_line__l10n_it_edi_ext_attachment_in_id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move__l10n_it_edi_ext_attachment_in_id
 msgid "Imported Electronic Bill"
+msgstr ""
+
+#. module: l10n_it_edi_extension
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_bank_statement_line__l10n_it_edi_ext_attachment_in_preview_link
+#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move__l10n_it_edi_ext_attachment_in_preview_link
+msgid "Imported Electronic Bill Preview link"
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -507,12 +530,6 @@ msgid "Individual Data"
 msgstr ""
 
 #. module: l10n_it_edi_extension
-#. odoo-python
-#: code:addons/l10n_it_edi_extension/models/ir_attachment.py:0
-msgid "Invalid xml %s."
-msgstr ""
-
-#. module: l10n_it_edi_extension
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_line__invoice_id
 msgid "Invoice"
 msgstr ""
@@ -521,11 +538,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_line__invoice_line_id
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_line_other_data__move_line_id
 msgid "Invoice Line"
-msgstr ""
-
-#. module: l10n_it_edi_extension
-#: model:ir.model,name:l10n_it_edi_extension.model_account_journal
-msgid "Journal"
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -781,6 +793,7 @@ msgstr ""
 
 #. module: l10n_it_edi_extension
 #. odoo-python
+#: code:addons/l10n_it_edi_extension/models/account_move_line.py:0
 #: code:addons/l10n_it_edi_extension/models/l10n_it_edi_line_other_data.py:0
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move_line__l10n_it_edi_other_data_ids
 msgid "Other Management Data"
@@ -832,12 +845,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_bank_statement_line__l10n_it_edi_attachment_preview_link
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move__l10n_it_edi_attachment_preview_link
 msgid "Preview link"
-msgstr ""
-
-#. module: l10n_it_edi_extension
-#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_bank_statement_line__l10n_it_edi_ext_attachment_in_preview_link
-#: model:ir.model.fields,field_description:l10n_it_edi_extension.field_account_move__l10n_it_edi_ext_attachment_in_preview_link
-msgid "Preview link for imported Electronic Bill"
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -993,6 +1000,12 @@ msgid "Sex"
 msgstr ""
 
 #. module: l10n_it_edi_extension
+#. odoo-python
+#: code:addons/l10n_it_edi_extension/models/account_move.py:0
+msgid "Show preview"
+msgstr ""
+
+#. module: l10n_it_edi_extension
 #: model:ir.model.fields.selection,name:l10n_it_edi_extension.selection__l10n_it_edi_summary_data__payability__s
 msgid "Split payment"
 msgstr ""
@@ -1059,13 +1072,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_it_edi_extension/models/account_move.py:0
 msgid ""
-"Taxed amount (%(tax_amount)s}) does not match with e-invoice taxed amount "
+"Taxed amount (%(tax_amount)s) does not match with e-invoice taxed amount "
 "(%(edi_tax_amount)s)"
 msgstr ""
 
 #. module: l10n_it_edi_extension
 #: model:ir.model.fields,field_description:l10n_it_edi_extension.field_l10n_it_edi_line_other_data__text_ref
 msgid "Text Reference"
+msgstr ""
+
+#. module: l10n_it_edi_extension
+#. odoo-python
+#: code:addons/l10n_it_edi_extension/controllers/portal.py:0
+msgid "The e-invoice %s cannot be decoded."
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -1099,6 +1118,12 @@ msgstr ""
 #. module: l10n_it_edi_extension
 #: model:ir.model.fields.selection,name:l10n_it_edi_extension.selection__account_move__l10n_it_edi_sender__tz
 msgid "Third Person"
+msgstr ""
+
+#. module: l10n_it_edi_extension
+#. odoo-python
+#: code:addons/l10n_it_edi_extension/wizards/l10n_it_edi_import_file_wizard.py:0
+msgid "This invoice was imported from .zip file"
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -1144,8 +1169,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_it_edi_extension/models/account_move.py:0
 msgid ""
-"Untaxed amount (%(amount_untaxed)s}) minus rounding (%(rounding)s}) does not"
-" match with e-invoice untaxed amount %(edi_amount_untaxed)s)"
+"Untaxed amount (%(amount_untaxed)s) minus rounding (%(rounding)s) does not "
+"match with e-invoice untaxed amount (%(edi_amount_untaxed)s)"
 msgstr ""
 
 #. module: l10n_it_edi_extension
@@ -1325,6 +1350,6 @@ msgstr ""
 
 #. module: l10n_it_edi_extension
 #. odoo-python
-#: code:addons/l10n_it_edi_extension/__init__.py:0
-msgid "from XML file:"
+#: code:addons/l10n_it_edi_extension/models/account_move_line.py:0
+msgid "move_line_id"
 msgstr ""
