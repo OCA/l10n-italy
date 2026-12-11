@@ -728,7 +728,8 @@ class AccountMoveInherit(models.Model):
                 move_line.l10n_it_edi_admin_ref = admin_ref
 
             vals = {
-                "line_number": int(get_text(element, ".//NumeroLinea")),
+                # simplified invoices (FSM10) have no NumeroLinea
+                "line_number": int(get_text(element, ".//NumeroLinea") or 0),
                 "service_type": get_text(element, ".//TipoCessionePrestazione"),
                 "name": " ".join(get_text(element, ".//Descrizione").split()),
                 "qty": float(get_text(element, ".//Quantita") or 0),
