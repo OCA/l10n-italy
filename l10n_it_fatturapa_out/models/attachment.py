@@ -43,6 +43,13 @@ class FatturaPAAttachment(models.Model):
         default="ready",
         tracking=True,
     )
+    fatturapa_preview_style = fields.Selection(
+        selection="_get_fatturapa_preview_style_selection",
+        string="Preview Format Style",
+        default=lambda self: self.env.company.fatturapa_preview_style,
+        help="Stylesheet used to display the preview of this e-invoice. "
+        "If not set, the company's one is used.",
+    )
     sending_user = fields.Many2one(
         comodel_name="res.users",
         readonly=True,
@@ -57,6 +64,10 @@ class FatturaPAAttachment(models.Model):
             "The name of the e-invoice file must be unique!",
         )
     ]
+
+    @api.model
+    def _get_fatturapa_preview_style_selection(self):
+        return self.env["res.company"]._fields["fatturapa_preview_style"].selection
 
     @api.model
     def get_file_vat(self):

@@ -1060,6 +1060,35 @@ class TestFatturaPAXMLValidation(FatturaPACommon):
         preview_action = e_invoice.ftpa_preview()
         self.assertEqual(preview_action["url"], e_invoice.ftpa_preview_link)
 
+    def test_preview_style(self):
+        """The preview uses the style selected on the e-invoice."""
+        e_invoice = self._create_e_invoice()
+        self.assertEqual(
+            e_invoice.ir_attachment_id.res_model,
+            "fatturapa.attachment.out",
+        )
+        e_invoice.fatturapa_preview_style = "FoglioStileSouthTyrol-bilingue.xsl"
+        preview = e_invoice.get_fattura_elettronica_preview(e_invoice.ir_attachment_id)
+        self.assertIn("Italienische elektronische Rechnung", preview)
+
+    def test_preview_style_default_from_company(self):
+        """The style of a new e-invoice defaults to the company's one."""
+        self.env.company.fatturapa_preview_style = "FoglioStileAssoSoftware.xsl"
+        e_invoice = self._create_e_invoice()
+        self.assertEqual(
+            e_invoice.fatturapa_preview_style,
+            "FoglioStileAssoSoftware.xsl",
+        )
+
+    def test_preview_style_parameter(self):
+        """An explicit style overrides the one selected on the e-invoice."""
+        e_invoice = self._create_e_invoice()
+        preview = e_invoice.get_fattura_elettronica_preview(
+            e_invoice.ir_attachment_id,
+            preview_style="FoglioStileSouthTyrol-bilingue.xsl",
+        )
+        self.assertIn("Italienische elektronische Rechnung", preview)
+
     def test_no_export_bill(self):
         invoice = self.invoice_model.create(
             {
