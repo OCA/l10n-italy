@@ -24,11 +24,6 @@ msgid ""
 msgstr ""
 
 #. module: stock_period_evaluation
-#: model:ir.model.fields.selection,name:stock_period_evaluation.selection__stock_close_period__force_evaluation_method__lifo
-msgid "  LIFO (continuous)"
-msgstr ""
-
-#. module: stock_period_evaluation
 #: model_terms:ir.ui.view,arch_db:stock_period_evaluation.stock_period_evaluation_line_form
 msgid "Amount"
 msgstr ""
@@ -188,7 +183,7 @@ msgstr ""
 
 #. module: stock_period_evaluation
 #: model:ir.model.fields.selection,name:stock_period_evaluation.selection__stock_close_period__force_evaluation_method__fifo
-msgid "FIFO"
+msgid "FIFO (continuous)"
 msgstr ""
 
 #. module: stock_period_evaluation
@@ -250,6 +245,11 @@ msgstr ""
 msgid ""
 "It's not possible to continue the execution.There are products with "
 "quantities < 0."
+msgstr ""
+
+#. module: stock_period_evaluation
+#: model:ir.model.fields.selection,name:stock_period_evaluation.selection__stock_close_period__force_evaluation_method__lifo
+msgid "LIFO (continuous)"
 msgstr ""
 
 #. module: stock_period_evaluation
