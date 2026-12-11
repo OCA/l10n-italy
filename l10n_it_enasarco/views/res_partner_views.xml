@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LorenzoC0, Innovyou
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_partner_form_agent_enasarco" model="ir.ui.view">
+        <field name="name">res.partner.form.agent.enasarco</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="commission_oca.view_partner_form_agent" />
+        <field name="arch" type="xml">
+            <field name="settlement" position="after">
+                <field name="enasarco_type" />
+                <field
+                    name="l10n_it_withholding_reason"
+                    invisible="not enasarco_type"
+                    required="enasarco_type"
+                />
+                <field
+                    name="enasarco_tax_id"
+                    invisible="enasarco_type != 'individual'"
+                    required="enasarco_type == 'individual'"
+                />
+                <field name="enasarco_firr" invisible="not enasarco_type" />
+                <field name="enasarco_date_start" invisible="not enasarco_type" />
+                <field name="enasarco_date_end" invisible="not enasarco_type" />
+            </field>
+        </field>
+    </record>
+</odoo>
