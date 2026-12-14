@@ -2,10 +2,9 @@
 #  Copyright 2025 Simone Rubino
 #  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import base64
-
 from odoo import tools
 from odoo.fields import Command
+from odoo.tools import BinaryBytes
 
 from odoo.addons.l10n_it_edi.tests.common import TestItEdi
 
@@ -121,7 +120,7 @@ class Common(TestItEdi):
     def _import_moves_from_zip(self, zip_name):
         path = f"{self.module}/tests/import_xmls/{zip_name}"
         with tools.file_open(path, mode="rb") as file:
-            encoded_file = base64.encodebytes(file.read())
+            encoded_file = BinaryBytes(file.read())
 
         wizard_attachment_import = (
             self.env["l10n_it_edi.import_file_wizard"]

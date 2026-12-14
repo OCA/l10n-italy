@@ -17,7 +17,8 @@
                             E-bills import detail level
                     </span>
                         <span
-                            class="fa fa-lg fa-building-o"
+                            class="oi oi-lg ms-2"
+                            data-icon="business"
                             title="Values set here are company-specific."
                         />
                         <div class="text-muted">

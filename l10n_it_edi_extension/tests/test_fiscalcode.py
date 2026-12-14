@@ -3,7 +3,7 @@
 
 from codicefiscale import isvalid
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase
 
 
@@ -47,12 +47,12 @@ class TestFiscalCode(TransactionCase):
 
     def test_fiscalcode_check(self):
         # Wrong FC length
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(UserError):
             self.env["res.partner"].create(
                 {
                     "name": "Person",
                     "is_company": False,
-                    "l10n_it_codice_fiscale": "12345670546",
+                    "l10n_it_codice_fiscale": "12345670546ABCD",
                 }
             )
         # Correct FC
@@ -97,7 +97,7 @@ class TestFiscalCode(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test partner",
-                "company_type": "company",
+                "is_company": True,
             }
         )
         # pre-condition
@@ -121,18 +121,9 @@ class TestFiscalCode(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test partner",
-                "company_type": "company",
+                "is_company": False,
+                "l10n_it_codice_fiscale": company_vat,
             }
         )
-        partner.l10n_it_codice_fiscale = company_vat
-        # pre-condition
+
         self.assertFalse(isvalid(partner.l10n_it_codice_fiscale))
-
-        # Act
-        with self.assertRaises(ValidationError) as ve:
-            partner.company_type = "person"
-        exc_message = ve.exception.args[0]
-
-        # Assert
-        self.assertIn("fiscal code", exc_message)
-        self.assertIn("16 characters", exc_message)

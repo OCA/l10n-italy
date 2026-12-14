@@ -47,7 +47,7 @@ class ResPartnerInherit(models.Model):
 
     @api.constrains(
         "l10n_it_codice_fiscale",
-        "company_type",
+        "is_company",
     )
     def validate_codice_fiscale(self):
         res = super().validate_codice_fiscale()
@@ -55,14 +55,14 @@ class ResPartnerInherit(models.Model):
             if not partner.l10n_it_codice_fiscale:
                 # Because it is not mandatory
                 continue
-            elif partner.company_type == "person":
+            elif not partner.is_company:
                 # Person case
-                if partner.company_name:
-                    # In E-commerce, if there is company_name,
+                if partner.parent_name:
+                    # In E-commerce, if there is a parent company,
                     # the user might insert VAT in l10n_it_codice_fiscale field.
                     # Perform the same check as Company case
                     continue
-                if len(partner.l10n_it_codice_fiscale) != 16:
+                if len(partner.l10n_it_codice_fiscale) not in (11, 16):
                     # Check l10n_it_codice_fiscale length of a person
                     msg = self.env._(
                         "The fiscal code '%s' must have 16 characters.",

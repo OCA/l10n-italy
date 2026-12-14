@@ -95,7 +95,7 @@
                 <AliquotaIVA>22.00</AliquotaIVA>
                 <ImponibileImporto>100.00</ImponibileImporto>
                 <Imposta>22.00</Imposta>
-                <EsigibilitaIVA>S</EsigibilitaIVA>
+                <EsigibilitaIVA>I</EsigibilitaIVA>
             </DatiRiepilogo>
         </DatiBeniServizi>
         <DatiPagamento>
@@ -103,7 +103,9 @@
             <DettaglioPagamento>
                 <ModalitaPagamento>MP05</ModalitaPagamento>
                 <DataScadenzaPagamento>2019-01-01</DataScadenzaPagamento>
-                <ImportoPagamento>100.00</ImportoPagamento>
+                <ImportoPagamento>122.00</ImportoPagamento>
+                <IstitutoFinanziario>BIG BANK</IstitutoFinanziario>
+                <BIC>BIGGBANQ</BIC>
                 <CodicePagamento>INV/2019/00001</CodicePagamento>
             </DettaglioPagamento>
         </DatiPagamento>

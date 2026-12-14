@@ -99,6 +99,8 @@
                 <ModalitaPagamento>MP05</ModalitaPagamento>
                 <DataScadenzaPagamento>2019-01-01</DataScadenzaPagamento>
                 <ImportoPagamento>122.00</ImportoPagamento>
+                <IstitutoFinanziario>BIG BANK</IstitutoFinanziario>
+                <BIC>BIGGBANQ</BIC>
                 <CodicePagamento>INV/2019/00001</CodicePagamento>
             </DettaglioPagamento>
         </DatiPagamento>

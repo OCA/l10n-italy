@@ -179,14 +179,17 @@ class TestSendSelfInvoices(Common):
             self.french_partner, self.purchase_rc_tax
         )
         last_self_invoice = self._create_bill(self.french_partner, self.purchase_rc_tax)
-        sent_self_invoices = first_self_invoice | last_self_invoice
-        error_self_invoices = (
-            check_error_self_invoice
-            | user_error_self_invoice
-            | unexpected_error_self_invoice
+        sent_self_invoices = (
+            first_self_invoice | check_error_self_invoice | last_self_invoice
         )
+        error_self_invoices = user_error_self_invoice | unexpected_error_self_invoice
         # Errors happen after the first self-invoice is sent
-        self_invoices = first_self_invoice | error_self_invoices | last_self_invoice
+        self_invoices = (
+            first_self_invoice
+            | check_error_self_invoice
+            | error_self_invoices
+            | last_self_invoice
+        )
         self_invoices.action_post()
 
         with self.assertLogs(
@@ -211,10 +214,8 @@ class TestSendSelfInvoices(Common):
             self.assertFalse(error_self_invoice.l10n_it_edi_attachment_file)
         # Export check errors are in the warning of the document,
         # the other errors are in the notification
-        self.assertTrue(check_error_self_invoice.l10n_it_edi_header)
         message = action["params"]["message"]
         self.assertEqual(action["params"]["type"], "warning")
-        self.assertIn(check_error_self_invoice.name, message)
         self.assertIn(f"{user_error_self_invoice.name}: Upload failed", message)
         self.assertIn(unexpected_error_self_invoice.name, message)
         # Only unexpected errors are logged

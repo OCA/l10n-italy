@@ -46,7 +46,8 @@
                     <IdCodice>OO99999999999</IdCodice>
                 </IdFiscaleIVA>
                 <Anagrafica>
-                    <Denominazione>US Partner</Denominazione>
+                    <Nome>US</Nome>
+                    <Cognome>Partner</Cognome>
                 </Anagrafica>
             </DatiAnagrafici>
             <Sede>
@@ -104,6 +105,8 @@
                 <ModalitaPagamento>MP05</ModalitaPagamento>
                 <DataScadenzaPagamento>2024-08-07</DataScadenzaPagamento>
                 <ImportoPagamento>1068.11</ImportoPagamento>
+                <IstitutoFinanziario>BIG BANK</IstitutoFinanziario>
+                <BIC>BIGGBANQ</BIC>
                 <CodicePagamento>INV/2024/00001</CodicePagamento>
             </DettaglioPagamento>
         </DatiPagamento>

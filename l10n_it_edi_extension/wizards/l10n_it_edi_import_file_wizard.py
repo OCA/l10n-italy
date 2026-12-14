@@ -1,7 +1,6 @@
 # Copyright 2025 Giuseppe Borruso - Dinamiche Aziendali srl
 #  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import base64
 import io
 import logging
 import os
@@ -10,7 +9,7 @@ import zipfile
 from odoo import fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
-from odoo.tools import html_escape
+from odoo.tools import BinaryBytes, html_escape
 
 _logger = logging.getLogger(__name__)
 
@@ -25,7 +24,7 @@ class EInvoiceImportFileWizard(models.TransientModel):
     def action_import(self):
         self.ensure_one()
         company = self.env.company
-        zip_binary = base64.b64decode(self.l10n_it_edi_attachment)
+        zip_binary = self.l10n_it_edi_attachment.content
         zip_io = io.BytesIO(zip_binary)
         moves = self.env["account.move"]
         skipped_files = []
@@ -94,10 +93,12 @@ class EInvoiceImportFileWizard(models.TransientModel):
                             self.env["account.move"]._unwrap_attachments(files_data)
                         )
 
-                        records = (
-                            self.env["account.move"]
-                            .with_company(company)
-                            .create([{}] * len(files_data))
+                        move_model = self.env["account.move"].with_company(company)
+                        records = move_model.create(
+                            [
+                                move_model._create_records_from_attachments_default_create_values()
+                            ]
+                            * len(files_data)
                         )
                         for record, file_data in zip(records, files_data, strict=True):
                             record.message_post(
@@ -117,7 +118,7 @@ class EInvoiceImportFileWizard(models.TransientModel):
                                 record.l10n_it_edi_attachment_name = file_data.get(
                                     "name", ""
                                 )
-                                record.l10n_it_edi_attachment_file = base64.b64encode(
+                                record.l10n_it_edi_attachment_file = BinaryBytes(
                                     file_data.get("raw", b"")
                                 )
 

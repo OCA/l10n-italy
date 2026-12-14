@@ -78,7 +78,7 @@ class TestExport(Common):
             amounts=[100],
             company=self.company,
             partner=self.italian_partner_b,
-            taxes=self.split_payment_tax,
+            taxes=self.company_data_2["default_tax_sale"],
         )
         invoice.invoice_date_due = invoice.date
         invoice.l10n_it_origin_document_type = "purchase_order"

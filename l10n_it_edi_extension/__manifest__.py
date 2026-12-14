@@ -3,7 +3,7 @@
 
 {
     "name": "Italy - E-invoicing - Base Feature",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting/Localizations/EDI",
     "development_status": "Beta",
     "summary": "E-invoice base feature",
@@ -21,7 +21,7 @@
         "partner_firstname",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/invoice_it_template.xml",
         "data/res.city.it.code.csv",
         "views/l10n_it_edi_move_line_other_data_view.xml",

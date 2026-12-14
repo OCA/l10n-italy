@@ -8,11 +8,9 @@ class EInvoiceLine(models.Model):
     _name = "l10n_it_edi.line"
     _description = "E-invoice Line"
 
-    invoice_id = fields.Many2one(
-        "account.move", string="Invoice", readonly=True, ondelete="cascade"
-    )
+    invoice_id = fields.Many2one("account.move", readonly=True, ondelete="cascade")
     invoice_line_id = fields.Many2one(
-        "account.move.line", string="Invoice Line", readonly=True, ondelete="cascade"
+        "account.move.line", readonly=True, ondelete="cascade"
     )
     line_number = fields.Integer(readonly=True)
     service_type = fields.Char(string="Sale Provision Type", readonly=True)

@@ -211,7 +211,7 @@ class AccountMoveInherit(models.Model):
             )
         )
         for invoice in invoices_to_check:
-            error_messages = list()
+            error_messages = []
 
             if error_message := invoice._l10n_it_edi_check_amount_untaxed():
                 error_messages.append(error_message)
@@ -254,13 +254,16 @@ class AccountMoveInherit(models.Model):
         # Keep core's "fatturapa" type for the e-invoice sent to the SdI
         self.ensure_one()
 
-        if filetype == "fatturapa_in":
-            if fatturapa_attachment := self.l10n_it_edi_ext_attachment_in_id:
-                return {
+        if filetype == "fatturapa_in" and (
+            fatturapa_attachment := self.l10n_it_edi_ext_attachment_in_id
+        ):
+            return [
+                {
                     "filename": fatturapa_attachment.name,
                     "filetype": "xml",
                     "content": fatturapa_attachment.raw,
                 }
+            ]
         return super()._get_invoice_legal_documents(
             filetype, allow_fallback=allow_fallback
         )
@@ -451,14 +454,14 @@ class AccountMoveInherit(models.Model):
             )
         return res
 
-    def _l10n_it_edi_get_values(self, pdf_values=None):
-        res = super()._l10n_it_edi_get_values(pdf_values)
+    def _l10n_it_edi_get_values(self, pdf_values=None, extra_attachments=None):
+        res = super()._l10n_it_edi_get_values(pdf_values, extra_attachments)
 
         causale_lines = []
         if not is_html_empty(self.narration):
             try:
                 narration_text = html2plaintext(self.narration)
-            except Exception:
+            except (AttributeError, TypeError, ValueError):
                 narration_text = ""
 
             # max length of Causale is 200
@@ -572,7 +575,8 @@ class AccountMoveInherit(models.Model):
                 [
                     {
                         "tax_rate": get_float(element_summary, ".//AliquotaIVA"),
-                        "non_taxable_nature": get_text(element_summary, ".//Natura"),
+                        "non_taxable_nature": get_text(element_summary, ".//Natura")
+                        or False,
                         "incidental_charges": get_float(
                             element_summary, ".//SpeseAccessorie"
                         ),
@@ -581,7 +585,8 @@ class AccountMoveInherit(models.Model):
                             element_summary, ".//ImponibileImporto"
                         ),
                         "amount_tax": get_float(element_summary, ".//Imposta"),
-                        "payability": get_text(element_summary, ".//EsigibilitaIVA"),
+                        "payability": get_text(element_summary, ".//EsigibilitaIVA")
+                        or False,
                         "law_reference": get_text(
                             element_summary, ".//RiferimentoNormativo"
                         ),
@@ -732,7 +737,7 @@ class AccountMoveInherit(models.Model):
 
     def _l10n_it_edi_import_line(self, element, move_line, extra_info=None):
         if extra_info is None:
-            extra_info = dict()
+            extra_info = {}
         messages_to_log = []
         company = move_line.company_id
         partner = move_line.partner_id
@@ -973,7 +978,7 @@ class AccountMoveInherit(models.Model):
             buyer_seller_info = self._l10n_it_buyer_seller_info()
             partner_info = buyer_seller_info[role]
         else:
-            partner_info = dict()
+            partner_info = {}
             self._l10n_it_edi_extend_partner_info(role, partner_info)
         return partner_info
 
@@ -981,7 +986,7 @@ class AccountMoveInherit(models.Model):
         if partner_info := self._l10n_it_edi_extension_get_partner_info_by_role(
             tree, role
         ):
-            vals = dict()
+            vals = {}
             for field_name, partner_info_xpath in [
                 ("city", "city_xpath"),
                 ("email", "email_xpath"),
@@ -1060,7 +1065,7 @@ class AccountMoveInherit(models.Model):
             if last_name := get_text(tree, partner_info["last_name_xpath"]):
                 vals["lastname"] = last_name
         else:
-            vals = dict()
+            vals = {}
         return vals
 
     def _l10n_it_edi_extension_create_partner(self, invoice_data, role):
@@ -1140,33 +1145,14 @@ class AccountMoveInherit(models.Model):
             return invoice.company_id.partner_id
         return self.env["res.partner"]
 
-    def _l10n_it_edi_extension_get_or_create_bank(self, bic, bank_name):
-        """Return a ``res.bank`` matching ``bic`` or ``bank_name``.
-
-        Search by BIC, then by name; create one when nothing matches.
-        Returns empty when both inputs are empty.
-        """
-        ResBank = self.env["res.bank"]
-        if not (bic or bank_name):
-            return ResBank
-        bank = ResBank
-        if bic:
-            bank = ResBank.search([("bic", "=", bic)], limit=1)
-        if not bank and bank_name:
-            bank = ResBank.search([("name", "=", bank_name)], limit=1)
-        if not bank:
-            bank = ResBank.create({"name": bank_name or bic, "bic": bic or False})
-        return bank
-
     def _l10n_it_edi_extension_update_partner_bank(self, tree, invoice):
-        """Fill bank_id and acc_holder_name on partner banks created on import.
+        """Fill BIC and holder name on partner banks created on import.
 
-        Core sets ``acc_number`` on ``res.partner.bank`` and stops there.
+        Core sets ``account_number`` on ``res.partner.bank`` and stops there.
         FatturaPA carries ``BIC`` and ``IstitutoFinanziario`` inside each
         ``DatiPagamento/DettaglioPagamento`` plus ``Beneficiario`` at the
-        ``DatiPagamento`` level. Map them to ``res.bank`` (creating it
-        when missing) and link the record via ``bank_id``. Values already
-        set on the partner bank stay untouched.
+        ``DatiPagamento`` level. Values already set on the partner bank stay
+        untouched.
 
         ``_l10n_it_edi_extension_get_bank_partner`` picks the partner
         the same way core does. The search filters by company so banks
@@ -1189,23 +1175,19 @@ class AccountMoveInherit(models.Model):
                 if not iban:
                     continue
                 bic = get_text(detail_node, "./BIC") or False
-                bank_name = get_text(detail_node, "./IstitutoFinanziario") or False
-                if not (bic or bank_name or holder):
+                if not (bic or holder):
                     continue
                 partner_bank = PartnerBank.search(
-                    [*bank_domain, ("acc_number", "=", iban)],
+                    [*bank_domain, ("account_number", "=", iban)],
                     limit=1,
                 )
                 if not partner_bank:
                     continue
                 vals = {}
-                if holder and not partner_bank.acc_holder_name:
-                    vals["acc_holder_name"] = holder
-                if (bic or bank_name) and not partner_bank.bank_id:
-                    if bank := self._l10n_it_edi_extension_get_or_create_bank(
-                        bic, bank_name
-                    ):
-                        vals["bank_id"] = bank.id
+                if holder and not partner_bank.holder_name:
+                    vals["holder_name"] = holder
+                if bic and not partner_bank.bank_bic:
+                    vals["bank_bic"] = bic
                 if vals:
                     partner_bank.write(vals)
 

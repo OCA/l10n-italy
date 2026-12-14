@@ -46,6 +46,12 @@ class EInvoiceLineOtherData(models.Model):
         help="RiferimentoData: Date reference",
     )
 
+    def copy_data(self, default=None):
+        values_list = super().copy_data(default)
+        for values in values_list:
+            values["name"] = self.name
+        return values_list
+
     @api.depends("name", "text_ref", "num_ref", "date_ref")
     def _compute_display_name(self):
         for record in self:

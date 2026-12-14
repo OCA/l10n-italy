@@ -7,7 +7,7 @@ from io import BytesIO
 from lxml import etree
 
 from odoo import tools
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.http import Controller, request, route
 
 _logger = logging.getLogger(__name__)
@@ -19,8 +19,11 @@ class FatturaPAController(Controller):
         return "FoglioStileAssoSoftware.xsl"
 
     def get_xml_string(self, doc_data):
+        doc_data = doc_data[0] if isinstance(doc_data, list) else doc_data
         name = doc_data.get("filename", "")
         content = doc_data.get("content", b"")
+        if hasattr(content, "content"):
+            content = content.content
         xml_tree = request.env["account.move"]._parse_xml_with_recovery(
             content, name=name
         )
@@ -64,7 +67,10 @@ class FatturaPAController(Controller):
         invoice = request.env["account.move"].browse(invoice_id).exists()
         if not invoice:
             raise request.not_found()
-        invoice.check_access("read")
+        try:
+            invoice.check_access("read")
+        except AccessError:
+            raise request.not_found() from None
 
         doc_data = invoice.sudo()._get_invoice_legal_documents(filetype)
         if not doc_data:
@@ -73,7 +79,11 @@ class FatturaPAController(Controller):
         html = self.get_fattura_elettronica_preview(doc_data)
         if isinstance(html, bytes):
             html = html.decode()
-        pdf = request.env["ir.actions.report"]._run_wkhtmltopdf([html])
+        pdf = (
+            request.env["ir.actions.report"]
+            .sudo()
+            ._run_pdf_engine_without_processing("wkhtmltopdf", [html])
+        )
 
         pdfhttpheaders = [
             ("Content-Type", "application/pdf"),

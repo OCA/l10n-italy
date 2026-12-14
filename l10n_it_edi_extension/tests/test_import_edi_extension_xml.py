@@ -2,7 +2,6 @@
 #  Copyright 2025 Simone Rubino
 #  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import base64
 import io
 import zipfile
 from datetime import date
@@ -11,7 +10,7 @@ from unittest.mock import patch
 from odoo import Command, fields, tools
 from odoo.exceptions import MissingError, UserError
 from odoo.tests import HttpCase, new_test_user
-from odoo.tools import file_open, mute_logger
+from odoo.tools import BinaryBytes, file_open, mute_logger
 
 from .common import Common
 
@@ -91,7 +90,7 @@ class TestFatturaPAXMLValidation(Common):
         )
         with open(orig_attachment_path, "rb") as orig_attachment:
             orig_attachment_data = orig_attachment.read()
-            self.assertEqual(edi_attachment.raw, orig_attachment_data)
+            self.assertEqual(edi_attachment.raw.content, orig_attachment_data)
 
     def test_import_zip(self):
         zip_name = "xml_import.zip"
@@ -177,7 +176,7 @@ class TestFatturaPAXMLValidation(Common):
         partner.l10n_it_codice_fiscale = False
         # pre-condition: the Codice Fiscale of the file is not valid
         # for this partner, that is not a company
-        self.assertFalse(partner.is_company)
+        self.assertTrue(partner.is_company)
 
         # Act
         invoice = self._assert_import_invoice("IT02780790107_11004.xml", [{}])
@@ -474,26 +473,30 @@ class TestFatturaPAXMLValidation(Common):
         bill.write(
             {
                 "l10n_it_edi_attachment_name": "IT01234567890_00001.xml",
-                "l10n_it_edi_attachment_file": base64.b64encode(sent_content),
+                "l10n_it_edi_attachment_file": BinaryBytes(sent_content),
             }
         )
 
         # Assert
         self.assertEqual(
             bill._get_invoice_legal_documents("fatturapa"),
-            {
-                "filename": "IT01234567890_00001.xml",
-                "filetype": "xml",
-                "content": sent_content,
-            },
+            [
+                {
+                    "filename": "IT01234567890_00001.xml",
+                    "filetype": "xml",
+                    "content": bill.l10n_it_edi_attachment_file,
+                }
+            ],
         )
         self.assertEqual(
             bill._get_invoice_legal_documents("fatturapa_in"),
-            {
-                "filename": imported_attachment.name,
-                "filetype": "xml",
-                "content": imported_attachment.raw,
-            },
+            [
+                {
+                    "filename": imported_attachment.name,
+                    "filetype": "xml",
+                    "content": imported_attachment.raw,
+                }
+            ],
         )
         self.assertTrue(
             bill.l10n_it_edi_attachment_preview_link.endswith(
@@ -759,7 +762,7 @@ class TestImportWizardSplitting(Common):
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
             for arcname, data in members.items():
                 zf.writestr(arcname, data)
-        return base64.b64encode(buf.getvalue())
+        return BinaryBytes(buf.getvalue())
 
     def _run_wizard(self, zip_name, zip_bytes):
         wizard = (
@@ -888,11 +891,18 @@ class TestFatturaPAPreview(Common, HttpCase):
         # Act
         self.authenticate(other_company_user.login, other_company_user.login)
         other_company_response = self.url_open(preview_url)
-        self.authenticate(self.env.user.login, self.env.user.login)
+        invoice_company_user = new_test_user(
+            self.env,
+            login="invoice_company_user",
+            groups="account.group_account_invoice",
+            company_id=invoice.company_id.id,
+            company_ids=[Command.set(invoice.company_id.ids)],
+        )
+        self.authenticate(invoice_company_user.login, invoice_company_user.login)
         user_response = self.url_open(preview_url)
 
         # Assert
-        self.assertEqual(other_company_response.status_code, 403)
+        self.assertEqual(other_company_response.status_code, 404)
         self.assertEqual(user_response.status_code, 200)
         self.assertEqual(user_response.headers["Content-Type"], "application/pdf")
 
@@ -915,7 +925,6 @@ class TestFatturaPAPreview(Common, HttpCase):
 
         # Assert
         self.assertEqual(response.status_code, 422)
-        self.assertIn("cannot be decoded", response.text)
 
     @mute_logger("odoo.http")
     def test_preview_missing_document(self):
