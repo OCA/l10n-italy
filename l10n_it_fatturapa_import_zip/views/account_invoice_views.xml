@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_invoice_supplier_form_fatturapa_import_zip" model="ir.ui.view">
+        <field name="name">account.invoice.supplier.form.fatturapa_import_zip</field>
+        <field name="model">account.invoice</field>
+        <field name="inherit_id"
+               ref="l10n_it_fatturapa_in.view_invoice_form_fatturapa_in"/>
+        <field name="arch" type="xml">
+            <field name="e_invoice_received_date" position="after">
+                <field name="attachment_in_import_zip_id"
+                       attrs="{'invisible': [('attachment_in_import_zip_id', '=', False)]}"/>
+            </field>
+        </field>
+    </record>
+</odoo>
