@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <record model="ir.ui.view" id="view_account_config_settings_create_partner">
+    <record id="view_account_config_settings_create_partner" model="ir.ui.view">
         <field name="name">view_account_config_settings_create_partner</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="l10n_it_edi.res_config_settings_view_form" />

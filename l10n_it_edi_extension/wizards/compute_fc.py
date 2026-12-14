@@ -104,17 +104,11 @@ class WizardComputeFc(models.TransientModel):
                 dtcostvar = ct.creation_date
             if not ct.notes:
                 nc = ct.national_code
-            elif ct.notes == "ORA" and (
-                not dtcostvar or not ct.var_date or dtcostvar < ct.var_date
-            ):
-                if not ct.var_date or ct.var_date <= birth_date:
-                    nc = ct.national_code_var
-                elif not nc:
-                    nc = ct.national_code
-                if ct.var_date:
-                    dtcostvar = ct.var_date
-            elif ct.notes == "AGG" and (
-                not dtcostvar or not ct.var_date or dtcostvar < ct.var_date
+            elif (
+                ct.notes == "ORA"
+                and (not dtcostvar or not ct.var_date or dtcostvar < ct.var_date)
+                or ct.notes == "AGG"
+                and (not dtcostvar or not ct.var_date or dtcostvar < ct.var_date)
             ):
                 if not ct.var_date or ct.var_date <= birth_date:
                     nc = ct.national_code_var

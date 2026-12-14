@@ -201,10 +201,13 @@ class AccountMoveInherit(models.Model):
         self.l10n_it_edi_validation_message = ""
 
         invoices_to_check = self.filtered(
-            lambda inv: inv._l10n_it_edi_is_to_validate()
-            and inv.state in ["draft", "posted"]
-            and (
-                inv.l10n_it_edi_attachment_file or inv.l10n_it_edi_ext_attachment_in_id
+            lambda inv: (
+                inv._l10n_it_edi_is_to_validate()
+                and inv.state in ["draft", "posted"]
+                and (
+                    inv.l10n_it_edi_attachment_file
+                    or inv.l10n_it_edi_ext_attachment_in_id
+                )
             )
         )
         for invoice in invoices_to_check:
