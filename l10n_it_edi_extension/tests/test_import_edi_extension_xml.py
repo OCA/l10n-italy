@@ -488,6 +488,10 @@ class TestFatturaPAXMLValidation(Common):
             preview_action["url"],
             invoice.l10n_it_edi_ext_attachment_in_preview_link,
         )
+        self.assertIn(
+            "charset=UTF-8",
+            invoice.l10n_it_edi_ext_attachment_in_id.get_fattura_elettronica_preview(),
+        )
 
     def test_partner_default_product(self):
         """If the partner has a default product and no product is found,
