@@ -313,7 +313,7 @@ class PurchaseOrder(models.Model):
                 qty_invoiced = line.qty_invoiced
                 if line.id in additional_invoiced_qty:
                     qty_invoiced += additional_invoiced_qty.get(line.ids[0], 0)
-                qty_to_invoice = line.product_uom_qty - qty_invoiced
+                qty_to_invoice = line.product_qty - qty_invoiced
                 order_not_yet_invoiced += price_reduce * qty_to_invoice
             if declaration.currency_id.compare_amounts(order_not_yet_invoiced, 0) > 0:
                 not_yet_invoiced += order_not_yet_invoiced

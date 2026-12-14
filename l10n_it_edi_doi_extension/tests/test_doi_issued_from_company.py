@@ -3,7 +3,7 @@
 
 from dateutil.relativedelta import relativedelta
 
-from odoo import exceptions, fields
+from odoo import Command, exceptions, fields
 from odoo.tests import Form
 from odoo.tests.common import TransactionCase
 
@@ -570,3 +570,44 @@ class TestDoiIssuedFromCompany(TransactionCase):
         # Assert
         exc_message = ue.exception.args[0]
         self.assertIn("one line should contain the Tax", exc_message)
+
+    def test_purchase_order_not_yet_invoiced_other_uom(self):
+        product = self.env["product.product"].create(
+            {
+                "name": "Bought by the dozen",
+                "type": "consu",
+                "uom_id": self.env.ref("uom.product_uom_unit").id,
+                "uom_po_id": self.env.ref("uom.product_uom_dozen").id,
+                "purchase_method": "purchase",
+            }
+        )
+        order = self.env["purchase.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "product_qty": 2,
+                            "price_unit": 120,
+                            "taxes_id": [Command.set(self.tax.ids)],
+                        }
+                    )
+                ],
+            }
+        )
+        line = order.order_line
+        self.assertEqual(line.product_uom_qty, 24)
+        self.assertEqual(order.l10n_it_edi_doi_id, self.doi_in)
+        order.button_confirm()
+        self.assertEqual(order.l10n_it_edi_doi_not_yet_invoiced, 240)
+        self.assertEqual(self.doi_in.not_yet_invoiced, 240)
+
+        order.action_create_invoice()
+        bill = order.invoice_ids
+        bill.invoice_date = fields.Date.today()
+        bill.invoice_line_ids.quantity = 1
+        bill.action_post()
+        self.assertEqual(line.qty_invoiced, 1)
+        self.assertEqual(order.l10n_it_edi_doi_not_yet_invoiced, 120)
+        self.assertEqual(self.doi_in.not_yet_invoiced, 120)
