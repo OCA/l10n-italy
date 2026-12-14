@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -39,6 +39,12 @@ msgid "Condition of transport of Delivery"
 msgstr ""
 
 #. module: l10n_it_accompanying_invoice
+#: model:ir.model.fields,field_description:l10n_it_accompanying_invoice.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_it_accompanying_invoice.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_it_accompanying_invoice
 #: model_terms:ir.ui.view,arch_db:l10n_it_accompanying_invoice.view_move_form
 msgid "Goods Appearance"
 msgstr ""
@@ -56,6 +62,12 @@ msgstr ""
 #. module: l10n_it_accompanying_invoice
 #: model:ir.model.fields,field_description:l10n_it_accompanying_invoice.field_account_move__delivery_gross_weight_uom_id
 msgid "Gross Weight of Delivery UoM"
+msgstr ""
+
+#. module: l10n_it_accompanying_invoice
+#: model:ir.model.fields,field_description:l10n_it_accompanying_invoice.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_it_accompanying_invoice.field_sale_order__id
+msgid "ID"
 msgstr ""
 
 #. module: l10n_it_accompanying_invoice
