@@ -54,7 +54,6 @@ class FatturaPAController(Controller):
         ],
         type="http",
         auth="user",
-        website=True,
     )
     def fatturapa_preview(self, invoice_id, filetype="fatturapa", **data):
         # "fatturapa" is the e-invoice sent to the SdI,
