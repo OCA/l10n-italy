@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Italy - E-invoicing - Testo Unico IVA references",
-    "version": "14.0.1.0.0",
+    "version": "16.0.1.0.0",
     "category": "Accounting/Localizations/EDI",
     "development_status": "Beta",
     "summary": "Cite the Testo Unico IVA (D.Lgs. 10/2026) references in "
