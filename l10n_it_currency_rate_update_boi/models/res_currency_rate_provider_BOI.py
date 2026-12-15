@@ -276,10 +276,14 @@ class ResCurrencyRateProviderBOI(models.Model):
                 url, headers={"Accept": "application/json"}, timeout=10
             )
             curr_dict = response.content
-            content[date_from_str] = {}
+            day_rates = {}
             for row in safe_eval(curr_dict)["rates"]:
                 if row["isoCode"] in currencies:
-                    content[date_from_str][row["isoCode"]] = row["avgRate"]
+                    day_rates[row["isoCode"]] = row["avgRate"]
+            # Nothing is published on weekends and TARGET holidays: skip the
+            # day instead of keeping an empty entry the inversion cannot use.
+            if day_rates:
+                content[date_from_str] = day_rates
             date_from += timedelta(days=1)
 
         if invert_calculation:

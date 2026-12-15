@@ -1,1 +1,2 @@
 from . import test_currency_rate_update_boi
+from . import test_currency_rate_update_boi_no_publication
