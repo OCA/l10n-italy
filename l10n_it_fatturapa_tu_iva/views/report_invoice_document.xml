@@ -5,12 +5,12 @@
     <template
         id="report_invoice_document"
         inherit_id="account.report_invoice_document"
-        priority="20"
+        priority="10"
     >
-        <xpath
-            expr="//p[@name='note']//span[@t-field='o.fiscal_position_id.note']"
-            position="attributes"
-        >
+        <!-- Applied before the views with the default priority, which can
+             replace the whole document, and matched by its field only, as
+             other modules move or rename the paragraph holding the note. -->
+        <xpath expr="//*[@t-field='o.fiscal_position_id.note']" position="attributes">
             <attribute name="t-field">o.l10n_it_tu_iva_note</attribute>
         </xpath>
     </template>

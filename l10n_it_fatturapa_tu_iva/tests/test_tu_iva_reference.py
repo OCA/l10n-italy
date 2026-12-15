@@ -21,6 +21,9 @@ class TestTuIvaReference(FatturaPACommon):
         super().setUp()
         self.company = self.env.company
         self.company.country_id = self.env.ref("base.it")
+        # The fiscal country is only computed when it is not set yet, and the
+        # chart template of the test company already set it.
+        self.company.account_fiscal_country_id = self.env.ref("base.it")
         self.tax_n1 = self._create_tax()
         self.tax_n21 = self._create_tax(kind="n2_1", law_reference=OLD_N21_REFERENCE)
         self.tax_n22 = self._create_tax(kind="n2_2", law_reference=OLD_N22_REFERENCE)
@@ -53,7 +56,7 @@ class TestTuIvaReference(FatturaPACommon):
 
     def _create_invoice(self, invoice_date, taxes, **values):
         """Invoice with one line per tax."""
-        taxes = taxes if isinstance(taxes, (list, tuple)) else [taxes]
+        taxes = taxes if isinstance(taxes, list | tuple) else [taxes]
         return self.env["account.move"].create(
             {
                 "move_type": "out_invoice",
@@ -87,8 +90,9 @@ class TestTuIvaReference(FatturaPACommon):
 
     def _get_invoice_html(self, invoice):
         """Return the HTML of the printed invoice."""
-        report = self.env.ref("account.account_invoices")
-        content = report._render_qweb_html(invoice.ids)[0]
+        content = self.env["ir.actions.report"]._render_qweb_html(
+            "account.account_invoices", invoice.ids
+        )[0]
         if isinstance(content, bytes):
             content = content.decode()
         return content
@@ -169,7 +173,12 @@ class TestTuIvaReference(FatturaPACommon):
     def test_non_italian_company_is_not_updated(self):
         """The reference of a foreign company is left as the e-invoice writes it."""
         self.company.country_id = self.env.ref("base.us")
-        invoice = self._create_invoice(date(2026, 12, 31), self.tax_n1)
+        self.company.account_fiscal_country_id = self.env.ref("base.us")
+        # The taxes of an invoice must belong to the fiscal country of the
+        # company, so the tax is created after the fiscal country is changed.
+        tax = self._create_tax()
+        self.env["account.tax"]._l10n_it_tu_iva_update_law_references(tax)
+        invoice = self._create_invoice(date(2026, 12, 31), tax)
         self.assertEqual(self._get_references(invoice), [NEW_N1_REFERENCE])
 
     def test_printed_fiscal_position_note(self):

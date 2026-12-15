@@ -12,8 +12,8 @@ TU_IVA_START_DATE = date(2027, 1, 1)
 #: Citations of the notes of the Italian fiscal positions, whose text is
 #: printed on the invoice, and the Testo Unico IVA citation replacing them.
 #: Only the citations shipped by the Italian localization are matched: a note
-#: edited by the user, or belonging to a fiscal position not shipped by this
-#: version (split payment, construction), is printed as it is.
+#: edited by the user, or whose Testo Unico IVA article is not mapped here
+#: (split payment, construction), is printed as it is.
 TU_IVA_NOTE_REFERENCES = {
     # Fiscal position "intra" (art. 17, c. 2, D.P.R. 633/1972 -> art. 64, c. 2)
     "art. 17, comma 2 del DPR 26/10/1972 n. 633": (
@@ -26,11 +26,13 @@ class AccountMove(models.Model):
     _inherit = "account.move"
 
     # Note of the fiscal position as printed on the invoice, citing the Testo
-    # Unico IVA from 2027. A Text field as the fiscal position note it is
-    # computed from, so the printed note keeps its line breaks.
-    l10n_it_tu_iva_note = fields.Text(
+    # Unico IVA from 2027. An HTML field as the fiscal position note it is
+    # computed from, which is already sanitized, so the printed note keeps its
+    # formatting.
+    l10n_it_tu_iva_note = fields.Html(
         compute="_compute_l10n_it_tu_iva_note",
         string="TU IVA note",
+        sanitize=False,
     )
 
     @api.depends(
@@ -38,7 +40,7 @@ class AccountMove(models.Model):
         "invoice_date",
         "date",
         "reversed_entry_id.invoice_date",
-        "company_id.account_tax_fiscal_country_id",
+        "company_id.account_fiscal_country_id",
     )
     @api.depends_context("lang")
     def _compute_l10n_it_tu_iva_note(self):
@@ -78,7 +80,7 @@ class AccountMove(models.Model):
     def _l10n_it_tu_iva_is_italian(self):
         """Whether the documents of this company follow the Italian VAT law."""
         self.ensure_one()
-        return self.company_id.account_tax_fiscal_country_id.code == "IT"
+        return self.company_id.account_fiscal_country_id.code == "IT"
 
     def _l10n_it_tu_iva_applies(self):
         """Whether the e-invoice of this document cites the Testo Unico IVA."""
