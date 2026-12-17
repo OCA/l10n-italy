@@ -46,9 +46,9 @@ article is chosen by exoneration code (``N1``, ``N3.x``, ``N5``,
 2026 is kept in a field of the tax, so the documents dated up to
 31/12/2026 keep citing the previous decree.
 
-``N2.1``, ``N2.2``, ``N4`` and ``N7`` are left to the user: their Testo
-Unico IVA article depends on the operation, so it cannot be chosen from
-the code.
+``N2.1``, ``N2.2``, ``N4``, ``N7`` and ``N6.5``, ``N6.6``, ``N6.8`` are
+left to the user: their Testo Unico IVA article depends on the
+operation, so it cannot be chosen from the code.
 
 The tax data is updated once, when the module is installed and when the
 Italian chart of accounts is loaded: the reference is not computed when
@@ -87,9 +87,9 @@ riferimento usato fino al 2026 viene conservato in un campo
 dell'imposta, così i documenti datati fino al 31/12/2026 continuano a
 citare il decreto precedente.
 
-``N2.1``, ``N2.2``, ``N4`` e ``N7`` sono lasciate all'utente: il loro
-articolo del Testo Unico IVA dipende dall'operazione, quindi non può
-essere scelto dal codice.
+``N2.1``, ``N2.2``, ``N4``, ``N7`` e ``N6.5``, ``N6.6``, ``N6.8`` sono
+lasciate all'utente: il loro articolo del Testo Unico IVA dipende
+dall'operazione, quindi non può essere scelto dal codice.
 
 I dati delle imposte vengono aggiornati una sola volta,
 all'installazione del modulo e al caricamento del piano dei conti
@@ -167,13 +167,13 @@ reference of the tax. Copy the wording used before 2027 into the *Law
 Reference until 2026* field first, otherwise the documents dated up to
 2026 cite the new article too. The taxes created by the user are
 configured the same way: the module never guesses an article for a
-wording it does not know. ``N6.5``, ``N6.6`` and ``N6.8`` are not mapped
-either, because since art. 64, c. 8, D.Lgs. 10/2026 they no longer apply
-to operations carried out from 2027: archive those taxes. Until the
-article is set, an ``N4`` tax keeps citing the D.P.R. 633/1972 on the
-documents dated 2027. The articles of the other codes are the general
-reference of each code: verify the comma or the letter of the operation
-on the tax.
+wording it does not know. The codes ``N6.5``, ``N6.6`` and ``N6.8`` are
+still in the 1.10 specifications, so a tax that uses them has to be
+checked and given its reference: the module does not decide whether the
+operation still applies. Until the article is set, such a tax, and an
+``N4`` tax, keeps citing the D.P.R. 633/1972 on the documents dated
+2027. The articles of the other codes are the general reference of each
+code: verify the comma or the letter of the operation on the tax.
 
 The law reference of the tax is written in the electronic invoice as
 latin-1 and up to 100 characters: ``l10n_it_edi`` replaces the other
@@ -251,14 +251,14 @@ riferimento normativo dell'imposta: copiare prima la dicitura usata fino
 al 2026 nel campo *Law Reference until 2026*, altrimenti anche i
 documenti datati fino al 2026 citano il nuovo articolo. Le imposte
 create dall'utente si configurano allo stesso modo: il modulo non
-indovina mai un articolo per una dicitura che non conosce. Anche
-``N6.5``, ``N6.6`` e ``N6.8`` non sono mappati, perché per l'art. 64, c.
-8, D.Lgs. 10/2026 non si applicano più alle operazioni effettuate dal
-2027: quelle imposte vanno archiviate. Finché l'articolo non viene
-impostato, un'imposta ``N4`` continua a citare il D.P.R. 633/1972 nei
-documenti datati 2027. Gli articoli degli altri codici sono il
-riferimento generale di ogni codice: verificare sull'imposta il comma o
-la lettera dell'operazione.
+indovina mai un articolo per una dicitura che non conosce. I codici
+``N6.5``, ``N6.6`` e ``N6.8`` sono ancora nelle specifiche 1.10, quindi
+un'imposta che li usa va verificata e le va assegnato il riferimento: il
+modulo non decide se l'operazione si applica ancora. Finché l'articolo
+non viene impostato, un'imposta di questo tipo e una ``N4`` continuano a
+citare il D.P.R. 633/1972 nei documenti datati 2027. Gli articoli degli
+altri codici sono il riferimento generale di ogni codice: verificare
+sull'imposta il comma o la lettera dell'operazione.
 
 Il riferimento normativo dell'imposta viene scritto nella fattura
 elettronica in latin-1 e per un massimo di 100 caratteri:
