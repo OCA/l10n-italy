@@ -11,8 +11,9 @@ exoneration code (`N1`, `N3.x`, `N5`, `N6.1`-`N6.4`, `N6.7`, `N6.9`), and
 the reference used until 2026 is kept in a field of the tax, so the documents
 dated up to 31/12/2026 keep citing the previous decree.
 
-`N2.1`, `N2.2`, `N4` and `N7` are left to the user: their Testo Unico IVA
-article depends on the operation, so it cannot be chosen from the code.
+`N2.1`, `N2.2`, `N4`, `N7` and `N6.5`, `N6.6`, `N6.8` are left to the user:
+their Testo Unico IVA article depends on the operation, so it cannot be chosen
+from the code.
 
 The tax data is updated once, when the module is installed and when the Italian
 chart of accounts is loaded: the reference is not computed when the e-invoice is
@@ -46,9 +47,9 @@ l'articolo viene scelto in base al codice di esenzione (`N1`, `N3.x`, `N5`,
 conservato in un campo dell'imposta, così i documenti datati fino al 31/12/2026
 continuano a citare il decreto precedente.
 
-`N2.1`, `N2.2`, `N4` e `N7` sono lasciate all'utente: il loro articolo del
-Testo Unico IVA dipende dall'operazione, quindi non può essere scelto dal
-codice.
+`N2.1`, `N2.2`, `N4`, `N7` e `N6.5`, `N6.6`, `N6.8` sono lasciate all'utente:
+il loro articolo del Testo Unico IVA dipende dall'operazione, quindi non può
+essere scelto dal codice.
 
 I dati delle imposte vengono aggiornati una sola volta, all'installazione del
 modulo e al caricamento del piano dei conti italiano: il riferimento non viene

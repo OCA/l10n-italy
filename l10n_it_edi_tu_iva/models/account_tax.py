@@ -11,8 +11,9 @@ from odoo import api, fields, models
 #:
 #: ``N2.1``, ``N2.2``, ``N4`` and ``N7`` are left to the user: their article
 #: depends on the operation (N4 cites art. 37 or art. 38, according to the
-#: case). ``N6.5``, ``N6.6`` and ``N6.8`` no longer apply from 2027 (art. 64,
-#: c. 8): those taxes have to be archived.
+#: case). ``N6.5``, ``N6.6`` and ``N6.8`` are not mapped either: the technical
+#: specifications 1.10 still list those codes, and the article of the operation
+#: has to be set on the tax.
 TU_IVA_REFERENCES = {
     "N1": "Art. 29, c. 1, D.Lgs. 10/2026",
     "N3.1": "Art. 45, c. 1, D.Lgs. 10/2026",

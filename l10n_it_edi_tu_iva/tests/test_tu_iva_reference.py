@@ -23,11 +23,12 @@ class TestTuIvaReference(TestItEdi):
     def setUpClass(cls):
         super().setUpClass()
         chart = cls.env["account.chart.template"].with_company(cls.company)
-        # 00v is N1, 00eus N2.1, 00ex N2.2, 00ex7 N7.
+        # 00v is N1, 00eus N2.1, 00ex N2.2, 00ex7 N7, 0rc_n65 N6.5.
         cls.tax_n1 = chart.ref("00v")
         cls.tax_n21 = chart.ref("00eus")
         cls.tax_n22 = chart.ref("00ex")
         cls.tax_n7 = chart.ref("00ex7")
+        cls.tax_n65 = chart.ref("0rc_n65")
 
     def _create_invoice(self, invoice_date, taxes, **values):
         """Invoice with one line per tax, as the SdI requires."""
@@ -147,10 +148,12 @@ class TestTuIvaReference(TestItEdi):
 
     def test_reference_of_unmapped_code(self):
         """The codes without a single article keep their reference."""
+        old_n65_reference = "art.17, comma 6, lett. b, D.P.R. 633/1972"
         for tax, reference in (
             (self.tax_n21, OLD_N21_REFERENCE),
             (self.tax_n22, OLD_N7_REFERENCE),
             (self.tax_n7, OLD_N7_REFERENCE),
+            (self.tax_n65, old_n65_reference),
         ):
             self.assertEqual(tax.l10n_it_law_reference, reference)
             self.assertFalse(tax.l10n_it_law_reference_until_2026)
