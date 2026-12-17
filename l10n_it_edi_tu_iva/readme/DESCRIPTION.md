@@ -23,10 +23,10 @@ standard one; keep it installed while documents dated up to 2026 can still be
 generated, as their e-invoice cites the previous decree, and for the notes of
 the fiscal positions, whose citations are rewritten when the PDF is printed.
 
-The wording follows the document date and not the tax alone, because in the
-first days of 2027 invoices dated 31/12/2026 can still be issued and received,
-and a credit note issued in 2027 for a 2026 invoice must cite the previous
-decree.
+The wording follows the date of the document, not the tax alone and not the
+operation the document refers to: a document dated 2027 for a 2026 operation
+cites the Testo Unico IVA, a credit note dated 2027 for a 2026 invoice included,
+while a document dated 31/12/2026 keeps the previous decree.
 
 The module does not change the aliquots, the `Natura` codes, the VAT reports or
 the existing amounts: it rewrites the law reference of the taxes and keeps the
@@ -59,10 +59,11 @@ installato finché si possono rigenerare documenti datati fino al 2026, che
 nell'XML citano il decreto precedente, e per le note delle posizioni fiscali, le
 cui citazioni vengono riscritte al momento della stampa del PDF.
 
-La dicitura segue la data del documento e non la sola imposta, perché nei primi
-giorni del 2027 si possono ancora emettere e ricevere fatture datate 31/12/2026
-e una nota di credito emessa nel 2027 per una fattura del 2026 deve citare il
-decreto precedente.
+La dicitura segue la data del documento, non la sola imposta e non l'operazione
+cui il documento si riferisce: un documento datato 2027 per un'operazione del
+2026 cita il Testo Unico IVA, compresa una nota di credito datata 2027 per una
+fattura del 2026, mentre un documento datato 31/12/2026 conserva il decreto
+precedente.
 
 Il modulo non modifica le aliquote, i codici `Natura`, le liquidazioni IVA o gli
 importi esistenti: riscrive il riferimento normativo delle imposte e conserva
