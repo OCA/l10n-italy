@@ -29,17 +29,21 @@ A reference narrowed to a sub-clause of an article is replaced by the article of
 its exoneration code: the sub-clause is what the *Law Reference until 2026*
 field keeps, and the new reference can be refined on the tax.
 
-`N2.1`, `N2.2` and `N7` are not mapped, because the Testo Unico IVA article
-depends on the specific operation: the technical specifications v1.10 cite
-several articles (`N2.1`: art. 2, c. 1, art. 15, artt. 17-20, art. 22; `N7`:
-art. 23 and artt. 149-151) or none (`N2.2`, "other non-subject cases"). Set the
-article of each operation in the law reference of the tax. Copy the wording
-used before 2027 into the *Law Reference until 2026* field first, otherwise the
-documents dated up to 2026 cite the new article too. The taxes created
-by the user are configured the same way: the module never guesses an article
-for a wording it does not know. `N6.5`, `N6.6` and `N6.8` are not mapped either,
-because since art. 64, c. 8, D.Lgs. 10/2026 they no longer apply to operations
-carried out from 2027: archive those taxes.
+`N2.1`, `N2.2`, `N4` and `N7` are not mapped, because the Testo Unico IVA
+article depends on the specific operation: the technical specifications v1.10
+cite several articles (`N2.1`: art. 2, c. 1, art. 15, artt. 17-20, art. 22;
+`N7`: art. 23 and artt. 149-151; `N4`: art. 37 or art. 38, according to the
+case) or none (`N2.2`, "other non-subject cases"). Set the article of each
+operation in the law reference of the tax. Copy the wording used before 2027
+into the *Law Reference until 2026* field first, otherwise the documents dated
+up to 2026 cite the new article too. The taxes created by the user are
+configured the same way: the module never guesses an article for a wording it
+does not know. `N6.5`, `N6.6` and `N6.8` are not mapped either, because since
+art. 64, c. 8, D.Lgs. 10/2026 they no longer apply to operations carried out
+from 2027: archive those taxes. Until the article is set, an `N4` tax keeps
+citing the D.P.R. 633/1972 on the documents dated 2027. The articles of the
+other codes are the general reference of each code: verify the comma or the
+letter of the operation on the tax.
 
 The law reference of the tax is written in the electronic invoice as latin-1 and
 up to 100 characters: `l10n_it_edi` replaces the other characters with `?` and
@@ -103,18 +107,22 @@ sostituito dall'articolo del codice di esonero: la dicitura più stretta resta n
 campo *Law Reference until 2026* e il nuovo riferimento può essere precisato
 sull'imposta.
 
-`N2.1`, `N2.2` e `N7` non sono mappati, perché l'articolo del Testo Unico IVA
-dipende dall'operazione specifica: le specifiche tecniche v1.10 citano più
+`N2.1`, `N2.2`, `N4` e `N7` non sono mappati, perché l'articolo del Testo Unico
+IVA dipende dall'operazione specifica: le specifiche tecniche v1.10 citano più
 articoli (`N2.1`: art. 2, c. 1, art. 15, artt. 17-20, art. 22; `N7`: art. 23 e
-artt. 149-151) oppure nessuno (`N2.2`, "altri casi" di non soggezione).
-L'articolo della singola operazione va impostato nel riferimento normativo
-dell'imposta: copiare prima la dicitura usata fino al 2026 nel campo *Law
-Reference until 2026*, altrimenti anche i documenti datati fino al 2026 citano
-il nuovo articolo. Le imposte create dall'utente si configurano allo stesso modo: il
-modulo non indovina mai un articolo per una dicitura che non conosce. Anche
-`N6.5`, `N6.6` e `N6.8` non sono mappati, perché per l'art. 64, c. 8,
-D.Lgs. 10/2026 non si applicano più alle operazioni effettuate dal 2027: quelle
-imposte vanno archiviate.
+artt. 149-151; `N4`: art. 37 o art. 38, secondo il caso) oppure nessuno
+(`N2.2`, "altri casi" di non soggezione). L'articolo della singola operazione va
+impostato nel riferimento normativo dell'imposta: copiare prima la dicitura
+usata fino al 2026 nel campo *Law Reference until 2026*, altrimenti anche i
+documenti datati fino al 2026 citano il nuovo articolo. Le imposte create
+dall'utente si configurano allo stesso modo: il modulo non indovina mai un
+articolo per una dicitura che non conosce. Anche `N6.5`, `N6.6` e `N6.8` non
+sono mappati, perché per l'art. 64, c. 8, D.Lgs. 10/2026 non si applicano più
+alle operazioni effettuate dal 2027: quelle imposte vanno archiviate. Finché
+l'articolo non viene impostato, un'imposta `N4` continua a citare il D.P.R.
+633/1972 nei documenti datati 2027. Gli articoli degli altri codici sono il
+riferimento generale di ogni codice: verificare sull'imposta il comma o la
+lettera dell'operazione.
 
 Il riferimento normativo dell'imposta viene scritto nella fattura elettronica in
 latin-1 e per un massimo di 100 caratteri: `l10n_it_edi` sostituisce gli altri

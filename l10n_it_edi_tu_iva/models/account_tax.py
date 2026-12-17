@@ -9,9 +9,10 @@ from odoo import api, fields, models
 #: latin-1 and under 100 characters (the limit of ``l10n_it_edi``): hence the
 #: short form, without the en dash of the official wordings.
 #:
-#: ``N2.1``, ``N2.2`` and ``N7`` are left to the user: their article depends on
-#: the operation. ``N6.5``, ``N6.6`` and ``N6.8`` no longer apply from 2027 (art.
-#: 64, c. 8): those taxes have to be archived.
+#: ``N2.1``, ``N2.2``, ``N4`` and ``N7`` are left to the user: their article
+#: depends on the operation (N4 cites art. 37 or art. 38, according to the
+#: case). ``N6.5``, ``N6.6`` and ``N6.8`` no longer apply from 2027 (art. 64,
+#: c. 8): those taxes have to be archived.
 TU_IVA_REFERENCES = {
     "N1": "Art. 29, c. 1, D.Lgs. 10/2026",
     "N3.1": "Art. 45, c. 1, D.Lgs. 10/2026",
@@ -20,7 +21,6 @@ TU_IVA_REFERENCES = {
     "N3.4": "Art. 48, c. 1, D.Lgs. 10/2026",
     "N3.5": "Art. 45, c. 1, lett. d), D.Lgs. 10/2026",
     "N3.6": "Art. 53, c. 5, D.Lgs. 10/2026",
-    "N4": "Art. 37, c. 1, D.Lgs. 10/2026",
     "N5": "Art. 143, D.Lgs. 10/2026",
     "N6.1": "Art. 139, cc. 7-8, D.Lgs. 10/2026",
     "N6.2": "Art. 64, c. 5, D.Lgs. 10/2026",

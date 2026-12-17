@@ -157,6 +157,17 @@ class TestTuIvaReference(TestItEdi):
             invoice = self._create_invoice("2027-01-15", tax)
             self.assertEqual(self._get_references(invoice), [reference])
 
+    def test_n4_is_left_to_the_user(self):
+        """N4 cites art. 37 or art. 38 according to the case: it is not mapped."""
+        tax = self._create_custom_tax(
+            name="VAT 0% esente N4",
+            l10n_it_exempt_reason="N4",
+            l10n_it_law_reference="Art. 10, D.P.R. 633/1972",
+        )
+        self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
+        self.assertEqual(tax.l10n_it_law_reference, "Art. 10, D.P.R. 633/1972")
+        self.assertFalse(tax.l10n_it_law_reference_until_2026)
+
     def test_user_reference_from_2027(self):
         """The reference of a tax created by the user is used as it is."""
         tax = self._create_custom_tax(
