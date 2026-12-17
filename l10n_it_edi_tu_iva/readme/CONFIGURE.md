@@ -53,8 +53,9 @@ To move the date from which the new references apply, override
 The reference is not added to the printed invoice: the standard report prints no
 law reference for the Italian taxes, and the document that cites it is the
 electronic invoice. `_l10n_it_tu_iva_reference_date` returns the date the wording
-of a document follows (of the corrected invoice for a credit note), for the
-modules that print the tax in a legal report.
+of a document follows (of the document itself, so a credit note dated 2027 for a
+2026 invoice cites the Testo Unico IVA), for the modules that print the tax in a
+legal report.
 
 The reference to cite on a document is returned by
 `_l10n_it_tu_iva_law_reference`, called on the tax with the date of the document
@@ -127,9 +128,10 @@ estendere `_l10n_it_tu_iva_get_tu_iva_reference`.
 Il riferimento non viene aggiunto alla fattura stampata: il report standard non
 stampa alcun riferimento normativo per le imposte italiane e il documento che lo
 cita è la fattura elettronica. `_l10n_it_tu_iva_reference_date` restituisce la
-data a cui si riferisce la dicitura di un documento (quella della fattura
-rettificata per una nota di credito), per i moduli che stampano l'imposta in un
-registro o in una liquidazione.
+data a cui si riferisce la dicitura di un documento (quella del documento
+stesso, quindi una nota di credito datata 2027 per una fattura del 2026 cita il
+Testo Unico IVA), per i moduli che stampano l'imposta in un registro o in una
+liquidazione.
 
 Il riferimento da citare su un documento viene restituito da
 `_l10n_it_tu_iva_law_reference`, chiamato sull'imposta con la data del documento

@@ -121,11 +121,18 @@ class TestTuIvaReference(TestItEdi):
         invoice = self._create_invoice("2027-01-01", self.tax_n1)
         self.assertEqual(self._get_references(invoice), [NEW_N1_REFERENCE])
 
-    def test_credit_note_follows_corrected_invoice(self):
-        """A 2027 credit note for a 2026 invoice keeps the old wording."""
+    def test_credit_note_follows_its_own_date(self):
+        """A 2027 credit note for a 2026 invoice cites the Testo Unico IVA."""
         invoice = self._create_invoice("2026-12-31", self.tax_n1)
         credit_note = self._create_invoice(
             "2027-02-01",
+            self.tax_n1,
+            move_type="out_refund",
+            reversed_entry_id=invoice.id,
+        )
+        self.assertEqual(self._get_references(credit_note), [NEW_N1_REFERENCE])
+        credit_note = self._create_invoice(
+            "2026-12-31",
             self.tax_n1,
             move_type="out_refund",
             reversed_entry_id=invoice.id,

@@ -60,10 +60,11 @@ installed while documents dated up to 2026 can still be generated, as
 their e-invoice cites the previous decree, and for the notes of the
 fiscal positions, whose citations are rewritten when the PDF is printed.
 
-The wording follows the document date and not the tax alone, because in
-the first days of 2027 invoices dated 31/12/2026 can still be issued and
-received, and a credit note issued in 2027 for a 2026 invoice must cite
-the previous decree.
+The wording follows the date of the document, not the tax alone and not
+the operation the document refers to: a document dated 2027 for a 2026
+operation cites the Testo Unico IVA, a credit note dated 2027 for a 2026
+invoice included, while a document dated 31/12/2026 keeps the previous
+decree.
 
 The module does not change the aliquots, the ``Natura`` codes, the VAT
 reports or the existing amounts: it rewrites the law reference of the
@@ -102,10 +103,11 @@ al 2026, che nell'XML citano il decreto precedente, e per le note delle
 posizioni fiscali, le cui citazioni vengono riscritte al momento della
 stampa del PDF.
 
-La dicitura segue la data del documento e non la sola imposta, perché
-nei primi giorni del 2027 si possono ancora emettere e ricevere fatture
-datate 31/12/2026 e una nota di credito emessa nel 2027 per una fattura
-del 2026 deve citare il decreto precedente.
+La dicitura segue la data del documento, non la sola imposta e non
+l'operazione cui il documento si riferisce: un documento datato 2027 per
+un'operazione del 2026 cita il Testo Unico IVA, compresa una nota di
+credito datata 2027 per una fattura del 2026, mentre un documento datato
+31/12/2026 conserva il decreto precedente.
 
 Il modulo non modifica le aliquote, i codici ``Natura``, le liquidazioni
 IVA o gli importi esistenti: riscrive il riferimento normativo delle
@@ -180,9 +182,9 @@ To move the date from which the new references apply, override
 The reference is not added to the printed invoice: the standard report
 prints no law reference for the Italian taxes, and the document that
 cites it is the electronic invoice. ``_l10n_it_tu_iva_reference_date``
-returns the date the wording of a document follows (of the corrected
-invoice for a credit note), for the modules that print the tax in a
-legal report.
+returns the date the wording of a document follows (of the document
+itself, so a credit note dated 2027 for a 2026 invoice cites the Testo
+Unico IVA), for the modules that print the tax in a legal report.
 
 The reference to cite on a document is returned by
 ``_l10n_it_tu_iva_law_reference``, called on the tax with the date of
@@ -261,9 +263,10 @@ Il riferimento non viene aggiunto alla fattura stampata: il report
 standard non stampa alcun riferimento normativo per le imposte italiane
 e il documento che lo cita è la fattura elettronica.
 ``_l10n_it_tu_iva_reference_date`` restituisce la data a cui si
-riferisce la dicitura di un documento (quella della fattura rettificata
-per una nota di credito), per i moduli che stampano l'imposta in un
-registro o in una liquidazione.
+riferisce la dicitura di un documento (quella del documento stesso,
+quindi una nota di credito datata 2027 per una fattura del 2026 cita il
+Testo Unico IVA), per i moduli che stampano l'imposta in un registro o
+in una liquidazione.
 
 Il riferimento da citare su un documento viene restituito da
 ``_l10n_it_tu_iva_law_reference``, chiamato sull'imposta con la data del
@@ -294,13 +297,21 @@ electronic invoice is chosen by the date of the document.
    position is printed on the PDF with the Testo Unico IVA citations too
    (e.g. art. 64, c. 6, lett. a) instead of art. 17, c. 6, lett. a) of
    the D.P.R. 633/1972);
--  a credit note cites the reference of the invoice it corrects: a
-   credit note dated 2027 for a 2026 invoice still cites the D.P.R.
-   633/1972. A credit note created without the link to the corrected
-   invoice cannot know it, and uses its own date;
+-  a credit note cites the reference of its own date: a credit note
+   dated 2027 for a 2026 invoice cites the Testo Unico IVA, because the
+   new references are recommended in the documents issued from 1 January
+   2027, also when they refer to operations of 2026;
 -  a tax created by the user cites the law reference set on it from
    2027: fill the *Law Reference until 2026* field too if the tax is
    used on documents dated up to 2026.
+
+The new citations are recommended from 1 January 2027, while the
+technical specifications 1.10 can be used from 11 January: the module
+does not depend on the version of the tracciato. A document dated until
+31/12/2026 keeps the previous reference even when it is sent to the SdI
+in 2027: check those documents with the accountant, as citing the
+previous article is a formal irregularity, not a reason for the SdI to
+reject the document.
 
 The module fills the *Law Reference until 2026* field when it moves the
 reference and leaves a wording already there as it is, so fill it only
@@ -326,13 +337,22 @@ della fattura elettronica viene scelto in base alla data del documento.
    posizione fiscale viene stampata nel PDF con i riferimenti del Testo
    Unico IVA (ad es. art. 64, c. 6, lett. a) invece di art. 17, c. 6,
    lett. a) del D.P.R. 633/1972);
--  una nota di credito cita il riferimento della fattura che rettifica:
-   una nota di credito datata 2027 per una fattura del 2026 cita ancora
-   il D.P.R. 633/1972. Una nota di credito creata senza il collegamento
-   alla fattura rettificata non può saperlo, e usa la propria data;
+-  una nota di credito cita il riferimento della propria data: una nota
+   di credito datata 2027 per una fattura del 2026 cita il Testo Unico
+   IVA, perché i nuovi riferimenti sono raccomandati nei documenti
+   emessi dal 1° gennaio 2027, anche quando riguardano operazioni del
+   2026;
 -  un'imposta creata dall'utente cita dal 2027 il riferimento normativo
    impostato su di essa: compilare anche il campo *Law Reference until
    2026* se l'imposta viene usata su documenti datati fino al 2026.
+
+I nuovi riferimenti sono raccomandati dal 1° gennaio 2027, mentre le
+specifiche tecniche 1.10 sono utilizzabili dall'11 gennaio: il modulo
+non dipende dalla versione del tracciato. Un documento datato fino al
+31/12/2026 conserva il riferimento precedente anche se inviato al SdI
+nel 2027: verificare quei documenti con il consulente, perché citare
+l'articolo precedente è un'irregolarità formale, non un motivo di scarto
+del documento.
 
 Il modulo compila il campo *Law Reference until 2026* quando sposta il
 riferimento e lascia com'è una dicitura già presente, quindi va
