@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LorenzoC0, Innovyou
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_tax_form_enasarco" model="ir.ui.view">
+        <field name="name">account.tax.form.enasarco</field>
+        <field name="model">account.tax</field>
+        <field
+            name="inherit_id"
+            ref="l10n_it_edi_withholding.account_view_tax_form_l10n_it_edi_extended"
+        />
+        <field name="arch" type="xml">
+            <page name="advanced_options" position="after">
+                <page
+                    name="enasarco"
+                    string="Enasarco"
+                    invisible="l10n_it_withholding_type != 'RT04'"
+                >
+                    <group>
+                        <group>
+                            <field name="enasarco_company_rate" />
+                        </group>
+                        <group string="Capital Companies">
+                            <field name="enasarco_bracket_from" />
+                            <field name="enasarco_bracket_to" />
+                        </group>
+                    </group>
+                    <field
+                        name="enasarco_limit_ids"
+                        invisible="enasarco_bracket_from or enasarco_bracket_to"
+                    >
+                        <list editable="bottom">
+                            <field name="year" options="{'format': false}" />
+                            <field name="single_ceiling" />
+                            <field name="multi_ceiling" />
+                            <field name="single_minimum" />
+                            <field name="multi_minimum" />
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>
