@@ -29,7 +29,7 @@ class AccountMoveLine(models.Model):
     @api.constrains("company_id")
     def check_company(self):
         for move_line in self:
-            comp = move_line.get_linked_aa_info_records().mapped("company_id")
+            comp = move_line.sudo().get_linked_aa_info_records().mapped("company_id")
             if len(comp) > 1 or (comp and comp != move_line.company_id):
                 raise ValidationError(
                     self.env._(

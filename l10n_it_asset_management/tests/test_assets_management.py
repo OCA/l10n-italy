@@ -7,6 +7,7 @@ from datetime import date
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.fields import Command
+from odoo.tests.common import new_test_user
 from odoo.tools.date_utils import relativedelta
 
 from .common import Common
@@ -812,3 +813,71 @@ class TestAssets(Common):
             asset_wiz.with_user(forbidden_user).link_asset()
         asset_wiz.with_user(manager_user).link_asset()
         asset_wiz.with_user(account_user).link_asset()
+
+    def _create_billing_user(self):
+        main_company = self.env.ref("base.main_company")
+        billing_user = new_test_user(
+            self.env,
+            "billing_user",
+            groups="account.group_account_invoice",
+            company_id=main_company.id,
+            company_ids=[Command.set(main_company.ids)],
+        )
+        self.assertFalse(
+            billing_user.has_group("l10n_it_asset_management.group_asset_user")
+        )
+        return billing_user
+
+    def test_billing_user_invoice_without_asset(self):
+        """A user without access to assets can manage invoices
+        that are not linked to any asset."""
+        billing_user = self._create_billing_user()
+
+        invoice = (
+            self.env["account.move"]
+            .with_user(billing_user)
+            .create(
+                {
+                    "move_type": "in_invoice",
+                    "invoice_date": fields.Date.today(),
+                    "partner_id": self.env.ref("base.partner_demo").id,
+                    "journal_id": self.purchase_journal.id,
+                    "invoice_line_ids": [
+                        Command.create(
+                            {
+                                "name": "Service",
+                                "account_id": self.expense_account.id,
+                                "quantity": 1,
+                                "price_unit": 100,
+                            }
+                        )
+                    ],
+                }
+            )
+        )
+        invoice.action_post()
+        self.assertEqual(invoice.state, "posted")
+        invoice.button_cancel()
+        self.assertEqual(invoice.state, "cancel")
+
+    def test_billing_user_cancel_invoice_with_asset(self):
+        """A user without access to assets cannot cancel an invoice
+        linked to an asset, and the asset data is kept."""
+        billing_user = self._create_billing_user()
+        invoice = self._create_purchase_invoice(fields.Date.today())
+        self._link_asset_move(
+            invoice,
+            "create",
+            wiz_values={
+                "category_id": self.asset_category_1,
+                "name": "Test asset",
+            },
+        )
+        accounting_info = invoice.asset_accounting_info_ids
+        self.assertTrue(accounting_info)
+
+        with self.assertRaises(AccessError) as error:
+            invoice.with_user(billing_user).button_cancel()
+        self.assertIn("asset.accounting.info", str(error.exception))
+        self.assertEqual(invoice.state, "posted")
+        self.assertTrue(accounting_info.exists())
