@@ -1,0 +1,115 @@
+# Copyright 2026 Odoo Community Association (OCA)
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+from odoo import api, fields, models
+
+#: Reference to cite in ``RiferimentoNormativo`` for each exoneration code, from
+#: the D.P.R. 633/1972 to the Testo Unico IVA, transcribed from the articles and
+#: cross-checked with their published cross-reference tables. They are kept
+#: latin-1 and under 100 characters (the limit of ``l10n_it_edi``): hence the
+#: short form, without the en dash of the official wordings.
+#:
+#: ``N2.1``, ``N2.2``, ``N4`` and ``N7`` are left to the user: their article
+#: depends on the operation (N4 cites art. 37 or art. 38, according to the
+#: case). ``N6.5``, ``N6.6`` and ``N6.8`` are not mapped either: the technical
+#: specifications 1.10 still list those codes, and the article of the operation
+#: has to be set on the tax.
+TU_IVA_REFERENCES = {
+    "N1": "Art. 29, c. 1, D.Lgs. 10/2026",
+    "N3.1": "Art. 45, c. 1, D.Lgs. 10/2026",
+    "N3.2": "Art. 39, c. 1, lett. a), D.Lgs. 10/2026",
+    "N3.3": "Art. 50, c. 1, D.Lgs. 10/2026",
+    "N3.4": "Art. 48, c. 1, D.Lgs. 10/2026",
+    "N3.5": "Art. 45, c. 1, lett. d), D.Lgs. 10/2026",
+    "N3.6": "Art. 53, c. 5, D.Lgs. 10/2026",
+    "N5": "Art. 143, D.Lgs. 10/2026",
+    "N6.1": "Art. 139, cc. 7-8, D.Lgs. 10/2026",
+    "N6.2": "Art. 64, c. 5, D.Lgs. 10/2026",
+    "N6.3": "Art. 64, c. 6, lett. a), D.Lgs. 10/2026",
+    "N6.4": "Art. 64, c. 6, lett. b), D.Lgs. 10/2026",
+    "N6.7": "Art. 64, c. 6, lett. c), D.Lgs. 10/2026",
+    "N6.9": "Art. 64, c. 2, D.Lgs. 10/2026",
+}
+
+
+class AccountTax(models.Model):
+    _inherit = "account.tax"
+
+    l10n_it_law_reference_until_2026 = fields.Char(
+        string="Law Reference until 2026",
+        size=100,
+        help="Reference cited by the documents dated before the Testo Unico IVA "
+        "applies. It is filled from the law reference of the tax, once: a "
+        "wording already stored here is kept.",
+    )
+
+    def _l10n_it_tu_iva_law_reference(self, reference_date):
+        """Law reference of the tax to cite on a document of a given date.
+
+        The documents dated before the Testo Unico IVA applies cite the
+        reference kept in ``l10n_it_law_reference_until_2026``, because the law
+        reference of the tax already cites the Testo Unico IVA. A tax without
+        that field (e.g. a tax created after the installation) keeps citing its
+        law reference: the module never guesses the previous wording.
+        """
+        self.ensure_one()
+        start_date = self.env["account.move"]._l10n_it_tu_iva_start_date()
+        if (
+            self.company_id.account_fiscal_country_id.code == "IT"
+            and reference_date >= start_date
+        ):
+            return self.l10n_it_law_reference
+        return self.l10n_it_law_reference_until_2026 or self.l10n_it_law_reference
+
+    def _l10n_it_tu_iva_get_tu_iva_reference(self):
+        """Testo Unico IVA reference replacing the law reference of the tax.
+
+        The article comes from the exoneration code alone, so it does not depend
+        on how the current wording is written. ``None`` when the code has no
+        single article, or when the wording cites the Testo Unico IVA already:
+        the update was done, or the user refined the reference.
+        """
+        self.ensure_one()
+        reference = TU_IVA_REFERENCES.get(self.l10n_it_exempt_reason)
+        if not reference:
+            return None
+        wording = self.l10n_it_law_reference or self.name
+        if wording and "10/2026" in wording:
+            return None
+        return reference
+
+    @api.model
+    def _l10n_it_tu_iva_taxes_to_update(self, company=None):
+        """Italian taxes with an exoneration code, archived included.
+
+        The citation may be in the name of the tax, with the reference empty.
+        """
+        domain = [
+            ("country_id.code", "=", "IT"),
+            ("l10n_it_exempt_reason", "!=", False),
+        ]
+        if company:
+            domain = [*self._check_company_domain(company), *domain]
+        return self.with_context(active_test=False).search(domain)
+
+    @api.model
+    def _l10n_it_tu_iva_update_law_references(self, taxes=None):
+        """Cite the Testo Unico IVA in the law reference of the taxes.
+
+        The wording of the documents dated before 2027 is kept, once, in
+        ``l10n_it_law_reference_until_2026``. Archived taxes are updated too.
+        """
+        if taxes is None:
+            taxes = self._l10n_it_tu_iva_taxes_to_update()
+        for tax in taxes:
+            reference = tax._l10n_it_tu_iva_get_tu_iva_reference()
+            if not reference:
+                continue
+            values = {"l10n_it_law_reference": reference}
+            # The wording used before 2027 is copied once: a copy already there,
+            # written by a previous run or by the user, is never overwritten.
+            if not tax.l10n_it_law_reference_until_2026:
+                values["l10n_it_law_reference_until_2026"] = (
+                    tax.l10n_it_law_reference or tax.name
+                )
+            tax.write(values)
