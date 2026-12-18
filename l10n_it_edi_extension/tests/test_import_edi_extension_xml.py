@@ -105,6 +105,8 @@ class TestFatturaPAXMLValidation(Common):
         self.assertEqual(
             move.l10n_it_edi_tax_representative_id.name, "Rappresentante fiscale"
         )
+        # <RappresentanteFiscale> has no <Sede>: its country comes from the VAT
+        self.assertEqual(move.l10n_it_edi_tax_representative_id.country_id.code, "IT")
         self.assertTrue(move.l10n_edi_it_art73)
         for tag in [
             "DatiOrdineAcquisto",
@@ -730,6 +732,30 @@ class TestImportWizard(Common):
         zip_bytes = self._build_zip({"IT02780790107_11004.xml": xml_bytes})
         moves = self._run_wizard("single_body.zip", zip_bytes)
         self.assertEqual(len(moves), 1)
+
+    def test_buyer_without_vat_gets_country_and_province(self):
+        """A buyer without <IdFiscaleIVA> is imported with its address.
+
+        The country and the province of a CessionarioCommittente that is not
+        a company are only in <Sede>; looking for <IdPaese> under the buyer
+        role found nothing, so the created customer had no country nor
+        province.
+        """
+        # Arrange: our company is the seller of the e-invoice
+        self.company.vat = "IT02780790107"
+        self.company.l10n_it_codice_fiscale = False
+        path = "l10n_it_edi_extension/tests/import_xmls/IT02780790107_11004.xml"
+        with file_open(path, mode="rb") as fd:
+            zip_bytes = self._build_zip({"IT02780790107_11004.xml": fd.read()})
+
+        # Act
+        moves = self._run_wizard("buyer_without_vat.zip", zip_bytes)
+
+        # Assert
+        self.assertEqual(moves.move_type, "out_invoice")
+        self.assertEqual(moves.partner_id.name, "AMMINISTRAZIONE BETA")
+        self.assertEqual(moves.partner_id.country_id.code, "IT")
+        self.assertEqual(moves.partner_id.state_id.code, "RM")
 
     def test_p7m_with_undetected_mimetype_in_zip(self):
         path = "l10n_it_edi_extension/tests/import_xmls/IT05979361218_003.xml.p7m"
