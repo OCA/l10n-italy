@@ -36,7 +36,7 @@ class AccountMove(models.Model):
     @api.constrains("company_id")
     def check_company(self):
         for move in self:
-            comp = move.get_linked_aa_info_records().mapped("company_id")
+            comp = move.sudo().get_linked_aa_info_records().mapped("company_id")
             if len(comp) > 1 or (comp and comp != move.company_id):
                 raise ValidationError(
                     self.env._(
@@ -51,7 +51,10 @@ class AccountMove(models.Model):
         if self:
             # Remove every a.a.info related to current moves, and delete
             # related depreciation lines
-            aa_infos = self.mapped(lambda m: m.get_linked_aa_info_records())
+            # Search as superuser, delete with the user's rights
+            aa_infos = (
+                self.sudo().mapped(lambda m: m.get_linked_aa_info_records()).sudo(False)
+            )
             dep_lines = aa_infos.mapped("dep_line_id")
             aa_infos.unlink()
             # Filtering needed: cannot delete dep lines with a.a.info
