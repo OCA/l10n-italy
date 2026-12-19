@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
   ~ Copyright 2023 Simone Rubino - Aion Tech
   ~ License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
@@ -10,9 +10,6 @@
         <field name="report_type">qweb-pdf</field>
         <field
             name="report_name"
-        >l10n_it_accompanying_invoice.shipping_invoice_template</field>
-        <field
-            name="report_file"
         >l10n_it_accompanying_invoice.shipping_invoice_template</field>
         <field name="print_report_name">(object._get_report_base_filename())</field>
         <field name="binding_model_id" ref="model_account_move" />

@@ -3,7 +3,7 @@
 #  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -30,10 +30,11 @@ class TestAccountMove(AccountTestInvoicingCommon):
         """Create an invoice for a partner,
         shipping values are propagated from the partner to the invoice."""
         # Act
-        invoice = self.init_invoice(
-            "out_invoice",
-            partner=self.partner,
-        )
+        with Form(
+            self.env["account.move"].with_context(default_move_type="out_invoice")
+        ) as invoice_form:
+            invoice_form.partner_id = self.partner
+            invoice = invoice_form.save()
 
         # Assert
         self.assertEqual(
