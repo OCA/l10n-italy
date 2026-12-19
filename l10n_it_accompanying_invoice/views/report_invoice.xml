@@ -17,6 +17,17 @@
         <field name="print_report_name">(object._get_report_base_filename())</field>
         <field name="binding_model_id" ref="model_account_move" />
         <field name="binding_type">report</field>
+        <field
+            name="domain"
+            eval="[('move_type', 'in', ('out_invoice', 'out_refund'))]"
+        />
+        <field
+            name="groups_id"
+            eval="[
+                Command.link(ref('account.group_account_invoice')),
+                Command.link(ref('account.group_account_readonly')),
+            ]"
+        />
     </record>
 
     <template id="shipping_invoice_template">

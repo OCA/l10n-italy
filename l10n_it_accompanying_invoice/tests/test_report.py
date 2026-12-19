@@ -19,3 +19,26 @@ class TestReport(AccountTestInvoicingCommon):
             [invoice.id],
         )
         self.assertTrue(html)
+
+    def test_report_only_on_customer_invoices(self):
+        """The shipping invoice is printed only from customer invoices,
+        by the same users as the standard invoice."""
+        report = self.env.ref("l10n_it_accompanying_invoice.shipping_invoice_report")
+        moves = {
+            move_type: self.init_invoice(move_type, products=self.product_a)
+            for move_type in ("out_invoice", "out_refund", "in_invoice", "in_refund")
+        }
+        moves["entry"] = self.env["account.move"].create({"move_type": "entry"})
+        for move_type, move in moves.items():
+            with self.subTest(move_type=move_type):
+                valid_reports = report.get_valid_action_reports(
+                    "account.move", move.ids
+                )
+                self.assertEqual(
+                    bool(valid_reports), move_type in ("out_invoice", "out_refund")
+                )
+        self.assertEqual(
+            report.groups_id,
+            self.env.ref("account.group_account_invoice")
+            | self.env.ref("account.group_account_readonly"),
+        )
