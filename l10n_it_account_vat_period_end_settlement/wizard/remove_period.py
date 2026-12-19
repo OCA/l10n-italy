@@ -20,7 +20,7 @@ class RemovePeriod(models.TransientModel):
     _name = "remove.period.from.vat.statement"
     _description = "Remove period from VAT Settlement"
 
-    period_id = fields.Selection(_get_period_ids, "Period", required=True)
+    period_id = fields.Selection(_get_period_ids, required=True)
 
     def remove_period(self):
         self.ensure_one()

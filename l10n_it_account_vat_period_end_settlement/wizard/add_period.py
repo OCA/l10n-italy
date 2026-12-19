@@ -11,7 +11,7 @@ class AddPeriod(models.TransientModel):
     _name = "add.period.to.vat.statement"
     _description = "Add period to VAT Settlement"
 
-    period_id = fields.Many2one("date.range", "Period", required=True)
+    period_id = fields.Many2one("date.range", required=True)
 
     def add_period(self):
         self.ensure_one()

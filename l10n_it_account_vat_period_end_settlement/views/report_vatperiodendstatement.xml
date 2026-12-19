@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
   Copyright 2019 Simone Rubino - Agile Business Group
   Copyright 2024 Simone Rubino - Aion Tech
@@ -17,7 +17,7 @@
                 <t t-foreach="statement.date_range_ids" t-as="period">
                     <h3>
                         <span>Summary</span>
-                        <span t-esc="period.name" />
+                        <span t-out="period.name" />
                     </h3>
 
                     <!-- Purchase -->
@@ -59,11 +59,11 @@
                     <t t-foreach="vat_accounts" t-as="account_id">
                         <tr>
                             <td class="text-start">
-                                <t t-esc="vat_accounts[account_id]['account_name']" />
+                                <t t-out="vat_accounts[account_id]['account_name']" />
                             </td>
                             <td class="text-end">
                                 <span
-                                    t-esc="formatLang(env, vat_accounts[account_id]['amount'])"
+                                    t-out="formatLang(env, vat_accounts[account_id]['amount'])"
                                 />
                             </td>
                         </tr>
@@ -82,11 +82,11 @@
                     <t t-foreach="vat_accounts" t-as="account_id">
                         <tr>
                             <td class="text-start">
-                                <t t-esc="vat_accounts[account_id]['account_name']" />
+                                <t t-out="vat_accounts[account_id]['account_name']" />
                             </td>
                             <td class="text-end">
                                 <span
-                                    t-esc="formatLang(env, vat_accounts[account_id]['amount'])"
+                                    t-out="formatLang(env, vat_accounts[account_id]['amount'])"
                                 />
                             </td>
                         </tr>
@@ -108,7 +108,7 @@
                         </td>
                         <td class="text-end">
                             <strong>
-                                <span t-esc="formatLang(env, total_statement)" />
+                                <span t-out="formatLang(env, total_statement)" />
                             </strong>
                         </td>
                     </tr>
@@ -127,11 +127,11 @@
                         <t t-foreach="statement.payment_ids" t-as="payment_line">
                             <tr>
                                 <td
-                                    t-esc="'Importo versato (Estremi del versamento: data '+ payment_line.date.strftime('%d/%m/%Y') + ' - ' +payment_line.journal_id.name+')'"
+                                    t-out="'Importo versato (Estremi del versamento: data '+ payment_line.date.strftime('%d/%m/%Y') + ' - ' +payment_line.journal_id.name+')'"
                                 />
                                 <td
                                     class="text-end"
-                                    t-esc="formatLang(env, payment_line.debit)"
+                                    t-out="formatLang(env, payment_line.debit)"
                                 />
                             </tr>
                         </t>
@@ -157,7 +157,7 @@
                 <td />
                 <td class="text-start">Previous credit vat</td>
                 <td class="text-end">- <span
-                    t-esc="formatLang(env, statement.previous_credit_vat_amount)"
+                    t-out="formatLang(env, statement.previous_credit_vat_amount)"
                 />
                 </td>
                 <!-- sum -->
@@ -172,7 +172,7 @@
                 <td class="text-start">Previous debit vat</td>
                 <td class="text-end">
                     <span
-                        t-esc="formatLang(env, statement.previous_debit_vat_amount)"
+                        t-out="formatLang(env, statement.previous_debit_vat_amount)"
                     />
                 </td>
                 <!-- sum -->
@@ -187,7 +187,7 @@
                 <td class="text-start">Due interests</td>
                 <td class="text-end">
                     <span
-                        t-esc="formatLang(env, statement.interests_debit_vat_amount)"
+                        t-out="formatLang(env, statement.interests_debit_vat_amount)"
                     />
                 </td>
                 <!-- sum -->
@@ -201,7 +201,7 @@
                 <td />
                 <td class="text-start">Tax credits</td>
                 <td class="text-end">- <span
-                    t-esc="formatLang(env, statement.tax_credit_amount)"
+                    t-out="formatLang(env, statement.tax_credit_amount)"
                 />
                 </td>
                 <!-- sum -->
@@ -220,7 +220,7 @@
                 />) </t>
                 </td>
                 <td class="text-end">- <span
-                    t-esc="formatLang(env, statement.advance_amount)"
+                    t-out="formatLang(env, statement.advance_amount)"
                 />
                 </td>
                 <!-- sum -->
@@ -234,13 +234,13 @@
             <t t-foreach="statement.generic_vat_account_line_ids" t-as="generic_vat">
                 <tr>
                     <td class="text-start">
-                        <span t-esc="generic_vat.name" />
+                        <span t-out="generic_vat.name" />
                     </td>
                     <td class="text-start">
-                        <span t-esc="generic_vat.account_id.name" />
+                        <span t-out="generic_vat.account_id.name" />
                     </td>
                     <td class="text-end">
-                        <span t-esc="formatLang(env, generic_vat.amount*-1)" />
+                        <span t-out="formatLang(env, generic_vat.amount*-1)" />
                     </td>
                     <!-- sum -->
                     <t
@@ -259,7 +259,7 @@
                     </td>
                     <td class="text-end">
                         <strong>
-                            <span t-esc="formatLang(env, total_to_pay)" />
+                            <span t-out="formatLang(env, total_to_pay)" />
                         </strong>
                     </td>
                 </span>
@@ -271,7 +271,7 @@
                     </td>
                     <td class="text-end">
                         <strong>
-                            <span t-esc="formatLang(env, (total_to_pay * -1))" />
+                            <span t-out="formatLang(env, (total_to_pay * -1))" />
                         </strong>
                     </td>
                 </span>
@@ -332,14 +332,14 @@
                     t-if="tax_code_base or tax_code_supplier_balance or tax_code_vat_deductible or tax_code_vat_undeductible"
                 >
                     <td>
-                        <span t-esc="code" />
+                        <span t-out="code" />
                     </td>
                     <td class="text-end">
-                        <span t-esc="formatLang(env, tax_code_base)" />
+                        <span t-out="formatLang(env, tax_code_base)" />
                     </td>
                     <span t-if="(tax_code_type == 'debit')">
                         <td class="text-end">
-                            <span t-esc="formatLang(env, tax_code_vat_deductible)" />
+                            <span t-out="formatLang(env, tax_code_vat_deductible)" />
                         </td>
                         <t
                             t-set="total_vat"
@@ -348,17 +348,17 @@
                     </span>
                     <span t-if="(tax_code_type == 'credit')">
                         <td class="text-end">
-                            <span t-esc="formatLang(env, tax_code_supplier_balance)" />
+                            <span t-out="formatLang(env, tax_code_supplier_balance)" />
                         </td>
                         <t
                             t-set="total_vat"
                             t-value="(total_vat + tax_code_supplier_balance)"
                         />
                         <td class="text-end">
-                            <span t-esc="formatLang(env, tax_code_vat_deductible)" />
+                            <span t-out="formatLang(env, tax_code_vat_deductible)" />
                         </td>
                         <td class="text-end">
-                            <span t-esc="formatLang(env, tax_code_vat_undeductible)" />
+                            <span t-out="formatLang(env, tax_code_vat_undeductible)" />
                         </td>
                     </span>
                     <span t-if="not (tax_code_type == 'credit')">
@@ -385,23 +385,23 @@
                 </td>
                 <td class="text-end">
                     <strong>
-                        <span t-esc="formatLang(env, total_base)" />
+                        <span t-out="formatLang(env, total_base)" />
                     </strong>
                 </td>
                 <td class="text-end">
                     <strong>
-                        <span t-esc="formatLang(env, total_vat)" />
+                        <span t-out="formatLang(env, total_vat)" />
                     </strong>
                 </td>
                 <span t-if="(tax_code_type == 'credit')">
                     <td class="text-end">
                         <strong>
-                            <span t-esc="formatLang(env, total_vat_deductible)" />
+                            <span t-out="formatLang(env, total_vat_deductible)" />
                         </strong>
                     </td>
                     <td class="text-end">
                         <strong>
-                            <span t-esc="formatLang(env, total_vat_undeductible)" />
+                            <span t-out="formatLang(env, total_vat_undeductible)" />
                         </strong>
                     </td>
                 </span>

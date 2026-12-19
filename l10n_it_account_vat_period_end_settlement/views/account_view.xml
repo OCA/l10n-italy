@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
   Copyright 2019 Simone Rubino - Agile Business Group
   License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
@@ -79,7 +79,7 @@
                                 string="Add period"
                                 colspan="2"
                                 invisible="state in ['confirmed', 'paid']"
-                                icon="fa-plus"
+                                icon="add"
                             />
                             <span>&amp;nbsp;</span>
                             <button
@@ -88,7 +88,7 @@
                                 string="Remove period"
                                 colspan="2"
                                 invisible="state in ['confirmed', 'paid']"
-                                icon="fa-minus"
+                                icon="remove"
                             />
                         </div>
                         <field name="date_range_ids" nolabel="1" readonly="1" />

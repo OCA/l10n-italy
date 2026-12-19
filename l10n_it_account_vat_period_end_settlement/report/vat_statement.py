@@ -8,6 +8,7 @@
 import time
 
 from odoo import api, models
+from odoo.exceptions import UserError
 from odoo.tools.misc import formatLang
 
 
@@ -23,10 +24,14 @@ class VatPeriodEndStatementReport(models.AbstractModel):
             "time": time,
             "tax_amounts": self._get_taxes_amounts,
             "account_vat_amounts": self._get_account_vat_amounts,
-            "formatLang": formatLang,
+            "formatLang": self._format_lang,
             "env": self.env,
         }
         return vals
+
+    @api.model
+    def _format_lang(self, env, value, *args, **kwargs):
+        return formatLang(env, value, *args, **kwargs)
 
     def _get_statement(self, statement_id):
         statement_obj = self.env["account.vat.period.end.statement"]
@@ -47,12 +52,12 @@ class VatPeriodEndStatementReport(models.AbstractModel):
             (
                 tax_name,
                 base,
-                tax_val,
+                _tax_val,
                 deductible,
                 undeductible,
-                debit_balance,
-                credit_balance,
-                customer_balance,
+                _debit_balance,
+                _credit_balance,
+                _customer_balance,
                 supplier_balance,
             ) = tax._compute_totals_tax(
                 {
@@ -79,7 +84,7 @@ class VatPeriodEndStatementReport(models.AbstractModel):
         if statement_account_line is None:
             statement_account_line = []
         if account_type != "credit" and account_type != "debit":
-            raise Exception(self.env._("Account type neither credit and debit !"))
+            raise UserError(self.env._("Account type neither credit and debit !"))
 
         account_amounts = {}
         for line in statement_account_line:

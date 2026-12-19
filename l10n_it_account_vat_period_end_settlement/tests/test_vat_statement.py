@@ -179,6 +179,9 @@ class TestTax(TestVATStatementCommon):
         # Create another Bill and Statement
         other_tax_statement_account = tax_statement_account.copy()
         other_tax = tax.copy()
+        other_tax.repartition_line_ids.filtered(
+            lambda line: line.account_id == tax_statement_account
+        ).account_id = other_tax_statement_account
         other_last_year_bill = self._create_vendor_bill(
             partner,
             self.last_year_recent_date,
@@ -323,7 +326,7 @@ class TestTax(TestVATStatementCommon):
         self.assertEqual(len(statement.payment_ids), 2)
 
         # Act
-        report_content, report_type = self.env["ir.actions.report"]._render_qweb_html(
+        report_content, _report_type = self.env["ir.actions.report"]._render_qweb_html(
             "l10n_it_account_vat_period_end_settlement.report_vat_statement",
             statement.ids,
         )
