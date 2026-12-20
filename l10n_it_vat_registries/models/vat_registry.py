@@ -73,7 +73,8 @@ class ReportRegistroIva(models.AbstractModel):
 
         for move_line in move_lines:
             taxes = move_line.tax_ids.filtered(
-                lambda tax: tax._l10n_it_filter_kind("vat")
+                lambda tax: not tax.exclude_from_registries
+                and tax._l10n_it_filter_kind("vat")
             )
             tax_line = move_line.tax_line_id.filtered(
                 lambda tax: tax._l10n_it_filter_kind("vat")
