@@ -383,26 +383,13 @@ class WizardGiornaleReportlab(models.TransientModel):
             (self.progressive_debit2, self.progressive_credit),
         ]
 
-        company = self.env.company
-        user_lang = company.partner_id.lang
-        model_account = self.env["account.account"]
-
-        # pylint: disable=no-search-all
-        all_account = model_account.search([]).filtered(
-            lambda acc: company.id in acc.company_ids.ids
-        )
-        account_dict = self.get_account_dict(all_account)
+        lang = self.company_id.partner_id.lang or "en_US"
 
         for line in list_grupped_line:
             start_row += 1
+            names = line["account_name"] or {}
             account_name = (
-                account_dict[line["account_id"]] + " - " + line["account_name"]
-                and line["account_name"][user_lang]
-                or ""
-                if account_dict
-                and "line_id" in account_dict.keys()
-                and "account_id" in account_dict[line].keys()
-                else line["account_name"] and line["account_name"][user_lang] or ""
+                names.get(lang) or names.get("en_US") or next(iter(names.values()), "")
             )
             if not account_name:
                 continue
@@ -463,26 +450,13 @@ class WizardGiornaleReportlab(models.TransientModel):
             (self.progressive_debit2, self.progressive_credit),
         ]
 
-        company = self.env.company
-        user_lang = company.partner_id.lang
-        model_account = self.env["account.account"]
-
-        # pylint: disable=no-search-all
-        all_account = model_account.search([]).filtered(
-            lambda acc: company.id in acc.company_ids.ids
-        )
-        account_dict = self.get_account_dict(all_account)
+        lang = self.company_id.partner_id.lang or "en_US"
 
         for line in list_line_not_grouped:
             start_row += 1
+            names = line["account_name"] or {}
             account_name = (
-                account_dict[line["account_id"]] + " - " + line["account_name"]
-                and line["account_name"][user_lang]
-                or ""
-                if account_dict
-                and "line_id" in account_dict.keys()
-                and "account_id" in account_dict[line].keys()
-                else line["account_name"] and line["account_name"][user_lang] or ""
+                names.get(lang) or names.get("en_US") or next(iter(names.values()), "")
             )
             if not account_name:
                 continue
