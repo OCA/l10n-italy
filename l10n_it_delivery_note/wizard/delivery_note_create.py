@@ -65,15 +65,20 @@ class StockDeliveryNoteCreateWizard(models.TransientModel):
         self._check_delivery_notes(pickings)
         return True
 
+    def _get_recipient(self):
+        pickings = self.selected_picking_ids
+        # A supplier return may also be linked to the customer's sale order.
+        if pickings.location_dest_id.filtered(lambda loc: loc.usage == "supplier"):
+            return self.partner_id
+        return pickings.sale_id.partner_id or self.partner_id
+
     @api.onchange("partner_id")
     def _onchange_partner(self):
         self.check_compliance(self.selected_picking_ids)
         self.update(
             {
                 "partner_shipping_id": self.partner_id,
-                "partner_id": self.selected_picking_ids.mapped("sale_id.partner_id")
-                if self.selected_picking_ids.mapped("sale_id.partner_id")
-                else self.partner_id,
+                "partner_id": self._get_recipient(),
             }
         )
 
@@ -83,9 +88,7 @@ class StockDeliveryNoteCreateWizard(models.TransientModel):
             "company_id": self.selected_picking_ids.mapped("company_id")[:1].id
             or False,
             "partner_sender_id": self.partner_sender_id.id,
-            "partner_id": self.selected_picking_ids.mapped("sale_id.partner_id").id
-            if self.selected_picking_ids.mapped("sale_id.partner_id").id
-            else self.partner_id.id,
+            "partner_id": self._get_recipient().id,
             "partner_shipping_id": self.partner_shipping_id.id,
             "type_id": self.type_id.id,
             "date": self.date,
