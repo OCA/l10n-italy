@@ -13,7 +13,7 @@
                 <page
                     string="Shipping Information"
                     name="shipping_info"
-                    invisible="move_type == 'entry'"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
                 >
                     <group name="shipping_info">
                         <group name="shipping_transport" string="Transport">

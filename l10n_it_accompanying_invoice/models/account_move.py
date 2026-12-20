@@ -20,7 +20,7 @@ class AccountMove(models.Model):
     def _onchange_partner_shipping_data(self):
         for invoice in self:
             partner = invoice.partner_id
-            if partner:
+            if partner and invoice.move_type in ("out_invoice", "out_refund"):
                 invoice.delivery_transport_reason_id = (
                     partner.default_transport_reason_id
                 )

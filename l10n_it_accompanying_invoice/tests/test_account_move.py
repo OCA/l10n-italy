@@ -52,3 +52,10 @@ class TestAccountMove(AccountTestInvoicingCommon):
             invoice.delivery_transport_method_id,
             self.partner.default_transport_method_id,
         )
+
+    def test_vendor_bill_skips_partner_shipping_values(self):
+        bill = self.init_invoice("in_invoice", partner=self.partner)
+        self.assertFalse(bill.delivery_transport_condition_id)
+        self.assertFalse(bill.delivery_goods_appearance_id)
+        self.assertFalse(bill.delivery_transport_reason_id)
+        self.assertFalse(bill.delivery_transport_method_id)
