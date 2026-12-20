@@ -30,19 +30,20 @@
     </template>
 
     <template id="report_shipping_invoice" inherit_id="account.report_invoice_document">
-        <!--
-            Compatible with standard template account.report_invoice_document
-            and the "replace" in l10n_it.report_invoice_document
-        -->
-        <xpath expr="//p[@name='note']" position="after">
-            <p t-if="print_delivery_data">
+        <xpath expr="//div[@id='payment_term']" position="after">
+            <div t-if="print_delivery_data" class="mt-3" style="clear: both;">
+                <style>
+                    #delivery_data_information .col > div {
+                        display: inline;
+                    }
+                </style>
                 <t t-call="l10n_it_delivery_note.delivery_data">
                     <t t-set="doc" t-value="o" />
                 </t>
                 <t t-call="l10n_it_delivery_note.parcels_data">
                     <t t-set="doc" t-value="o" />
                 </t>
-            </p>
+            </div>
         </xpath>
     </template>
 </odoo>
