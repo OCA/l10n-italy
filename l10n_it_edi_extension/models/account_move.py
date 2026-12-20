@@ -773,8 +773,14 @@ class AccountMoveInherit(models.Model):
             if admin_ref := get_text(element, ".//RiferimentoAmministrazione"):
                 move_line.l10n_it_edi_admin_ref = admin_ref
 
+            line_number = get_text(element, ".//NumeroLinea")
+            if not line_number and element.xpath("self::DatiBeniServizi"):
+                # FSM10 has one DatiBeniServizi block per line, without NumeroLinea.
+                previous_lines = element.xpath("preceding-sibling::DatiBeniServizi")
+                line_number = len(previous_lines) + 1
+
             vals = {
-                "line_number": int(get_text(element, ".//NumeroLinea")),
+                "line_number": int(line_number),
                 "service_type": get_text(element, ".//TipoCessionePrestazione"),
                 "name": " ".join(get_text(element, ".//Descrizione").split()),
                 "qty": float(get_text(element, ".//Quantita") or 0),
