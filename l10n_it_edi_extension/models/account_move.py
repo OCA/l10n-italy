@@ -488,19 +488,19 @@ class AccountMoveInherit(models.Model):
                     "l10n_it_edi_stabile_organizzazione_indirizzo": get_text(
                         element_stabile_organizzazione, ".//Indirizzo"
                     ),
-                    "l10n_it_edi_stabile_organizzazione_civico": get_date(
+                    "l10n_it_edi_stabile_organizzazione_civico": get_text(
                         element_stabile_organizzazione, ".//NumeroCivico"
                     ),
-                    "l10n_it_edi_stabile_organizzazione_cap": get_date(
+                    "l10n_it_edi_stabile_organizzazione_cap": get_text(
                         element_stabile_organizzazione, ".//CAP"
                     ),
-                    "l10n_it_edi_stabile_organizzazione_comune": get_date(
+                    "l10n_it_edi_stabile_organizzazione_comune": get_text(
                         element_stabile_organizzazione, ".//Comune"
                     ),
-                    "l10n_it_edi_stabile_organizzazione_provincia": get_date(
+                    "l10n_it_edi_stabile_organizzazione_provincia": get_text(
                         element_stabile_organizzazione, ".//Provincia"
                     ),
-                    "l10n_it_edi_stabile_organizzazione_nazione": get_date(
+                    "l10n_it_edi_stabile_organizzazione_nazione": get_text(
                         element_stabile_organizzazione, ".//Nazione"
                     ),
                 }
@@ -605,6 +605,13 @@ class AccountMoveInherit(models.Model):
             )
 
         return extra_info, message_to_log
+
+    def _l10n_it_edi_get_partner_info(self, node):
+        info = super()._l10n_it_edi_get_partner_info(node)
+        # The VAT registration country can differ from the legal address.
+        if country := get_text(node, "./Sede/Nazione"):
+            info["postal_address"]["country_code"] = country.upper()
+        return info
 
     @api.model
     def _l10n_it_edi_extension_core_partner_fields(self):
@@ -935,11 +942,13 @@ class AccountMoveInherit(models.Model):
                 )
             )
 
+        address = f"{partner_info_xpath}//Sede"
         partner_info.update(
             {
-                "city_xpath": f"{partner_info_xpath}//Comune",
+                "city_xpath": f"{address}/Comune",
                 "codice_fiscale_xpath": f"{partner_info_xpath}//CodiceFiscale",
-                "country_code_xpath": f"{partner_info_xpath}//IdPaese",
+                "country_code_xpath": f"{address}/Nazione",
+                "vat_country_xpath": f"{partner_info_xpath}//IdFiscaleIVA/IdPaese",
                 "email_xpath": f"{partner_info_xpath}//Email",
                 "eori_code_xpath": f"{partner_info_xpath}//CodEORI",
                 "first_name_xpath": f"{partner_info_xpath}//Nome",
@@ -950,11 +959,11 @@ class AccountMoveInherit(models.Model):
                 "register_regdate_xpath": f"{partner_info_xpath}//DataIscrizioneAlbo",
                 "register_state_xpath": f"{partner_info_xpath}//ProvinciaAlbo",
                 "register_xpath": f"{partner_info_xpath}//AlboProfessionale",
-                "state_xpath": f"{partner_info_xpath}//Provincia",
-                "street_number_xpath": f"{partner_info_xpath}//NumeroCivico",
-                "street_xpath": f"{partner_info_xpath}//Indirizzo",
+                "state_xpath": f"{address}/Provincia",
+                "street_number_xpath": f"{address}/NumeroCivico",
+                "street_xpath": f"{address}/Indirizzo",
                 "vat_xpath": f"{partner_info_xpath}//IdCodice",
-                "zip_xpath": f"{partner_info_xpath}//CAP",
+                "zip_xpath": f"{address}/CAP",
             }
         )
 
@@ -995,6 +1004,8 @@ class AccountMoveInherit(models.Model):
                     vals[field_name] = value
 
             country_code = get_text(tree, partner_info["country_code_xpath"])
+            if not country_code:
+                country_code = get_text(tree, partner_info["vat_country_xpath"])
             if country := self.env["res.country"].search(
                 [
                     ("code", "=", country_code),
