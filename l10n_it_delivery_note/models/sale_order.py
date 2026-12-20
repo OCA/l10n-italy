@@ -126,9 +126,30 @@ class SaleOrder(models.Model):
         invoices = self.env["account.move"].browse(invoice_ids)
         invoices.update_delivery_note_lines()
 
+    def _link_return_delivery_notes(self, refunds):
+        # A full refund brings qty_invoiced back to zero, so is_invoiced
+        # cannot identify the order lines that generated the credit note.
+        for refund in refunds:
+            sale_lines = refund.invoice_line_ids.sale_line_ids & self.order_line
+            returns = sale_lines.delivery_note_line_ids.filtered(
+                lambda line: line.is_invoiceable
+                and line.delivery_note_id.state == "confirm"
+                and line.move_id.origin_returned_move_id
+                and line.move_id.to_refund
+                and line.move_id.location_id.usage == "customer"
+            )
+            if returns:
+                notes = returns.delivery_note_id
+                notes.write({"invoice_ids": [Command.link(refund.id)]})
+                returns.write({"invoice_status": "invoiced"})
+                notes._compute_invoice_status()
+
     def _create_invoices(self, grouped=False, final=False, date=None):
         invoice_ids = super()._create_invoices(grouped=grouped, final=final, date=date)
 
+        self._link_return_delivery_notes(
+            invoice_ids.filtered(lambda move: move.move_type == "out_refund")
+        )
         self._assign_delivery_notes_invoices(invoice_ids.ids)
         self._generate_delivery_note_lines(invoice_ids.ids)
 
