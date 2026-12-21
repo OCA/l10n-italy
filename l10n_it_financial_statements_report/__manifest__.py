@@ -23,4 +23,10 @@
         "report/reports.xml",
         "wizard/wizard_financial_statements_report.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "l10n_it_financial_statements_report/static/src/js/*",
+            "l10n_it_financial_statements_report/static/src/xml/*",
+        ],
+    },
 }
