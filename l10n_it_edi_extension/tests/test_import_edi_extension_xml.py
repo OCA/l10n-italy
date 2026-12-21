@@ -223,6 +223,60 @@ class TestFatturaPAXMLValidation(Common):
         partner = invoice.partner_id
         self.assertEqual(partner.name, partner_name)
 
+    def test_simplified_invoice_import(self):
+        """A simplified e-invoice (FatturaElettronicaSemplificata, TD07) has no
+        NumeroLinea/PrezzoTotale/AliquotaIVA tags: the detail line must still be
+        imported without errors, numbered progressively and valued from the
+        simplified tags (Importo, DatiIVA/Aliquota)."""
+        # pre-condition: detail level Maximum, so lines are imported in detail
+        self.assertEqual(self.company.l10n_it_edi_import_detail_level, "max")
+
+        # Act
+        invoice = self._assert_import_invoice("IT12345670017_FSM10.xml", [{}])
+
+        # Assert
+        self.assertEqual(len(invoice.l10n_it_edi_line_ids), 1)
+        edi_line = invoice.l10n_it_edi_line_ids
+        self.assertEqual(edi_line.line_number, 1)
+        self.assertEqual(edi_line.name, "servizi maggio 2026")
+        self.assertEqual(edi_line.total_price, 83.0)
+        self.assertEqual(edi_line.tax_amount, 0.0)
+        self.assertEqual(edi_line.tax_kind, "N2.2")
+
+    def test_simplified_invoice_header_totals(self):
+        """E-invoice totals of a simplified e-invoice are read
+        from DatiBeniServizi, because it has no PrezzoTotale/DatiRiepilogo."""
+        # Act
+        invoice = self._assert_import_invoice("IT12345670017_FSM10.xml", [{}])
+
+        # Assert
+        self.assertEqual(invoice.l10n_it_edi_amount_untaxed, 83.0)
+        self.assertEqual(invoice.l10n_it_edi_amount_tax, 0.0)
+        self.assertEqual(invoice.l10n_it_edi_amount_total, 83.0)
+
+    def test_simplified_invoice_vat_included_amounts(self):
+        """In a simplified e-invoice Importo includes VAT,
+        and DatiIVA has either Imposta or Aliquota:
+        e-invoice lines and totals hold the taxable amount and the VAT rate,
+        as for ordinary e-invoices."""
+        # Act
+        invoice = self._assert_import_invoice("IT12345670017_FSM11.xml", [{}])
+
+        # Assert
+        self.assertEqual(invoice.l10n_it_edi_amount_untaxed, 210.0)
+        self.assertEqual(invoice.l10n_it_edi_amount_tax, 32.0)
+        self.assertEqual(invoice.l10n_it_edi_amount_total, 242.0)
+        self.assertEqual(
+            [
+                (edi_line.line_number, edi_line.total_price, edi_line.tax_amount)
+                for edi_line in invoice.l10n_it_edi_line_ids.sorted("line_number")
+            ],
+            [(1, 100.0, 22.0), (2, 100.0, 10.0), (3, 10.0, 0.0)],
+        )
+        self.assertEqual(invoice.amount_untaxed, 210.0)
+        self.assertEqual(invoice.amount_tax, 32.0)
+        self.assertFalse(invoice.l10n_it_edi_validation_message)
+
     def test_min_import_detail_level(self):
         """If import detail level is Minimum,
         no line is imported."""

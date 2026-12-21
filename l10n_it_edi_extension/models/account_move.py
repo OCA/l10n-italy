@@ -553,17 +553,21 @@ class AccountMoveInherit(models.Model):
                     }
                 )
 
-        tag_name = (
-            ".//DettaglioLinee"
-            if not extra_info["simplified"]
-            else ".//DatiBeniServizi"
-        )
-        amount_untaxed = sum(
-            get_float(element_line, ".//PrezzoTotale")
-            for element_line in body_tree.xpath(tag_name)
-        )
-
+        amount_untaxed = 0.0
         amount_tax = 0.0
+        if extra_info["simplified"]:
+            for element_line in body_tree.xpath(".//DatiBeniServizi"):
+                untaxed, tax, _rate = self._l10n_it_edi_ext_simplified_amounts(
+                    element_line
+                )
+                amount_untaxed += untaxed
+                amount_tax += tax
+        else:
+            amount_untaxed = sum(
+                get_float(element_line, ".//PrezzoTotale")
+                for element_line in body_tree.xpath(".//DettaglioLinee")
+            )
+
         if elements_summary := body_tree.xpath(".//DatiBeniServizi/DatiRiepilogo"):
             self.env["l10n_it_edi.summary_data"].create(
                 [
@@ -679,6 +683,22 @@ class AccountMoveInherit(models.Model):
             )
         return tax
 
+    def _l10n_it_edi_ext_simplified_amounts(self, element):
+        # In simplified e-invoices Importo includes VAT
+        # and DatiIVA holds either Imposta or Aliquota
+        amount = get_float(element, ".//Importo")
+        tax = get_float(element, ".//DatiIVA/Imposta")
+        rate = get_float(element, ".//DatiIVA/Aliquota")
+        if tax:
+            untaxed = amount - tax
+            if not rate and untaxed:
+                rate = round(tax / untaxed * 100)
+        else:
+            currency = self.currency_id or self.company_id.currency_id
+            untaxed = currency.round(amount / (1 + rate / 100))
+            tax = amount - untaxed
+        return untaxed, tax, rate
+
     def _l10n_it_edi_ext_import_summary_line(self, element, extra_info=None):
         messages_to_log = []
         if extra_info is None:
@@ -773,8 +793,21 @@ class AccountMoveInherit(models.Model):
             if admin_ref := get_text(element, ".//RiferimentoAmministrazione"):
                 move_line.l10n_it_edi_admin_ref = admin_ref
 
+            # Simplified e-invoices (FatturaElettronicaSemplificata, TD07) lack
+            # NumeroLinea/PrezzoTotale/AliquotaIVA: fall back to a progressive
+            # number and to the simplified tags (Importo, DatiIVA).
+            if extra_info.get("simplified"):
+                total_price, _tax, tax_rate = (
+                    move_line.move_id._l10n_it_edi_ext_simplified_amounts(element)
+                )
+            else:
+                total_price = get_float(element, ".//PrezzoTotale")
+                tax_rate = get_float(element, ".//AliquotaIVA")
+            line_number = get_text(element, ".//NumeroLinea")
             vals = {
-                "line_number": int(get_text(element, ".//NumeroLinea")),
+                "line_number": int(line_number)
+                if line_number
+                else len(move_line.move_id.l10n_it_edi_line_ids) + 1,
                 "service_type": get_text(element, ".//TipoCessionePrestazione"),
                 "name": " ".join(get_text(element, ".//Descrizione").split()),
                 "qty": float(get_text(element, ".//Quantita") or 0),
@@ -782,8 +815,8 @@ class AccountMoveInherit(models.Model):
                 "period_start_date": get_date(element, ".//DataInizioPeriodo"),
                 "period_end_date": get_date(element, ".//DataFinePeriodo"),
                 "unit_price": get_float(element, ".//PrezzoUnitario"),
-                "total_price": get_float(element, ".//PrezzoTotale"),
-                "tax_amount": get_float(element, ".//AliquotaIVA"),
+                "total_price": total_price,
+                "tax_amount": tax_rate,
                 "wt_amount": get_text(element, ".//Ritenuta"),
                 "tax_kind": get_text(element, ".//Natura").upper(),
                 "invoice_line_id": move_line.id,
