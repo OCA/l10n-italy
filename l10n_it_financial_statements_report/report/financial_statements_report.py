@@ -218,20 +218,6 @@ class ReportFinancialStatementsReport(models.AbstractModel):
             section = account.financial_statements_report_section
         return section
 
-    @api.model
-    def get_html(self, given_context=None):
-        """Method needed from JavaScript widget to render HTML view"""
-        context = dict(self.env.context)
-        context.update(given_context or {})
-        report = self or self.browse(context.get("active_id"))
-        xml_id = get_xmlid("template_financial_statements_report")
-
-        result = {}
-        if report:
-            context["o"] = report
-            result["html"] = self.env.ref(xml_id).render(context)
-        return result
-
     def get_balance_sign(self, account, account_group):
         sign = 1
         if account:

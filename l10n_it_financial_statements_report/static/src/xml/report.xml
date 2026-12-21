@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <!-- Export button of the Control Panel -->
+    <t
+        t-name="l10n_it_financial_statements_report.ReportAction"
+        t-inherit="web.ReportAction"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//button" position="after">
+            <button
+                t-if="isFinancialStatementsReport"
+                t-on-click="exportFinancialStatements"
+                type="button"
+                class="btn btn-secondary"
+                title="Export"
+            >Export</button>
+        </xpath>
+    </t>
+</templates>

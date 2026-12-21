@@ -4,12 +4,34 @@
   ~ License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
   -->
 <odoo>
-    <template id="template_financial_statements_report">
-        <div class="o_account_financial_reports_page">
-            <t t-call="account_financial_report.report_buttons" />
-            <t
-                t-call="l10n_it_financial_statements_report.financial_statements_report_base"
+    <!-- Own layout: the styles must not depend on account_financial_report assets -->
+    <template id="internal_layout">
+        <div class="article o_account_financial_reports_page">
+            <link
+                href="/l10n_it_financial_statements_report/static/src/css/report.css"
+                rel="stylesheet"
             />
+            <t t-out="0" />
+        </div>
+        <div class="footer">
+            <div class="row">
+                <div class="col-6 custom_footer">
+                    <span
+                        t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"
+                    />
+                </div>
+                <div class="col-6 text-right custom_footer">
+                    <ul class="list-inline">
+                        <li class="list-inline-item">
+                            <span class="page" />
+                        </li>
+                        <li class="list-inline-item">/</li>
+                        <li class="list-inline-item">
+                            <span class="topage" />
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </template>
 
@@ -17,7 +39,7 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-set="company" t-value="o.company_id" />
-                <t t-call="account_financial_report.internal_layout">
+                <t t-call="l10n_it_financial_statements_report.internal_layout">
                     <t
                         t-call="l10n_it_financial_statements_report.financial_statements_report_base"
                     />
