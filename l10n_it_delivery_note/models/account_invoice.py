@@ -155,10 +155,20 @@ class AccountInvoice(models.Model):
         all_dnls = inv_lines.mapped("sale_line_ids").mapped("delivery_note_line_ids")
         inv_dnls = self.mapped("delivery_note_ids").mapped("line_ids")
         dnls_to_unlink = all_dnls & inv_dnls
+        self_ids = set(self.ids)
         res = super().unlink()
-        dnls_to_unlink.sync_invoice_status()
-        dnls_to_unlink.mapped("delivery_note_id")._compute_invoice_status()
-        for dn in dnls_to_unlink.mapped("delivery_note_id"):
+        # Non risincronizzare le righe DDT ancora coperte da un'altra fattura
+        # posted: l'eliminazione di una bozza non deve degradarne lo stato.
+        dnls_to_resync = dnls_to_unlink.filtered(
+            lambda dnl: not any(
+                move.state == "posted" and move.id not in self_ids
+                for move in dnl.delivery_note_id.invoice_ids
+            )
+        )
+        dnls_to_resync.sync_invoice_status()
+        dns_to_reset = dnls_to_resync.mapped("delivery_note_id")
+        dns_to_reset._compute_invoice_status()
+        for dn in dns_to_reset:
             dn.state = "confirm"
         return res
 
@@ -168,9 +178,17 @@ class AccountInvoice(models.Model):
             self.invoice_line_ids.sale_line_ids.delivery_note_line_ids
             | self.delivery_note_ids.line_ids
         )
-        dn_lines.sync_invoice_status()
-        dn_lines.delivery_note_id._compute_invoice_status()
-        dn_lines.delivery_note_id.state = "confirm"
+        # Non risincronizzare le righe DDT ancora coperte da un'altra
+        # fattura posted: la cancellazione non deve degradarne lo stato.
+        dn_lines_to_resync = dn_lines.filtered(
+            lambda dnl: not (dnl.delivery_note_id.invoice_ids - self).filtered(
+                lambda move: move.state == "posted"
+            )
+        )
+        dn_lines_to_resync.sync_invoice_status()
+        dns_to_reset = dn_lines_to_resync.delivery_note_id
+        dns_to_reset._compute_invoice_status()
+        dns_to_reset.state = "confirm"
 
     def _l10n_it_edi_invoice_is_direct(self):
         """An invoice is direct if ddt are all done the same day as the invoice."""
