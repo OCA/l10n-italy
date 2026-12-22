@@ -5,10 +5,10 @@ from datetime import date
 
 from psycopg2 import IntegrityError
 
-from odoo import fields
+from odoo import SUPERUSER_ID, fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.modules import get_module_resource
-from odoo.tests import Form
+from odoo.tests import Form, new_test_user
 from odoo.tools import mute_logger
 
 from .fatturapa_common import FatturapaCommon
@@ -1359,6 +1359,58 @@ class TestFatturaPAXMLValidation(FatturapaCommon):
                 expected_invoice_line_values,
             ],
         )
+
+    def test_supplier_contact_of_other_company_user(self):
+        """The contact of an internal user of another company
+        is not used as supplier, even if it has the same VAT."""
+        # Arrange: in another company,
+        # the contact of an internal user has the supplier's VAT
+        supplier_vat = "IT02581610249"
+        superuser_env = self.env(user=SUPERUSER_ID)
+        other_company = superuser_env["res.company"].create(
+            {
+                "name": "Other company",
+            }
+        )
+        other_company_partner = superuser_env["res.partner"].create(
+            {
+                "name": "Other company's supplier",
+                "is_company": True,
+                "vat": supplier_vat,
+                "company_id": other_company.id,
+            }
+        )
+        other_company_user = new_test_user(
+            superuser_env,
+            login="other_company_user",
+            company_id=other_company.id,
+            company_ids=[(6, 0, other_company.ids)],
+        )
+        other_company_user.partner_id.update(
+            {
+                "parent_id": other_company_partner.id,
+                "company_id": other_company.id,
+            }
+        )
+        # pre-condition
+        other_company_contact = other_company_user.partner_id
+        self.assertFalse(other_company_contact.partner_share)
+        self.assertEqual(other_company_contact.vat, supplier_vat)
+        self.assertNotIn(other_company, self.env.user.company_ids)
+
+        # Act
+        res = self.run_wizard(
+            "supplier_contact_of_other_company_user", "IT08973230967_6zZcm.xml"
+        )
+
+        # Assert
+        invoice = self.invoice_model.search(res["domain"])
+        supplier = invoice.partner_id
+        self.assertEqual(supplier.vat, supplier_vat)
+        self.assertNotEqual(supplier.commercial_partner_id, other_company_partner)
+        self.assertNotEqual(supplier.company_id, other_company)
+        self.assertEqual(invoice.fatturapa_attachment_in_id.xml_supplier_id, supplier)
+        self.assertNotIn("Two distinct partners", invoice.inconsistencies or "")
 
 
 class TestFatturaPAEnasarco(FatturapaCommon):
