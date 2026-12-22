@@ -241,8 +241,9 @@ class WizardImportFatturapa(models.TransientModel):
         res_partner_rule = self.sudo().env.ref(
             "base.res_partner_rule", raise_if_not_found=False
         )
-        att = self.env.context.get("from_attachment")
-        if att and res_partner_rule and res_partner_rule.active:
+        if res_partner_rule and res_partner_rule.active:
+            att = self.env.context.get("from_attachment")
+            company = att.company_id if att else self.env.company
             partner_rule_domain = res_partner_rule.domain_force
             partner_rule_domain = partner_rule_domain.replace(
                 "user.company_id",
@@ -251,15 +252,20 @@ class WizardImportFatturapa(models.TransientModel):
             partner_rule_domain = safe_eval(
                 partner_rule_domain,
                 locals_dict={
-                    "company_ids": att.company_id.ids,
+                    "company_ids": company.ids,
                 },
             )
+            # The rule always shows the partners of internal users,
+            # whatever their company:
+            # they can't be used in the e-bills of another company.
+            company_domain = [("company_id", "in", company.ids + [False])]
             for domain_index in range(len(domains)):
                 domain = domains[domain_index]
                 domains[domain_index] = expression.AND(
                     [
                         domain,
                         partner_rule_domain,
+                        company_domain,
                     ]
                 )
         return domains
