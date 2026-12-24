@@ -1,445 +1,434 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* l10n_it_fatturapa_import_zip
+# * l10n_it_fatturapa_import_zip
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 14.0\n"
+"Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-19 16:10+0000\n"
-"PO-Revision-Date: 2023-12-19 15:36+0000\n"
-"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
+"POT-Creation-Date: 2026-12-04 13:21+0000\n"
+"PO-Revision-Date: 2026-12-04 13:21+0000\n"
+"Last-Translator: <>\n"
 "Language-Team: \n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:211
+#, python-format
+msgid "%s: already imported as %s, skipped."
+msgstr "%s: già importato come %s, saltato."
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:210
+#, python-format
+msgid "%s: already imported, skipped."
+msgstr "%s: già importato, saltato."
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:240
+#, python-format
+msgid "%s: cannot be created: %s"
+msgstr "%s: impossibile creare il file: %s"
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:227
+#, python-format
+msgid "%s: could not be parsed: %s"
+msgstr "%s: impossibile leggere l'XML: %s"
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:253
+#, python-format
+msgid "%s: e-bill file created, but bill not created: %s"
+msgstr "%s: file e-fattura creato, ma fattura non creata: %s"
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:233
+#, python-format
+msgid ""
+"%s: issued by the company itself (customer invoice), skipped: only vendor "
+"bills are imported."
+msgstr ""
+"%s: emessa dall'azienda stessa (fattura attiva), saltata: vengono importate "
+"solo le fatture passive."
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:278
+#, python-format
+msgid "%s: skipped, the same e-invoice is imported from %s."
+msgstr "%s: saltato, la stessa fattura viene importata da %s."
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__access_token
 msgid "Access Token"
-msgstr "Token di accesso"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_needaction
 msgid "Action Needed"
-msgstr "Azione richiesta"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__active
+msgid "Active"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_ids
 msgid "Activities"
-msgstr "Attività"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_exception_decoration
-msgid "Activity Exception Decoration"
-msgstr "Decorazione eccezione attività"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_state
 msgid "Activity State"
-msgstr "Stato attività"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_type_icon
-msgid "Activity Type Icon"
-msgstr "Icona tipo attività"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__ir_attachment_id
 msgid "Attachment"
-msgstr "Allegato"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_attachment_count
 msgid "Attachment Count"
-msgstr "Numero allegati"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__local_url
 msgid "Attachment URL"
-msgstr "URL allegato"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__attachment_in_ids
 msgid "Attachments In"
-msgstr "Allegati ingresso"
+msgstr "File e-fattura in ingresso"
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__attachment_out_ids
-msgid "Attachments Out"
-msgstr "Allegati uscita"
+#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
+msgid "Bills"
+msgstr "Fatture"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__checksum
 msgid "Checksum/SHA1"
-msgstr "Checksum/SHA1"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__company_id
 msgid "Company"
-msgstr "Azienda"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields.selection,name:l10n_it_fatturapa_import_zip.selection__fatturapa_attachment_import_zip__state__done
+#: selection:fatturapa.attachment.import.zip,state:0
+#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_search
 msgid "Completed"
 msgstr "Completato"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__create_uid
 msgid "Created by"
-msgstr "Creato da"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__create_date
 msgid "Created on"
-msgstr "Creato il"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__db_datas
 msgid "Database Data"
-msgstr "Dati database"
-
-#. module: l10n_it_fatturapa_import_zip
-#: code:addons/l10n_it_fatturapa_import_zip/wizards/wizard_import_fatturapa.py:0
-#, python-format
-msgid "Define a sale journal for this company: '%s' (id: %d)."
-msgstr "Definire un registro di vendita per quest'azienda: '%s' (id: %d)."
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__description
 msgid "Description"
-msgstr "Descrizione"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__display_name
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_in__display_name
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_out__display_name
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_wizard_import_fatturapa__display_name
 msgid "Display Name"
-msgstr "Nome visualizzato"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields.selection,name:l10n_it_fatturapa_import_zip.selection__fatturapa_attachment_import_zip__state__draft
+#: selection:fatturapa.attachment.import.zip,state:0
+#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_search
 msgid "Draft"
 msgstr "Bozza"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_in__attachment_import_zip_id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_out__attachment_import_zip_id
 msgid "E-bill ZIP import"
-msgstr "Importazione file ZIP fattura elettronica"
+msgstr "Import ZIP e-fatture"
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_bank_statement_line__attachment_out_import_zip_id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_move__attachment_out_import_zip_id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_payment__attachment_out_import_zip_id
+#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
+msgid "E-bill files"
+msgstr "File e-fattura"
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_invoice__attachment_in_import_zip_id
 msgid "E-bills ZIP import"
-msgstr "Importa file ZIP fatture elettorniche"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_bank_statement_line__attachment_in_import_zip_id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_move__attachment_in_import_zip_id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_payment__attachment_in_import_zip_id
-msgid "E-invoices ZIP import"
-msgstr "Importa file ZIP fatture elettroniche"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_in
-#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_out
-msgid "Electronic Invoice"
-msgstr "Fattura elettronica"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__messages
-msgid "Error Messages"
-msgstr "Messaggi di errore"
-
-#. module: l10n_it_fatturapa_import_zip
-#: code:addons/l10n_it_fatturapa_import_zip/wizards/wizard_import_fatturapa.py:0
-#, python-format
-msgid "File %s is linked to invoices yet."
-msgstr "Il file %s è già collegato ad una fattura."
+msgstr "Import ZIP e-fatture"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__datas
-msgid "File Content (base64)"
-msgstr "Contenuto file (base64)"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__raw
-msgid "File Content (raw)"
-msgstr "Contenuto file (raw)"
+msgid "File Content"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__file_size
 msgid "File Size"
-msgstr "Dimensione file"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__datas_fname
+msgid "Filename"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__import_log
+msgid "Files that were skipped or could not be imported."
+msgstr "File saltati o non importati."
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_follower_ids
 msgid "Followers"
-msgstr "Seguito da"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_channel_ids
 msgid "Followers (Channels)"
-msgstr "Seguito da (canali)"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_partner_ids
 msgid "Followers (Partners)"
-msgstr "Seguito da (partner)"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Icona Font Awesome es. fa-tasks"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_in__id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_out__id
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_wizard_import_fatturapa__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_exception_icon
-msgid "Icon"
-msgstr "Icona"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_exception_icon
-msgid "Icon to indicate an exception activity."
-msgstr "Icona per indicare un'attività eccezione."
+#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_unread
+msgid "If checked new messages require your attention."
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_needaction
-#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_unread
 msgid "If checked, new messages require your attention."
-msgstr "Se selezionata, nuovi messaggi richiedono attenzione."
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr "Se selezionata, alcuni messaggi hanno un errore di consegna."
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__image_height
-msgid "Image Height"
-msgstr "Altezza immagine"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__image_src
-msgid "Image Src"
-msgstr "Sorgente immagine"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__image_width
-msgid "Image Width"
-msgstr "Larghezza immagine"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_wizard_import_fatturapa
-msgid "Import E-bill"
-msgstr "Importa e-fattura"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.actions.act_window,name:l10n_it_fatturapa_import_zip.action_fatturapa_attachment_import_zip
 #: model:ir.ui.menu,name:l10n_it_fatturapa_import_zip.menu_action_fatturapa_attachment_import_zip
 msgid "Import E-bill ZIP Files"
-msgstr "Importa file ZIP e-fattura"
+msgstr "Import ZIP fatture elettroniche"
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__messages
+msgid "Import Inconsistencies"
+msgstr "Incongruenze di importazione"
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__import_log
+#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
+msgid "Import Log"
+msgstr "Log importazione"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
-msgid "Import e-bill ZIP"
-msgstr "Importa file ZIP e-fattura"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
-msgid "Import invoices"
+msgid "Import bills"
 msgstr "Importa fatture"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
-msgid "In invoices"
-msgstr "Fatture ricevute"
+msgid "Import e-bill ZIP"
+msgstr "Import ZIP e-fatture"
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:295
+#, python-format
+msgid "Imported %d files: %d e-bill files, %d bills, %d warnings."
+msgstr "Importati %d file: %d file e-fattura, %d fatture, %d avvisi."
+
+#. module: l10n_it_fatturapa_import_zip
+#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
+msgid "Inconsistencies"
+msgstr "Incongruenze"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__index_content
 msgid "Indexed Content"
-msgstr "Contenuto indicizzato"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_account_invoice
+msgid "Invoice"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__invoice_in_ids
 msgid "Invoices In"
-msgstr "Fatture ricevute"
+msgstr "Fatture passive"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__invoices_in_count
 msgid "Invoices In Count"
-msgstr "Conteggio fatture ingresso"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__invoice_out_ids
-msgid "Invoices Out"
-msgstr "Fatture emesse"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__invoices_out_count
-msgid "Invoices Out Count"
-msgstr "Conteggio fatture uscita"
+msgstr "Numero fatture passive"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_is_follower
 msgid "Is Follower"
-msgstr "Segue"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__public
 msgid "Is public document"
-msgstr "È un documento pubblico"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_account_move
-msgid "Journal Entry"
-msgstr "Registrazione contabile"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__key
-msgid "Key"
-msgstr "Chiave"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_account_move____last_update
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip____last_update
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_in____last_update
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_out____last_update
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_wizard_import_fatturapa____last_update
 msgid "Last Modified on"
-msgstr "Ultima modifica il"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__write_uid
 msgid "Last Updated by"
-msgstr "Ultimo aggiornamento di"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__write_date
 msgid "Last Updated on"
-msgstr "Ultimo aggiornamento il"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_main_attachment_id
 msgid "Main Attachment"
-msgstr "Allegato principale"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_has_error
 msgid "Message Delivery error"
-msgstr "Errore di consegna messaggio"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_ids
-#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
 msgid "Messages"
-msgstr "Messaggi"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__mimetype
 msgid "Mime Type"
-msgstr "Tipo MIME"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__my_activity_date_deadline
-msgid "My Activity Deadline"
-msgstr "Scadenza mia attività"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__name
 msgid "Name"
-msgstr "Nome"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr "Scadenza prossima attività"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_summary
 msgid "Next Activity Summary"
-msgstr "Riepilogo prossima attività"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tipo prossima attività"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:268
+#, python-format
+msgid "No XML or P7M file found in the ZIP file."
+msgstr "Nessun file XML o P7M trovato nel file ZIP."
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_needaction_counter
 msgid "Number of Actions"
-msgstr "Numero di azioni"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_has_error_counter
-msgid "Number of errors"
-msgstr "Numero di errori"
+msgid "Number of error"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_needaction_counter
 msgid "Number of messages which requires an action"
-msgstr "Numero di messaggi che richiedono un'azione"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr "Numero di messaggi con errore di consegna"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_unread_counter
 msgid "Number of unread messages"
-msgstr "Numero di messaggi non letti"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__original_id
-msgid "Original (unoptimized, unresized) attachment"
-msgstr "Allegato originale (non ottimizzato, non ridimensionato)"
+#: selection:fatturapa.attachment.import.zip,activity_state:0
+msgid "Overdue"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
-msgid "Out invoices"
-msgstr "Fatture emesse"
+#: selection:fatturapa.attachment.import.zip,activity_state:0
+msgid "Planned"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:264
+#, python-format
+msgid "Please upload a ZIP file."
+msgstr "Caricare un file ZIP."
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_model_name
+msgid "Res Model Name"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_field
 msgid "Resource Field"
-msgstr "Campo risorsa"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_id
 msgid "Resource ID"
-msgstr "ID risorsa"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_model
 msgid "Resource Model"
-msgstr "Modello risorsa"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_name
 msgid "Resource Name"
-msgstr "Nome risorsa"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_user_id
 msgid "Responsible User"
-msgstr "Utente responsabile"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__state
@@ -454,103 +443,78 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
-"Stato in base alle attività\n"
-"Scaduto: la data richiesta è trascorsa\n"
-"Oggi: la data attività è oggi\n"
-"Pianificato: attività future."
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__store_fname
 msgid "Stored Filename"
-msgstr "Nome file memorizzato"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__key
-msgid ""
-"Technical field used to resolve multiple attachments in a multi-website "
-"environment."
 msgstr ""
-"Campo tecnico usato per gestire allegati multipli in un ambiente multisito."
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_model
 msgid "The database object this attachment will be attached to."
-msgstr "L'oggetto del database a cui verrà assegnato questo allegato."
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__res_id
 msgid "The record id this is attached to."
-msgstr "L'ID del record a cui questo è collegato."
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__theme_template_id
-msgid "Theme Template"
-msgstr "Modello del tema"
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:36
+#, python-format
+msgid "The uploaded file is not a valid ZIP file."
+msgstr "Il file caricato non è un file ZIP valido."
+
+#. module: l10n_it_fatturapa_import_zip
+#: code:addons/l10n_it_fatturapa_import_zip/models/attachment.py:262
+#, python-format
+msgid "This ZIP file has already been imported."
+msgstr "Questo file ZIP è già stato importato."
+
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__thumbnail
+msgid "Thumbnail"
+msgstr ""
+
+#. module: l10n_it_fatturapa_import_zip
+#: selection:fatturapa.attachment.import.zip,activity_state:0
+msgid "Today"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__type
 msgid "Type"
-msgstr "Tipo"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__activity_exception_decoration
-msgid "Type of the exception activity on record."
-msgstr "Tipo di attività eccezione sul record."
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_unread
 msgid "Unread Messages"
-msgstr "Messaggi non letti"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__message_unread_counter
 msgid "Unread Messages Counter"
-msgstr "Contatore messaggi non letti"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__url
 msgid "Url"
-msgstr "URL"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__website_id
-msgid "Website"
-msgstr "Sito web"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__website_message_ids
 msgid "Website Messages"
-msgstr "Messaggi sito web"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__website_url
-msgid "Website URL"
-msgstr "URL sito web"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__website_message_ids
 msgid "Website communication history"
-msgstr "Cronologia comunicazioni sito web"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
-msgid "XML In"
-msgstr "XML ricevuto"
+msgstr ""
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__xml_in_count
 msgid "XML In Count"
-msgstr "Conteggio XML ricevuti"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
-msgid "XML Out"
-msgstr "XML emesso"
-
-#. module: l10n_it_fatturapa_import_zip
-#: model:ir.model.fields,field_description:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__xml_out_count
-msgid "XML Out Count"
-msgstr "Conteggio XML emessi"
+msgstr "Numero XML in ingresso"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model:ir.model.fields,help:l10n_it_fatturapa_import_zip.field_fatturapa_attachment_import_zip__type
@@ -558,16 +522,18 @@ msgid ""
 "You can either upload a file from your computer or copy/paste an internet "
 "link to your file."
 msgstr ""
-"È possibile caricare un file dal computer oppure fare copia/incolla di un "
-"collegamento Internet al file."
+
+#. module: l10n_it_fatturapa_import_zip
+#: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.fatturapa_attachment_import_zip_form
+msgid "ZIP file"
+msgstr "File ZIP"
 
 #. module: l10n_it_fatturapa_import_zip
 #: model_terms:ir.ui.view,arch_db:l10n_it_fatturapa_import_zip.view_fatturapa_in_attachment_form_zip_import
 msgid "ZIP import"
-msgstr "Importa file ZIP"
+msgstr "Import ZIP"
 
-#~ msgid "E-bill import file"
-#~ msgstr "File importato e-fattura"
-
-#~ msgid "E-invoice Export File"
-#~ msgstr "File esportato e-fattura"
+#. module: l10n_it_fatturapa_import_zip
+#: model:ir.model,name:l10n_it_fatturapa_import_zip.model_fatturapa_attachment_in
+msgid "fatturapa.attachment.in"
+msgstr ""
