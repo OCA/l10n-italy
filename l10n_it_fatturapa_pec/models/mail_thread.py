@@ -64,7 +64,7 @@ class MailThread(models.AbstractModel):
             ]
         ):
             _logger.info(
-                "Processing FatturaPA PEC with Message-Id: " "{}".format(
+                "Processing FatturaPA PEC with Message-Id: {}".format(
                     message.get("Message-Id")
                 )
             )
@@ -117,12 +117,19 @@ class MailThread(models.AbstractModel):
     def manage_pec_sdi_response(self, att, message_dict):
         # This is a PEC response (CONSEGNA o ACCETTAZIONE)
         # related to a message sent to SDI by us
-        message_dict["model"] = "fatturapa.attachment.out"
-        message_dict["res_id"] = att.id
-        self.clean_message_dict(message_dict)
-        self.env["mail.message"].with_context(
-            message_create_from_mail_mail=True
-        ).create(message_dict)
+        # `att` can contain more than one e-invoice
+        # when they were sent in a single ZIP archive
+        for attachment_index, attachment in enumerate(att):
+            attachment_message_dict = dict(message_dict)
+            if attachment_index:
+                # The Message-Id has already been used for the first message
+                attachment_message_dict.pop("message_id", None)
+            attachment_message_dict["model"] = "fatturapa.attachment.out"
+            attachment_message_dict["res_id"] = attachment.id
+            self.clean_message_dict(attachment_message_dict)
+            self.env["mail.message"].with_context(
+                message_create_from_mail_mail=True
+            ).create(attachment_message_dict)
         return []
 
     def manage_pec_sdi_notification(self, message, message_dict):
@@ -183,29 +190,24 @@ class MailThread(models.AbstractModel):
 
     def find_attachment_by_subject(self, subject):
         attachment_out_model = self.env["fatturapa.attachment.out"]
+        att_name = False
         if "CONSEGNA: " in subject:
             att_name = subject.replace("CONSEGNA: ", "")
-            fatturapa_attachment_out = attachment_out_model.search(
-                [("name", "=", att_name)]
-            )
-            if not fatturapa_attachment_out:
-                fatturapa_attachment_out = attachment_out_model.search(
-                    [("name", "=", att_name)]
-                )
-            if len(fatturapa_attachment_out) == 1:
-                return fatturapa_attachment_out
-        if "ACCETTAZIONE: " in subject:
+        elif "ACCETTAZIONE: " in subject:
             att_name = subject.replace("ACCETTAZIONE: ", "")
+        if not att_name:
+            return attachment_out_model.browse()
+
+        fatturapa_attachment_out = attachment_out_model.search(
+            [("name", "=", att_name)]
+        )
+        if not fatturapa_attachment_out:
+            # The receipt could refer to a ZIP archive
+            # containing more than one e-invoice
             fatturapa_attachment_out = attachment_out_model.search(
-                [("name", "=", att_name)]
+                [("sending_zip_id.name", "=", att_name)]
             )
-            if not fatturapa_attachment_out:
-                fatturapa_attachment_out = attachment_out_model.search(
-                    [("name", "=", att_name)]
-                )
-            if len(fatturapa_attachment_out) == 1:
-                return fatturapa_attachment_out
-        return attachment_out_model.browse()
+        return fatturapa_attachment_out
 
     def create_fatturapa_attachment_in(self, attachment, message_dict=None):
         fetchmail_server_id = self.env.context.get("fetchmail_server_id")

@@ -28,8 +28,22 @@ class FatturaPAAttachmentOut(models.Model):
         default="No response yet",
         readonly=True,
     )
+    sending_mail_message_id = fields.Many2one(
+        comodel_name="mail.message",
+        string="Sending Message",
+        readonly=True,
+        copy=False,
+        help="Message used to send this e-invoice to the Exchange System.",
+    )
+    sending_zip_id = fields.Many2one(
+        comodel_name="ir.attachment",
+        string="Sending ZIP Archive",
+        readonly=True,
+        copy=False,
+        help="ZIP archive used to send this e-invoice to the Exchange System.",
+    )
 
-    def send_to_sdi(self):
+    def send_to_sdi(self, send_as_zip=None):
         states = self.mapped("state")
         if set(states) != {"ready"}:
             raise UserError(_("You can only send files in 'Ready to Send' state."))
@@ -38,7 +52,7 @@ class FatturaPAAttachmentOut(models.Model):
             raise UserError(_("You can only send files with the same channel."))
 
         sdi_channel = self.channel_id
-        send_result = sdi_channel.send(self)
+        send_result = sdi_channel.send(self, send_as_zip=send_as_zip)
         return send_result
 
     def _track_subtype(self, init_values):

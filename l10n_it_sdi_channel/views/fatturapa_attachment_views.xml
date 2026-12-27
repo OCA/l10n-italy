@@ -35,6 +35,14 @@
                 >
                     <field name="last_sdi_response" nolabel="1" />
                 </group>
+                <group
+                    name="sending"
+                    string="Sending"
+                    attrs="{'invisible':[('sending_mail_message_id', '=', False)]}"
+                >
+                    <field name="sending_mail_message_id" />
+                    <field name="sending_zip_id" />
+                </group>
             </page>
         </field>
     </record>
