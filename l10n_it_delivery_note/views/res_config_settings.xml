@@ -35,51 +35,61 @@
                             <field name="virtual_locations_root" />
                         </div>
                     </setting>
-                    <setting id="ref_order_dn_report">
-                        <field name="display_ref_order_dn_report" />
+                    <setting id="dn_report">
+                        <span class="o_form_label">Data to show in the report</span>
+                        <span
+                            class="fa fa-lg fa-building-o"
+                            title="Values set here are company-specific."
+                        />
+                        <div class="text-muted">
+                            When the Delivery note report is printed, the following data is included.
+                        </div>
                         <div class="row mt-2">
-                            <div class="text-muted">
-                                Prints Sale Order numbers on DN report (if there are any)
+                            <field
+                                class="col flex-grow-0 ml16 mr0 pe-2"
+                                name="display_ref_order_dn_report"
+                            />
+                            <div class="col ps-0">
+                                <label
+                                    for="display_ref_order_dn_report"
+                                    string="Sale Order numbers"
+                                />
                             </div>
                         </div>
-                    </setting>
-                    <setting id="ref_customer_dn_report">
-                        <field name="display_ref_customer_dn_report" />
                         <div class="row mt-2">
-                            <div class="text-muted">
-                                Prints Sale Order numbers on DN report (if there are any)
+                            <field
+                                class="col flex-grow-0 ml16 mr0 pe-2"
+                                name="display_ref_customer_dn_report"
+                            />
+                            <div class="col ps-0">
+                                <label
+                                    for="display_ref_customer_dn_report"
+                                    string="Customer References"
+                                />
                             </div>
                         </div>
-                    </setting>
-                    <setting id="ref_customer_dn_report">
-                        <field name="display_ref_customer_dn_report" />
                         <div class="row mt-2">
-                            <div class="text-muted">
-                                Prints Customer References on DN report (if there are any)
+                            <field
+                                class="col flex-grow-0 ml16 mr0 pe-2"
+                                name="display_delivery_method_dn_report"
+                            />
+                            <div class="col ps-0">
+                                <label
+                                    for="display_delivery_method_dn_report"
+                                    string="Delivery Method"
+                                />
                             </div>
                         </div>
-                    </setting>
-                    <setting id="carrier_dn_report">
-                        <field name="display_carrier_dn_report" />
                         <div class="row mt-2">
-                            <div class="text-muted">
-                                Prints Carrier's name on DN report (if there are any)
-                            </div>
-                        </div>
-                    </setting>
-                    <setting id="delivery_method_dn_report">
-                        <field name="display_delivery_method_dn_report" />
-                        <div class="row mt-2">
-                            <div class="text-muted">
-                                Prints Delivery Method on DN report (if there are any)
-                            </div>
-                        </div>
-                    </setting>
-                    <setting id="total_amount_dn_report">
-                        <field name="display_total_in_dn_with_prices" />
-                        <div class="row mt 2">
-                            <div class="text-muted">
-                                Prints Total Amount on DN report
+                            <field
+                                class="col flex-grow-0 ml16 mr0 pe-2"
+                                name="display_total_in_dn_with_prices"
+                            />
+                            <div class="col ps-0">
+                                <label
+                                    for="display_total_in_dn_with_prices"
+                                    string="Total Amount"
+                                />
                             </div>
                         </div>
                     </setting>
