@@ -48,3 +48,7 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.display_total_in_dn_with_prices",
         readonly=False,
     )
+    include_delivery_line_from_so = fields.Boolean(
+        related="company_id.include_delivery_line_from_so",
+        readonly=False,
+    )

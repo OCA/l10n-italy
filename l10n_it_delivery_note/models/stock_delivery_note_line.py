@@ -87,6 +87,7 @@ class StockDeliveryNoteLine(models.Model):
         default=DOMAIN_INVOICE_STATUSES[0],
         copy=False,
     )
+    is_delivery = fields.Boolean()
 
     untaxed_amount = fields.Monetary(compute="_compute_amount", store=True)
     amount = fields.Monetary(compute="_compute_amount", store=True)
@@ -176,6 +177,21 @@ class StockDeliveryNoteLine(models.Model):
             product_uom_domain = []
 
         return {"domain": {"product_uom_id": product_uom_domain}}
+
+    @api.model
+    def _prepare_delivery_line(self, sale_line):
+        return {
+            "name": sale_line.name,
+            "product_id": sale_line.product_id.id,
+            "product_qty": sale_line.product_uom_qty,
+            "product_uom_id": sale_line.product_uom.id,
+            "price_unit": sale_line.price_unit,
+            "currency_id": sale_line.currency_id.id,
+            "discount": sale_line.discount,
+            "tax_ids": sale_line.tax_id.ids,
+            "invoice_status": sale_line.invoice_status,
+            "is_delivery": True,
+        }
 
     @api.model
     def _prepare_detail_lines(self, moves):

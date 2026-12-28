@@ -27,6 +27,10 @@ class ResCompany(models.Model):
         "Display total in DN with prices",
         default=False,
     )
+    include_delivery_line_from_so = fields.Boolean(
+        "Include the Delivery line from Sale Order",
+        default=False,
+    )
 
     @api.model_create_multi
     def create(self, vals):

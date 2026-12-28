@@ -330,3 +330,34 @@ class StockDeliveryNote(StockDeliveryNoteCommon):
         self.assertNotIn(
             picking_backorder.move_ids, delivery_note.mapped("line_ids.move_id")
         )
+
+    def test_include_delivery_cost(self):
+        """If a Sale Order has a delivery cost
+        and the company has "Include the Delivery line from Sale Order" enabled,
+        the delivery cost is included in the Delivery Note.
+        """
+        # Arrange
+        self.env.company.include_delivery_line_from_so = True
+        sale_order = self.create_sales_order([self.large_desk_line])
+        delivery_wizard = Form.from_action(
+            self.env, sale_order.action_open_delivery_wizard()
+        ).save()
+        delivery_wizard.button_confirm()
+        sale_order.action_confirm()
+        picking = sale_order.picking_ids
+        for move_line in picking.move_ids:
+            move_line.quantity = 1
+        picking.button_validate()
+        # pre-condition
+        self.assertTrue(picking.company_id.include_delivery_line_from_so)
+        self.assertTrue(sale_order.order_line.filtered("is_delivery"))
+
+        # Act
+        dn_create_wizard = Form.from_action(
+            self.env, picking.action_delivery_note_create()
+        ).save()
+        dn_create_wizard.confirm()
+
+        # Assert
+        delivery_note = picking.delivery_note_id
+        self.assertTrue(delivery_note.line_ids.filtered("is_delivery"))

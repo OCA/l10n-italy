@@ -25,8 +25,9 @@
 
 - [PyTech-SRL](https://www.pytech.it):
 
-  > - Alessandro Uffreduzzi \<<alessandro.uffreduzzi@pytech.it>\>
-  > - Sebastiano Picchi \<<sebastiano.picchi@pytech.it>\>
+  - Melody Uffreduzzi \<<melody.uffreduzzi@pytech.it>\>
+  - Sebastiano Picchi \<<sebastiano.picchi@pytech.it>\>
+  - Simone Rubino \<<simone.rubino@pytech.it>\>
 
 - [Aion Tech](https://aiontech.company/):
 
