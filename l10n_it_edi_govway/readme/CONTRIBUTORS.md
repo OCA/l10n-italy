@@ -1,0 +1,4 @@
+- Sergio Corato \<<https://github.com/sergiocorato>\>
+- Marco Colombo \<<https://github.com/TheMule71>\>
+- Alex Comba \<<https://github.com/tafaRU>\>
+- Andrea Piovesana \<<https://github.com/andreampiovesana>\>
