@@ -954,9 +954,19 @@ class StockDeliveryNote(models.Model):
         moves = self.env["stock.move"].browse(move_ids)
         lines_vals = self.env["stock.delivery.note.line"]._prepare_detail_lines(moves)
 
+        if self.company_id.include_delivery_line_from_so:
+            orders = moves.sale_line_id.order_id
+            delivery_lines = orders.order_line.filtered("is_delivery")
+            for line in delivery_lines:
+                lines_vals.append(
+                    self.env["stock.delivery.note.line"]._prepare_delivery_line(line)
+                )
+
         self.write({"line_ids": [(0, False, vals) for vals in lines_vals]})
 
     def _delete_detail_lines(self, move_ids):
+        if delivery_lines := self.line_ids.filtered("is_delivery"):
+            delivery_lines.unlink()
         if not move_ids:
             return
 
@@ -978,8 +988,8 @@ class StockDeliveryNote(models.Model):
                 line for line in lines_move_ids if line not in pickings_move_ids
             ]
 
-            note._create_detail_lines(move_ids_to_create)
             note._delete_detail_lines(move_ids_to_delete)
+            note._create_detail_lines(move_ids_to_create)
 
     @api.model_create_multi
     def create(self, vals_list):

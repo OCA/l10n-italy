@@ -83,6 +83,13 @@
                             </div>
                         </div>
                     </setting>
+                    <setting
+                        id="include_delivery_line_from_so"
+                        company_dependent="1"
+                        help="When creating a Delivery Note, if a linked Sale Order has a Delivery cost it is included in the Delivery Note."
+                    >
+                        <field name="include_delivery_line_from_so" />
+                    </setting>
                 </block>
             </xpath>
         </field>

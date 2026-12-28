@@ -147,6 +147,9 @@ To configure this module, go to:
    Checking 'Display total in DN with prices' enables in report the
    'Import' column and the list of taxes with the sum of the total.
 
+   Checking 'Include the Delivery line from Sale Order' adds in the
+   Delivery Note the Delivery costs from the linked Sale Orders.
+
 2. *Inventory → Configuration → Warehouse Management → Delivery Note
    Types*
 
@@ -267,8 +270,9 @@ Contributors
 
 - `PyTech-SRL <https://www.pytech.it>`__:
 
-     - Alessandro Uffreduzzi <alessandro.uffreduzzi@pytech.it>
-     - Sebastiano Picchi <sebastiano.picchi@pytech.it>
+  - Melody Uffreduzzi <melody.uffreduzzi@pytech.it>
+  - Sebastiano Picchi <sebastiano.picchi@pytech.it>
+  - Simone Rubino <simone.rubino@pytech.it>
 
 - `Aion Tech <https://aiontech.company/>`__:
 
