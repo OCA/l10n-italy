@@ -65,7 +65,7 @@ class TestSendSelfInvoices(Common):
         self.assertTrue(td29_bill.is_move_sent)
         self.assertEqual(td29_bill.l10n_it_edi_state, "processing")
         self.assertFalse(bill.is_move_sent)
-        self.assertFalse(bill.l10n_it_edi_attachment_id)
+        self.assertFalse(bill.l10n_it_edi_attachment_file)
 
     def test_send_td29_document_type(self):
         """TD29 communications are sent whatever their document type."""

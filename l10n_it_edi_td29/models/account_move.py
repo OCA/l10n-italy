@@ -32,8 +32,10 @@ class AccountMove(models.Model):
             return "TD29"
         return super()._l10n_it_edi_get_document_type()
 
-    def _l10n_it_edi_get_values(self, pdf_values=None):
-        res = super()._l10n_it_edi_get_values(pdf_values)
+    def _l10n_it_edi_get_values(self, pdf_values=None, extra_attachments=None):
+        res = super()._l10n_it_edi_get_values(
+            pdf_values=pdf_values, extra_attachments=extra_attachments
+        )
         if self.l10n_it_edi_is_td29:
             # TD29 is not a self-invoice (l10n_it_edi_is_self_invoice must
             # stay False as it is a mere communication to the Tax Agency),
