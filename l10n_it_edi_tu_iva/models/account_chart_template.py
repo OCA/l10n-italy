@@ -12,9 +12,7 @@ class AccountChartTemplate(models.AbstractModel):
         # move them as soon as the chart is loaded.
         res = super()._post_load_data(template_code, company, template_data)
         if template_code == "it":
-            tax_model = self.env["account.tax"]
-            taxes = tax_model._l10n_it_tu_iva_taxes_to_update(
+            self.env["account.tax"]._l10n_it_tu_iva_update_chart_taxes(
                 company or self.env.company
             )
-            tax_model._l10n_it_tu_iva_update_law_references(taxes)
         return res

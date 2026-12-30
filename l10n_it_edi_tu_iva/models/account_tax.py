@@ -16,6 +16,12 @@ class AccountTax(models.Model):
         "applies. It is filled from the law reference of the tax, once: a "
         "wording already stored here is kept.",
     )
+    l10n_it_tu_iva_updated = fields.Boolean(
+        string="TU IVA reference updated",
+        readonly=True,
+        help="The module moved the law reference of the tax to the Testo Unico "
+        "IVA and stored the previous wording in Law Reference until 2026.",
+    )
 
     def _l10n_it_tu_iva_law_reference(self, reference_date):
         """Law reference of the tax to cite on a document of a given date.
@@ -122,6 +128,17 @@ class AccountTax(models.Model):
         return self.with_context(active_test=False).search(domain)
 
     @api.model
+    def _l10n_it_tu_iva_update_chart_taxes(self, company=None):
+        """Update the taxes loaded by the Italian chart.
+
+        A tax the module already updated is skipped, so a chart reload does not
+        touch a wording refined by the user.
+        """
+        taxes = self._l10n_it_tu_iva_taxes_to_update(company)
+        taxes = taxes.filtered(lambda tax: not tax.l10n_it_tu_iva_updated)
+        self._l10n_it_tu_iva_update_law_references(taxes)
+
+    @api.model
     def _l10n_it_tu_iva_update_law_references(self, taxes=None):
         """Cite the Testo Unico IVA in the law reference of the taxes.
 
@@ -135,6 +152,7 @@ class AccountTax(models.Model):
             if not reference:
                 continue
             values = {"l10n_it_law_reference": reference}
+            values["l10n_it_tu_iva_updated"] = True
             # The wording used before 2027 is copied once: a copy already there,
             # written by a previous run or by the user, is never overwritten.
             if not tax.l10n_it_law_reference_until_2026:

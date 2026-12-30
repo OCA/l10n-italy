@@ -387,6 +387,20 @@ class TestTuIvaReference(TestItEdi):
                 self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
                 self.assertEqual(tax.l10n_it_law_reference_until_2026, reference_text)
 
+    def test_chart_update_does_not_overwrite_user_reference(self):
+        """A chart reload does not touch a tax the module already updated."""
+        tax_model = self.env["account.tax"]
+        tax = self._create_custom_tax(
+            l10n_it_exempt_reason="N1",
+            l10n_it_law_reference=OLD_N1_REFERENCE,
+        )
+        tax_model._l10n_it_tu_iva_update_chart_taxes(self.company)
+        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertTrue(tax.l10n_it_tu_iva_updated)
+        tax.write({"l10n_it_law_reference": "User refined reference"})
+        tax_model._l10n_it_tu_iva_update_chart_taxes(self.company)
+        self.assertEqual(tax.l10n_it_law_reference, "User refined reference")
+
     def test_tax_of_another_country(self):
         """A tax of a company outside Italy is not updated."""
         company = self.env["res.company"].create(

@@ -52,3 +52,18 @@ msgstr "Nota TU IVA"
 #: model:ir.model,name:l10n_it_edi_tu_iva.model_account_tax
 msgid "Tax"
 msgstr "Imposta"
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model.fields,field_description:l10n_it_edi_tu_iva.field_account_tax__l10n_it_tu_iva_updated
+msgid "TU IVA reference updated"
+msgstr "Riferimento TU IVA aggiornato"
+
+#. module: l10n_it_edi_tu_iva
+#: model:ir.model.fields,help:l10n_it_edi_tu_iva.field_account_tax__l10n_it_tu_iva_updated
+msgid ""
+"The module moved the law reference of the tax to the Testo Unico IVA and "
+"stored the previous wording in Law Reference until 2026."
+msgstr ""
+"Il modulo ha spostato il riferimento normativo dell'imposta sul Testo Unico "
+"IVA e ha conservato la dicitura precedente nel campo Riferimento normativo "
+"fino al 2026."
