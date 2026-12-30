@@ -5,35 +5,6 @@ import re
 
 from odoo import api, fields, models
 
-#: Reference to cite in ``RiferimentoNormativo`` for each exoneration code, from
-#: the D.P.R. 633/1972 to the Testo Unico IVA, transcribed from the articles and
-#: cross-checked with their published cross-reference tables. They are kept
-#: latin-1 and under 100 characters (the limit of ``l10n_it_edi``): hence the
-#: short form, without the en dash of the official wordings.
-#:
-#: ``N2.1``, ``N2.2`` and ``N7`` are left to the user: their article depends on
-#: the operation. ``N4`` cites both art. 37 and art. 38, because the operation
-#: determines the article. ``N6.5``, ``N6.6`` and ``N6.8`` are not mapped either:
-#: the technical specifications 1.10 still list those codes, and the article of
-#: the operation has to be set on the tax.
-TU_IVA_REFERENCES = {
-    "N1": "Art. 29, c. 1, D.Lgs. 10/2026",
-    "N3.1": "Art. 45, c. 1, D.Lgs. 10/2026",
-    "N3.2": "Art. 39, c. 1, lett. a), D.Lgs. 10/2026",
-    "N3.3": "Art. 50, c. 1, D.Lgs. 10/2026",
-    "N3.4": "Art. 48, c. 1, D.Lgs. 10/2026",
-    "N3.5": "Art. 45, c. 1, lett. d), D.Lgs. 10/2026",
-    "N3.6": "Art. 53, c. 5, D.Lgs. 10/2026",
-    "N4": "Artt. 37 e 38, D.Lgs. 10/2026",
-    "N5": "Art. 143, D.Lgs. 10/2026",
-    "N6.1": "Art. 139, cc. 7-8, D.Lgs. 10/2026",
-    "N6.2": "Art. 64, c. 5, D.Lgs. 10/2026",
-    "N6.3": "Art. 64, c. 6, lett. a), D.Lgs. 10/2026",
-    "N6.4": "Art. 64, c. 6, lett. b), D.Lgs. 10/2026",
-    "N6.7": "Art. 64, c. 6, lett. c), D.Lgs. 10/2026",
-    "N6.9": "Art. 64, c. 2, D.Lgs. 10/2026",
-}
-
 
 class AccountTax(models.Model):
     _inherit = "account.tax"
@@ -98,7 +69,37 @@ class AccountTax(models.Model):
         the update was done, or the user refined the reference.
         """
         self.ensure_one()
-        reference = TU_IVA_REFERENCES.get(self.l10n_it_exempt_reason)
+        # Reference to cite in ``RiferimentoNormativo`` for each exoneration
+        # code, from the D.P.R. 633/1972 to the Testo Unico IVA, transcribed from
+        # the articles and cross-checked with their published cross-reference
+        # tables. They are kept latin-1 and under 100 characters (the limit of
+        # ``l10n_it_edi``): hence the short form, without the en dash of the
+        # official wordings.
+        #
+        # ``N2.1``, ``N2.2`` and ``N7`` are left to the user: their article
+        # depends on the operation. ``N4`` cites both art. 37 and art. 38,
+        # because the operation determines the article. ``N6.5``, ``N6.6`` and
+        # ``N6.8`` are not mapped either: the technical specifications 1.10
+        # still list those codes, and the article of the operation has to be
+        # set on the tax.
+        references = {
+            "N1": "Art. 29, c. 1, D.Lgs. 10/2026",
+            "N3.1": "Art. 45, c. 1, D.Lgs. 10/2026",
+            "N3.2": "Art. 39, c. 1, lett. a), D.Lgs. 10/2026",
+            "N3.3": "Art. 50, c. 1, D.Lgs. 10/2026",
+            "N3.4": "Art. 48, c. 1, D.Lgs. 10/2026",
+            "N3.5": "Art. 45, c. 1, lett. d), D.Lgs. 10/2026",
+            "N3.6": "Art. 53, c. 5, D.Lgs. 10/2026",
+            "N4": "Artt. 37 e 38, D.Lgs. 10/2026",
+            "N5": "Art. 143, D.Lgs. 10/2026",
+            "N6.1": "Art. 139, cc. 7-8, D.Lgs. 10/2026",
+            "N6.2": "Art. 64, c. 5, D.Lgs. 10/2026",
+            "N6.3": "Art. 64, c. 6, lett. a), D.Lgs. 10/2026",
+            "N6.4": "Art. 64, c. 6, lett. b), D.Lgs. 10/2026",
+            "N6.7": "Art. 64, c. 6, lett. c), D.Lgs. 10/2026",
+            "N6.9": "Art. 64, c. 2, D.Lgs. 10/2026",
+        }
+        reference = references.get(self.l10n_it_exempt_reason)
         if not reference:
             return None
         reference_text = self.l10n_it_law_reference or self.name

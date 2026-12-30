@@ -5,32 +5,6 @@ from datetime import date
 
 from odoo import api, fields, models
 
-#: First date of the documents that cite the Testo Unico IVA (D.Lgs. 10/2026).
-TU_IVA_START_DATE = date(2027, 1, 1)
-
-#: Citations of the fiscal position notes shipped by ``l10n_it`` and the Testo
-#: Unico IVA citation replacing them; a note edited by the user is not matched.
-TU_IVA_NOTE_REFERENCES = {
-    # intra
-    (
-        "Article 17, Paragraph 2 of Presidential Decree No. 633 dated "
-        "October 26, 1972"
-    ): "Article 64, Paragraph 2, of Legislative Decree No. 10 dated "
-    "January 19, 2026",
-    "art. 17, comma 2 del DPR 26/10/1972 n. 633": (
-        "art. 64, comma 2, del D.Lgs. 10/2026"
-    ),
-    # split_payment_fiscal_position: the "ex" is dropped, the Testo Unico IVA
-    # is in force
-    "ex art.17-ter of the D.P.R. 633/1972": "art. 65 of the D.Lgs. 10/2026",
-    "ex art.17-ter del D.P.R. 633/1972": "art. 65 del D.Lgs. 10/2026",
-    # construction_fiscal_position
-    "ex art.17, comma 6, letter a, DPR 633/1972": "art. 64, comma 6, letter a, "
-    "D.Lgs. 10/2026",
-    "ex art. 17, comma 6, lettera a, DPR 633/1972": "art. 64, comma 6, lettera "
-    "a, D.Lgs. 10/2026",
-}
-
 
 class AccountMove(models.Model):
     _inherit = "account.move"
@@ -49,10 +23,33 @@ class AccountMove(models.Model):
     )
     @api.depends_context("lang")
     def _compute_l10n_it_tu_iva_note(self):
+        # Citations of the fiscal position notes shipped by ``l10n_it`` and the
+        # Testo Unico IVA citation replacing them; a note edited by the user is
+        # not matched.
+        note_references = {
+            # intra
+            (
+                "Article 17, Paragraph 2 of Presidential Decree No. 633 dated "
+                "October 26, 1972"
+            ): "Article 64, Paragraph 2, of Legislative Decree No. 10 dated "
+            "January 19, 2026",
+            "art. 17, comma 2 del DPR 26/10/1972 n. 633": (
+                "art. 64, comma 2, del D.Lgs. 10/2026"
+            ),
+            # split_payment_fiscal_position: the "ex" is dropped, the Testo
+            # Unico IVA is in force
+            "ex art.17-ter of the D.P.R. 633/1972": "art. 65 of the D.Lgs. 10/2026",
+            "ex art.17-ter del D.P.R. 633/1972": "art. 65 del D.Lgs. 10/2026",
+            # construction_fiscal_position
+            "ex art.17, comma 6, letter a, DPR 633/1972": "art. 64, comma 6, "
+            "letter a, D.Lgs. 10/2026",
+            "ex art. 17, comma 6, lettera a, DPR 633/1972": "art. 64, comma 6, "
+            "lettera a, D.Lgs. 10/2026",
+        }
         for move in self:
             note = move.fiscal_position_id.note
             if note and move._l10n_it_tu_iva_applies():
-                for legacy, reference in TU_IVA_NOTE_REFERENCES.items():
+                for legacy, reference in note_references.items():
                     note = note.replace(legacy, reference)
             move.l10n_it_tu_iva_note = note
 
@@ -67,7 +64,7 @@ class AccountMove(models.Model):
 
         Kept as a method, so that another module can move the date.
         """
-        return TU_IVA_START_DATE
+        return date(2027, 1, 1)
 
     def _l10n_it_tu_iva_reference_date(self):
         """Date of the document the wording follows: the invoice date.

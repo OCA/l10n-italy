@@ -133,9 +133,8 @@ class TestTuIvaReference(TestItEdi):
 
     def test_fiscal_position_note(self):
         """The note of the fiscal position cites the decree of the date."""
-        fiscal_position = (
-            self.env["account.chart.template"].with_company(self.company).ref("intra")
-        )
+        chart = self.env["account.chart.template"].with_company(self.company)
+        fiscal_position = chart.ref("intra")
         invoice = self._create_invoice(
             "2026-12-31", self.tax_n1, fiscal_position_id=fiscal_position.id
         )
@@ -145,6 +144,21 @@ class TestTuIvaReference(TestItEdi):
         )
         self.assertIn("Article 64, Paragraph 2", invoice.l10n_it_tu_iva_note)
         self.assertNotIn("Article 17, Paragraph 2", invoice.l10n_it_tu_iva_note)
+        split_payment = chart.ref("split_payment_fiscal_position")
+        invoice = self._create_invoice(
+            "2027-01-15", self.tax_n1, fiscal_position_id=split_payment.id
+        )
+        self.assertIn("art. 65 of the D.Lgs. 10/2026", invoice.l10n_it_tu_iva_note)
+        self.assertNotIn("17-ter", invoice.l10n_it_tu_iva_note)
+        construction = chart.ref("construction_fiscal_position")
+        invoice = self._create_invoice(
+            "2027-01-15", self.tax_n1, fiscal_position_id=construction.id
+        )
+        self.assertIn(
+            "art. 64, comma 6, letter a, D.Lgs. 10/2026",
+            invoice.l10n_it_tu_iva_note,
+        )
+        self.assertNotIn("17, comma 6, letter a", invoice.l10n_it_tu_iva_note)
 
     def test_reference_of_unmapped_code(self):
         """The codes without a single article keep their reference."""
@@ -184,8 +198,8 @@ class TestTuIvaReference(TestItEdi):
         invoice = self._create_invoice("2026-12-31", tax)
         self.assertEqual(self._get_references(invoice), ["Custom reference"])
 
-    def test_user_reference_kept(self):
-        """A wording the module does not know is never changed."""
+    def test_unmapped_code_reference_kept(self):
+        """A tax with an unmapped code keeps its wording."""
         tax = self._create_custom_tax()
         invoice = self._create_invoice("2027-01-15", tax)
         self.assertEqual(self._get_references(invoice), ["Custom reference"])
