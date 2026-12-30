@@ -255,6 +255,17 @@ class TestTuIvaReference(TestItEdi):
             "Art. 41, c. 1, D.Lgs. 10/2026",
             # The repealed decree cited next to it does not move it again.
             "Art. 29, c. 1, D.Lgs. 10/2026 (ex art. 15 DPR 633/1972)",
+            # The official long form and the name of the decree are recognized.
+            "Art. 29, c. 1, lett. a), D.Lgs. 19 gennaio 2026, n. 10",
+            "Art. 29, c. 1, lett. a), D.Lgs. n. 10 del 19 gennaio 2026",
+            "Art. 29, c. 1, D.Lgs. 19.01.2026, n. 10",
+            "Art. 29, c. 1, D.Lgs.19 gennaio 2026, n. 10",
+            "Art. 29, c. 1, D.Lvo 19 gennaio 2026, n. 10",
+            "Art. 29, c. 1, del Testo Unico IVA",
+            "Art. 29, c. 1, del Testo Unico I.V.A.",
+            "Art. 29, c. 1, Testo Unico dell'IVA",
+            "Art. 29, c. 1, Testo Unico dell'imposta sul valore aggiunto",
+            "Art. 29, c. 1, T.U. IVA 10/2026",
         ):
             tax = self._create_custom_tax(
                 name=f"Vendite 0% art. 15 DPR 633/1972 {reference}",
@@ -264,6 +275,25 @@ class TestTuIvaReference(TestItEdi):
             self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
             self.assertEqual(tax.l10n_it_law_reference, reference)
             self.assertFalse(tax.l10n_it_law_reference_until_2026)
+
+    def test_non_tu_iva_wording_is_updated(self):
+        """Wording that does not cite the Testo Unico IVA is not mistaken for it."""
+        for reference_text in (
+            "Dich. intento del 05/10/2026",
+            "Dich. intento n. 10 del 15/01/2026",
+            "Art. 8 DPR 633/72, dich. intento n. 10/2026",
+            "Testo Unico Doganale art. 1",
+            "Testo Unico Doganale, fuori campo IVA",
+        ):
+            with self.subTest(reference_text=reference_text):
+                tax = self._create_custom_tax(
+                    name=f"Custom {reference_text}",
+                    l10n_it_exempt_reason="N1",
+                    l10n_it_law_reference=reference_text,
+                )
+                self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
+                self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+                self.assertEqual(tax.l10n_it_law_reference_until_2026, reference_text)
 
     def test_tax_of_another_country(self):
         """A tax of a company outside Italy is not updated."""

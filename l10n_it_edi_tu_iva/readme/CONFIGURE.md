@@ -11,8 +11,9 @@ company whose chart is created after the installation are updated too.
 The article is taken from the exoneration code of the tax, so the update does
 not depend on how the current wording is written; the sale and purchase taxes
 are updated alike. A reference that already cites the Testo Unico IVA
-(`10/2026`) is kept, so the update is idempotent and a reference refined by the
-user is not replaced.
+(`D.Lgs. 10/2026`, `D.Lgs. 19 gennaio 2026, n. 10` or `Testo Unico IVA`) is
+kept, so the update is idempotent and a reference refined by the user is not
+replaced.
 
 The wording used before 2027 is copied in the *Law Reference until 2026* field
 once: the law reference of the tax or, when that field is empty, its name, where
@@ -87,8 +88,9 @@ viene creato dopo l'installazione.
 L'articolo viene ricavato dal codice di esonero dell'imposta, quindi
 l'aggiornamento non dipende da come è scritta la dicitura corrente; le imposte di
 vendita e di acquisto vengono aggiornate allo stesso modo. Un riferimento che
-cita già il Testo Unico IVA (`10/2026`) viene mantenuto, quindi l'aggiornamento è
-idempotente e un riferimento precisato dall'utente non viene sostituito.
+cita già il Testo Unico IVA (`D.Lgs. 10/2026`, `D.Lgs. 19 gennaio 2026, n. 10` o
+`Testo Unico IVA`) viene mantenuto, quindi l'aggiornamento è idempotente e un
+riferimento precisato dall'utente non viene sostituito.
 
 La dicitura usata fino al 2026 viene copiata una volta sola nel campo *Law
 Reference until 2026*: è il riferimento normativo dell'imposta o, quando quel

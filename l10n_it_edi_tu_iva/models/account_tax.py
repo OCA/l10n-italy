@@ -1,6 +1,8 @@
 # Copyright 2026 Sergio Corato <https://github.com/sergiocorato>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import re
+
 from odoo import api, fields, models
 
 #: Reference to cite in ``RiferimentoNormativo`` for each exoneration code, from
@@ -62,6 +64,31 @@ class AccountTax(models.Model):
             return self.l10n_it_law_reference
         return self.l10n_it_law_reference_until_2026 or self.l10n_it_law_reference
 
+    def _l10n_it_tu_iva_cites_tu_iva(self, reference_text):
+        """Whether ``reference_text`` already cites the Testo Unico IVA."""
+        if not reference_text:
+            return False
+        decree = (
+            r"\b(?:d\.?\s*l\.?\s*(?:gs|vo)\.?|decreto\s+legislativo"
+            r"|legislative\s+decree)"
+        )
+        gap = r"(?:[^.;]|(?<=\d)\.(?=\d))"
+        return bool(
+            re.search(
+                r"testo\s+unico\s+(?:(?:delle\s+disposizioni\s+legislative\s+)?"
+                r"(?:in\s+materia\s+di\s+|(?:sull|dell).\s*))?"
+                r"(?:i\.?v\.?a\b|imposta\s+sul\s+valore\s+aggiunto)"
+                r"|\bt\.?\s*u\.?\s*i\.?v\.?a\b"
+                rf"|{decree}\s*(?:n\.?\s*)?10\s*/\s*2026\b"
+                rf"|{decree}\s*{gap}{{0,100}}?"
+                rf"(?:(?:n\.?|no\.?|num\.?)\s*10\b{gap}{{0,40}}\b2026\b"
+                r"|\b2026\b[^.;]{0,40}(?:n\.?|no\.?)?\s*10\b"
+                r"|\b10\s+(?:del|of)\s+2026\b)",
+                reference_text,
+                re.IGNORECASE,
+            )
+        )
+
     def _l10n_it_tu_iva_get_tu_iva_reference(self):
         """Testo Unico IVA reference replacing the law reference of the tax.
 
@@ -75,7 +102,7 @@ class AccountTax(models.Model):
         if not reference:
             return None
         reference_text = self.l10n_it_law_reference or self.name
-        if reference_text and "10/2026" in reference_text:
+        if self._l10n_it_tu_iva_cites_tu_iva(reference_text):
             return None
         return reference
 
