@@ -19,6 +19,7 @@ class AccountMove(models.Model):
         "fiscal_position_id.note",
         "invoice_date",
         "date",
+        "l10n_it_edi_is_self_invoice",
         "company_id.account_fiscal_country_id",
     )
     @api.depends_context("lang")
@@ -67,15 +68,20 @@ class AccountMove(models.Model):
         return date(2027, 1, 1)
 
     def _l10n_it_tu_iva_reference_date(self):
-        """Date of the document the wording follows: the invoice date.
+        """Date of the document the wording follows.
 
-        The Testo Unico IVA citation follows the document that is issued, not
-        the operation it refers to: a credit note dated 2027 for a 2026 invoice
-        cites the Testo Unico IVA, as the Agenzia delle Entrate asks for the
-        documents issued from 1 January 2027. The accounting date is only a
-        fallback.
+        The Testo Unico IVA citation follows the date printed on the document:
+        the invoice date, or the accounting date for a self-invoice, because the
+        e-invoice uses the accounting date for those documents. The wording
+        follows the document that is issued, not the operation it refers to: a
+        credit note dated 2027 for a 2026 invoice cites the Testo Unico IVA, as
+        the Agenzia delle Entrate asks for the documents issued from 1 January
+        2027. The accounting date is only a fallback when the invoice date is
+        missing.
         """
         self.ensure_one()
+        if self.l10n_it_edi_is_self_invoice:
+            return self.date or fields.Date.context_today(self)
         return self.invoice_date or self.date or fields.Date.context_today(self)
 
     def _l10n_it_tu_iva_applies(self):

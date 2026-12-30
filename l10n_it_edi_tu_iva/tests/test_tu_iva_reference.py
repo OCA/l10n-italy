@@ -131,6 +131,70 @@ class TestTuIvaReference(TestItEdi):
         )
         self.assertEqual(self._get_references(credit_note), [OLD_N1_REFERENCE])
 
+    def test_self_invoice_follows_its_date(self):
+        """A self-invoice cites the decree of its accounting date."""
+        tax = (
+            self.env["account.tax"]
+            .with_company(self.company)
+            .create(
+                {
+                    "name": "VAT 0% N1 external reverse charge",
+                    "amount": 0.0,
+                    "amount_type": "percent",
+                    "type_tax_use": "purchase",
+                    "l10n_it_exempt_reason": "N1",
+                    "l10n_it_law_reference": OLD_N1_REFERENCE,
+                    "invoice_repartition_line_ids": self.repartition_lines(
+                        self.RepartitionLine(100, "base", ("+03", "+vj3")),
+                        self.RepartitionLine(100, "tax", False),
+                        self.RepartitionLine(-100, "tax", False),
+                    ),
+                    "refund_repartition_line_ids": self.repartition_lines(
+                        self.RepartitionLine(100, "base", ("-03", "-vj3")),
+                        self.RepartitionLine(100, "tax", False),
+                        self.RepartitionLine(-100, "tax", False),
+                    ),
+                }
+            )
+        )
+        self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
+        supplier = self.env["res.partner"].create(
+            {
+                "name": "French supplier",
+                "vat": "FR15437982937",
+                "country_id": self.env.ref("base.fr").id,
+                "is_company": True,
+            }
+        )
+        bill = (
+            self.env["account.move"]
+            .with_company(self.company)
+            .create(
+                {
+                    "move_type": "in_invoice",
+                    "invoice_date": "2026-12-31",
+                    "invoice_date_due": "2027-01-01",
+                    "date": "2027-01-01",
+                    "partner_id": supplier.id,
+                    "invoice_line_ids": [
+                        Command.create(
+                            {
+                                "name": "line",
+                                "product_id": self.product_a.id,
+                                "quantity": 1.0,
+                                "price_unit": 100.0,
+                                "tax_ids": [Command.set(tax.ids)],
+                            }
+                        )
+                    ],
+                }
+            )
+        )
+        bill.action_post()
+        self.assertTrue(bill.l10n_it_edi_is_self_invoice)
+        # The e-invoice of a self-invoice is dated with the accounting date.
+        self.assertEqual(self._get_references(bill), [NEW_N1_REFERENCE])
+
     def test_fiscal_position_note(self):
         """The note of the fiscal position cites the decree of the date."""
         chart = self.env["account.chart.template"].with_company(self.company)
