@@ -35,12 +35,13 @@ msgstr "Riferimento normativo fino al 2026"
 #: model:ir.model.fields,help:l10n_it_edi_tu_iva.field_account_tax__l10n_it_law_reference_until_2026
 msgid ""
 "Reference cited by the documents dated before the Testo Unico IVA applies. It"
-" is filled from the law reference of the tax, once: a wording already stored"
-" here is kept."
+" is filled from the law reference of the tax, or from its name when that cites"
+" a replaced decree, once: a wording already stored here is kept."
 msgstr ""
 "Riferimento citato dai documenti datati prima dell'applicazione del Testo "
-"Unico IVA. Viene compilato dal riferimento normativo dell'imposta, una volta "
-"sola: una dicitura già presente viene mantenuta."
+"Unico IVA. Viene compilato dal riferimento normativo dell'imposta, o dal suo "
+"nome quando questo cita un decreto sostituito, una volta sola: una dicitura "
+"già presente viene mantenuta."
 
 #. module: l10n_it_edi_tu_iva
 #: model:ir.model.fields,field_description:l10n_it_edi_tu_iva.field_account_bank_statement_line__l10n_it_tu_iva_note

@@ -151,9 +151,11 @@ reference refined by the user is not replaced.
 
 The wording used before 2027 is copied in the *Law Reference until 2026*
 field once: the law reference of the tax or, when that field is empty,
-its name, where the citation is often kept (a tax created before the
-current ``l10n_it`` check on the 0% taxes, or one whose amount was not
-zero when it was created). The copy is not written again when the field
+its name when the name cites a decree replaced by the Testo Unico IVA (a
+tax created before the current ``l10n_it`` check on the 0% taxes, or one
+whose amount was not zero when it was created). If neither cites a
+previous wording, the field stays empty and the documents dated up to
+2026 keep no reference. The copy is not written again when the field
 already holds a wording, so one entered by hand (or imported) is kept,
 and a tax the module already updated is not processed again, because
 from then on its law reference cites the Testo Unico IVA. Reloading the
@@ -237,10 +239,12 @@ precisato dall'utente non viene sostituito.
 
 La dicitura usata fino al 2026 viene copiata una volta sola nel campo
 *Law Reference until 2026*: è il riferimento normativo dell'imposta o,
-quando quel campo è vuoto, il suo nome, dove spesso la citazione è
-conservata (un'imposta creata prima dell'attuale controllo di
+quando quel campo è vuoto, il suo nome se cita un decreto sostituito dal
+Testo Unico IVA (un'imposta creata prima dell'attuale controllo di
 ``l10n_it`` sulle imposte allo 0%, o quando l'aliquota non era zero alla
-creazione). La copia non viene riscritta quando il campo contiene già
+creazione). Se nessuno dei due cita una dicitura precedente, il campo
+resta vuoto e i documenti datati fino al 2026 non riportano alcun
+riferimento. La copia non viene riscritta quando il campo contiene già
 una dicitura, quindi una dicitura inserita a mano (o importata) viene
 mantenuta, e un'imposta già aggiornata dal modulo non viene rielaborata,
 perché da quel momento il suo riferimento normativo cita il Testo Unico

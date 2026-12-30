@@ -13,8 +13,9 @@ class AccountTax(models.Model):
         string="Law Reference until 2026",
         size=100,
         help="Reference cited by the documents dated before the Testo Unico IVA "
-        "applies. It is filled from the law reference of the tax, once: a "
-        "wording already stored here is kept.",
+        "applies. It is filled from the law reference of the tax, or from its "
+        "name when that cites a replaced decree, once: a wording already stored "
+        "here is kept.",
     )
     l10n_it_tu_iva_updated = fields.Boolean(
         string="TU IVA reference updated",
@@ -39,7 +40,30 @@ class AccountTax(models.Model):
             and reference_date >= start_date
         ):
             return self.l10n_it_law_reference
-        return self.l10n_it_law_reference_until_2026 or self.l10n_it_law_reference
+        if self.l10n_it_tu_iva_updated or self.l10n_it_law_reference_until_2026:
+            return self.l10n_it_law_reference_until_2026 or False
+        return self.l10n_it_law_reference
+
+    def _l10n_it_tu_iva_cites_repealed_decree(self, reference_text):
+        """Whether ``reference_text`` cites a decree replaced by the Testo Unico IVA."""
+        if not reference_text:
+            return False
+        return bool(
+            re.search(
+                r"\b(?:633\s*/\s*(?:1972|72)|331\s*/\s*(?:1993|93)"
+                r"|41\s*/\s*(?:1995|95))\b"
+                r"|\b(?:1972\s*,?\s*n\.?\s*633|1993\s*,?\s*n\.?\s*331"
+                r"|1995\s*,?\s*n\.?\s*41)\b"
+                r"|\b(?:d\.?\s*p\.?\s*r\.?|decreto\s+del\s+presidente\s+"
+                r"della\s+repubblica)\s*(?:n\.?\s*)?633\b"
+                r"|\b(?:d\.?\s*l\.?\s*(?:gs\.?)?|decreto\s+legge"
+                r"|decreto-legge)\s*(?:n\.?\s*)?331\b"
+                r"|\b(?:d\.?\s*l\.?\s*gs\.?|decreto\s+legislativo)\s*"
+                r"(?:n\.?\s*)?41\b[^.;]{0,20}\b1995\b",
+                reference_text,
+                re.IGNORECASE,
+            )
+        )
 
     def _l10n_it_tu_iva_cites_tu_iva(self, reference_text):
         """Whether ``reference_text`` already cites the Testo Unico IVA."""
@@ -151,12 +175,18 @@ class AccountTax(models.Model):
             reference = tax._l10n_it_tu_iva_get_tu_iva_reference()
             if not reference:
                 continue
-            values = {"l10n_it_law_reference": reference}
-            values["l10n_it_tu_iva_updated"] = True
+            values = {
+                "l10n_it_law_reference": reference,
+                "l10n_it_tu_iva_updated": True,
+            }
             # The wording used before 2027 is copied once: a copy already there,
             # written by a previous run or by the user, is never overwritten.
             if not tax.l10n_it_law_reference_until_2026:
-                values["l10n_it_law_reference_until_2026"] = (
-                    tax.l10n_it_law_reference or tax.name
-                )
+                previous_reference = tax.l10n_it_law_reference
+                if not previous_reference and tax._l10n_it_tu_iva_cites_repealed_decree(
+                    tax.name
+                ):
+                    previous_reference = tax.name
+                if previous_reference:
+                    values["l10n_it_law_reference_until_2026"] = previous_reference
             tax.write(values)

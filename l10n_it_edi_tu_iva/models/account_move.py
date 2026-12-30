@@ -104,7 +104,7 @@ class AccountMove(models.Model):
         move = record.move_id if record else self
         if not res or move._l10n_it_tu_iva_applies():
             return res
-        reference = tax_data["tax"].l10n_it_law_reference_until_2026
-        if reference:
-            res["l10n_it_law_reference"] = reference
+        tax = tax_data["tax"]
+        if tax.l10n_it_tu_iva_updated or tax.l10n_it_law_reference_until_2026:
+            res["l10n_it_law_reference"] = tax.l10n_it_law_reference_until_2026 or False
         return res

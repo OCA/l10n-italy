@@ -338,6 +338,55 @@ class TestTuIvaReference(TestItEdi):
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
         self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, name)
+        for long_name in (
+            "Vendite 0% DPR 26/10/1972 n. 633",
+            "Vendite 0% D.L. 30 agosto 1993, n. 331",
+            "Vendite 0% D.P.R. 633 del 1972",
+            "Vendite 0% DPR n. 633 del 26 ottobre 1972",
+            "Vendite 0% art. 41 D.L. 331",
+            "Vendite 0% art. 15 DPR 633",
+        ):
+            with self.subTest(name=long_name):
+                long_tax = self._create_custom_tax(
+                    name=long_name,
+                    amount=5.0,
+                    l10n_it_exempt_reason="N1",
+                    l10n_it_law_reference=False,
+                )
+                self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
+                self.assertEqual(long_tax.l10n_it_law_reference_until_2026, long_name)
+
+    def test_tax_name_without_citation_keeps_empty_previous_reference(self):
+        """A tax name that is not a citation is not copied as old reference."""
+        tax = self._create_custom_tax(
+            name="Vendite 5% N1",
+            amount=5.0,
+            l10n_it_exempt_reason="N1",
+            l10n_it_law_reference=False,
+        )
+        self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
+        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertFalse(tax.l10n_it_law_reference_until_2026)
+        self.assertTrue(tax.l10n_it_tu_iva_updated)
+        self.assertFalse(tax._l10n_it_tu_iva_law_reference(date(2026, 12, 31)))
+        self.assertEqual(
+            tax._l10n_it_tu_iva_law_reference(date(2027, 1, 1)), NEW_N1_REFERENCE
+        )
+        invoice = self._create_invoice("2026-12-31", tax)
+        self.assertEqual(self._get_references(invoice), [])
+        invoice = self._create_invoice("2027-01-15", tax)
+        self.assertEqual(self._get_references(invoice), [NEW_N1_REFERENCE])
+        # Duplicating the tax keeps the empty previous reference.
+        copied = tax.copy()
+        self.assertFalse(copied._l10n_it_tu_iva_law_reference(date(2026, 12, 31)))
+        other = self._create_custom_tax(
+            name="Vendite 5% D.L. n. 41/2021",
+            amount=5.0,
+            l10n_it_exempt_reason="N1",
+            l10n_it_law_reference=False,
+        )
+        self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
+        self.assertFalse(other.l10n_it_law_reference_until_2026)
 
     def test_updated_reference_is_not_rewritten(self):
         """A reference already citing the Testo Unico IVA is kept."""
