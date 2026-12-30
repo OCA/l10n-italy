@@ -163,29 +163,43 @@ class TestTuIvaReference(TestItEdi):
     def test_reference_of_unmapped_code(self):
         """The codes without a single article keep their reference."""
         old_n65_reference = "art.17, comma 6, lett. b, D.P.R. 633/1972"
+        old_n36_reference = "art. 38-quater D.P.R. 633/1972"
+        unmapped_n36 = self._create_custom_tax(
+            name="VAT 0% N3.6",
+            l10n_it_exempt_reason="N3.6",
+            l10n_it_law_reference=old_n36_reference,
+        )
         for tax, reference in (
             (self.tax_n21, OLD_N21_REFERENCE),
             (self.tax_n22, OLD_N7_REFERENCE),
             (self.tax_n7, OLD_N7_REFERENCE),
             (self.tax_n65, old_n65_reference),
+            (unmapped_n36, old_n36_reference),
         ):
             self.assertEqual(tax.l10n_it_law_reference, reference)
             self.assertFalse(tax.l10n_it_law_reference_until_2026)
             invoice = self._create_invoice("2027-01-15", tax)
             self.assertEqual(self._get_references(invoice), [reference])
 
-    def test_n4_cites_both_articles(self):
-        """N4 cites both art. 37 and art. 38 of the Testo Unico IVA."""
-        tax = self._create_custom_tax(
-            name="VAT 0% esente N4",
-            l10n_it_exempt_reason="N4",
-            l10n_it_law_reference="Art. 10, D.P.R. 633/1972",
-        )
-        self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, "Artt. 37 e 38, D.Lgs. 10/2026")
-        self.assertEqual(
-            tax.l10n_it_law_reference_until_2026, "Art. 10, D.P.R. 633/1972"
-        )
+    def test_multi_article_codes_cite_all_articles(self):
+        """Codes covering several articles cite all of them."""
+        for code, reference in (
+            ("N3.2", "Artt. 39, 40, 41 e 43, D.Lgs. 10/2026"),
+            ("N3.4", "Artt. 48, 49 e 52, D.Lgs. 10/2026"),
+            ("N3.5", "Art. 45, c. 1, lett. d) e c. 2, D.Lgs. 10/2026"),
+            ("N4", "Artt. 37 e 38, D.Lgs. 10/2026"),
+            ("N5", "Artt. 141 e 143-148, D.Lgs. 10/2026"),
+            ("N6.9", "Art. 64, cc. 6-7, D.Lgs. 10/2026"),
+        ):
+            with self.subTest(code=code):
+                tax = self._create_custom_tax(
+                    name=f"VAT 0% {code}",
+                    l10n_it_exempt_reason=code,
+                    l10n_it_law_reference="Old reference",
+                )
+                self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
+                self.assertEqual(tax.l10n_it_law_reference, reference)
+                self.assertEqual(tax.l10n_it_law_reference_until_2026, "Old reference")
 
     def test_user_reference_from_2027(self):
         """The reference of a tax created by the user is used as it is."""

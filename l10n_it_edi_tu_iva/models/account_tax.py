@@ -76,28 +76,28 @@ class AccountTax(models.Model):
         # ``l10n_it_edi``): hence the short form, without the en dash of the
         # official wordings.
         #
-        # ``N2.1``, ``N2.2`` and ``N7`` are left to the user: their article
-        # depends on the operation. ``N4`` cites both art. 37 and art. 38,
-        # because the operation determines the article. ``N6.5``, ``N6.6`` and
-        # ``N6.8`` are not mapped either: the technical specifications 1.10
-        # still list those codes, and the article of the operation has to be
-        # set on the tax.
+        # ``N2.1``, ``N2.2``, ``N3.6`` and ``N7`` are left to the user: their
+        # article depends on the operation. ``N3.2``, ``N3.4``, ``N4`` and
+        # ``N5`` cite all the articles of the code, because the operation
+        # determines the article among them. ``N6.5``, ``N6.6`` and ``N6.8``
+        # are not mapped either: the technical specifications 1.10 still list
+        # those codes, and the article of the operation has to be set on the
+        # tax.
         references = {
             "N1": "Art. 29, c. 1, D.Lgs. 10/2026",
             "N3.1": "Art. 45, c. 1, D.Lgs. 10/2026",
-            "N3.2": "Art. 39, c. 1, lett. a), D.Lgs. 10/2026",
+            "N3.2": "Artt. 39, 40, 41 e 43, D.Lgs. 10/2026",
             "N3.3": "Art. 50, c. 1, D.Lgs. 10/2026",
-            "N3.4": "Art. 48, c. 1, D.Lgs. 10/2026",
-            "N3.5": "Art. 45, c. 1, lett. d), D.Lgs. 10/2026",
-            "N3.6": "Art. 53, c. 5, D.Lgs. 10/2026",
+            "N3.4": "Artt. 48, 49 e 52, D.Lgs. 10/2026",
+            "N3.5": "Art. 45, c. 1, lett. d) e c. 2, D.Lgs. 10/2026",
             "N4": "Artt. 37 e 38, D.Lgs. 10/2026",
-            "N5": "Art. 143, D.Lgs. 10/2026",
+            "N5": "Artt. 141 e 143-148, D.Lgs. 10/2026",
             "N6.1": "Art. 139, cc. 7-8, D.Lgs. 10/2026",
             "N6.2": "Art. 64, c. 5, D.Lgs. 10/2026",
             "N6.3": "Art. 64, c. 6, lett. a), D.Lgs. 10/2026",
             "N6.4": "Art. 64, c. 6, lett. b), D.Lgs. 10/2026",
             "N6.7": "Art. 64, c. 6, lett. c), D.Lgs. 10/2026",
-            "N6.9": "Art. 64, c. 2, D.Lgs. 10/2026",
+            "N6.9": "Art. 64, cc. 6-7, D.Lgs. 10/2026",
         }
         reference = references.get(self.l10n_it_exempt_reason)
         if not reference:

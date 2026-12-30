@@ -41,15 +41,18 @@ electronic invoice changes too.
 
 This module moves the law reference of the Italian taxes to the Testo
 Unico IVA (``RiferimentoNormativo`` of the electronic invoice): the
-article is chosen by exoneration code (``N1``, ``N3.x``, ``N4``, ``N5``,
-``N6.1``-``N6.4``, ``N6.7``, ``N6.9``), and the reference used until
-2026 is kept in a field of the tax, so the documents dated up to
-31/12/2026 keep citing the previous decree.
+article is chosen by exoneration code (``N1``, ``N3.1``-``N3.5``,
+``N4``, ``N5``, ``N6.1``-``N6.4``, ``N6.7``, ``N6.9``), and the
+reference used until 2026 is kept in a field of the tax, so the
+documents dated up to 31/12/2026 keep citing the previous decree. The
+codes covering more than one article (``N3.2``, ``N3.4``, ``N4``,
+``N5``) cite all the articles of the code, because the operation
+determines the article among them.
 
-``N2.1``, ``N2.2`` and ``N7`` are left to the user: their Testo Unico
-IVA article depends on the operation, so it cannot be chosen from the
-code. The codes ``N6.5``, ``N6.6`` and ``N6.8`` are still in the 1.10
-specifications, so their article has to be set on the tax too.
+``N2.1``, ``N2.2``, ``N3.6`` and ``N7`` are left to the user: their
+Testo Unico IVA article depends on the operation, so it cannot be chosen
+from the code. The codes ``N6.5``, ``N6.6`` and ``N6.8`` are still in
+the 1.10 specifications, so their article has to be set on the tax too.
 
 The tax data is updated once, when the module is installed and when the
 Italian chart of accounts is loaded: the reference is not computed when
@@ -83,15 +86,17 @@ riportato in fattura.
 Questo modulo sposta il riferimento normativo delle imposte italiane sul
 Testo Unico IVA (elemento ``RiferimentoNormativo`` della fattura
 elettronica): l'articolo viene scelto in base al codice di esenzione
-(``N1``, ``N3.x``, ``N4``, ``N5``, ``N6.1``-``N6.4``, ``N6.7``,
+(``N1``, ``N3.1``-``N3.5``, ``N4``, ``N5``, ``N6.1``-``N6.4``, ``N6.7``,
 ``N6.9``) e il riferimento usato fino al 2026 viene conservato in un
 campo dell'imposta, così i documenti datati fino al 31/12/2026
-continuano a citare il decreto precedente.
+continuano a citare il decreto precedente. I codici che coprono più
+articoli (``N3.2``, ``N3.4``, ``N4``, ``N5``) citano tutti gli articoli
+del codice, perché è l'operazione a determinare l'articolo applicabile.
 
-``N2.1``, ``N2.2`` e ``N7`` sono lasciate all'utente: il loro articolo
-del Testo Unico IVA dipende dall'operazione, quindi non può essere
-scelto dal codice. I codici ``N6.5``, ``N6.6`` e ``N6.8`` sono ancora
-nelle specifiche 1.10, quindi anche il loro articolo va impostato
+``N2.1``, ``N2.2``, ``N3.6`` e ``N7`` sono lasciate all'utente: il loro
+articolo del Testo Unico IVA dipende dall'operazione, quindi non può
+essere scelto dal codice. I codici ``N6.5``, ``N6.6`` e ``N6.8`` sono
+ancora nelle specifiche 1.10, quindi anche il loro articolo va impostato
 sull'imposta.
 
 I dati delle imposte vengono aggiornati una sola volta,
@@ -133,9 +138,9 @@ decree replaced by the Testo Unico IVA is updated, and the previous
 wording is copied in the *Law Reference until 2026* field of the tax.
 
 The references are defined in ``models/account_tax.py``
-(``TU_IVA_REFERENCES``). The same update runs when the Italian chart of
-accounts is loaded, so the taxes of a company whose chart is created
-after the installation are updated too.
+(``_l10n_it_tu_iva_get_tu_iva_reference``). The same update runs when
+the Italian chart of accounts is loaded, so the taxes of a company whose
+chart is created after the installation are updated too.
 
 The article is taken from the exoneration code of the tax, so the update
 does not depend on how the current wording is written; the sale and
@@ -159,25 +164,27 @@ empty field.
 A reference narrowed to a sub-clause of an article is replaced by the
 article of its exoneration code: the sub-clause is what the *Law
 Reference until 2026* field keeps, and the new reference can be refined
-on the tax. ``N4`` cites both art. 37 and art. 38, because the operation
-determines the article.
+on the tax. The codes covering more than one article (``N3.2``,
+``N3.4``, ``N4``, ``N5``) cite all the articles of the code, because the
+operation determines the article among them.
 
-``N2.1``, ``N2.2`` and ``N7`` are not mapped, because the Testo Unico
-IVA article depends on the specific operation: the technical
+``N2.1``, ``N2.2``, ``N3.6`` and ``N7`` are not mapped, because the
+Testo Unico IVA article depends on the specific operation: the technical
 specifications v1.10 cite several articles (``N2.1``: art. 2, c. 1, art.
-15, artt. 17-20, art. 22; ``N7``: art. 23 and artt. 149-151) or none
-(``N2.2``, "other non-subject cases"). Set the article of each operation
-in the law reference of the tax. Copy the wording used before 2027 into
-the *Law Reference until 2026* field first, otherwise the documents
-dated up to 2026 cite the new article too. The taxes created by the user
-are configured the same way: the module never guesses an article for a
-wording it does not know. The codes ``N6.5``, ``N6.6`` and ``N6.8`` are
-still in the 1.10 specifications, so a tax that uses them has to be
-checked and given its reference: the module does not decide whether the
-operation still applies. Until the article is set, such a tax keeps
-citing the D.P.R. 633/1972 on the documents dated 2027. The articles of
-the other codes are the general reference of each code: verify the comma
-or the letter of the operation on the tax.
+15, artt. 17-20, art. 22; ``N3.6``: for example artt. 51 and 53; ``N7``:
+art. 23 and artt. 149-151) or none (``N2.2``, "other non-subject
+cases"). Set the article of each operation in the law reference of the
+tax. Copy the wording used before 2027 into the *Law Reference until
+2026* field first, otherwise the documents dated up to 2026 cite the new
+article too. The taxes created by the user are configured the same way:
+the module never guesses an article for an unmapped code. The codes
+``N6.5``, ``N6.6`` and ``N6.8`` are still in the 1.10 specifications, so
+a tax that uses them has to be checked and given its reference: the
+module does not decide whether the operation still applies. Until the
+article is set, such a tax keeps citing the D.P.R. 633/1972 on the
+documents dated 2027. The articles of the other codes are the general
+reference of each code: verify the comma or the letter of the operation
+on the tax.
 
 The law reference of the tax is written in the electronic invoice as
 latin-1 and up to 100 characters: ``l10n_it_edi`` replaces the other
@@ -201,7 +208,7 @@ the document and on the document with the tax: the modules that print
 the tax in a legal report use it instead of the name of the tax.
 
 The citations of the notes of the Italian fiscal positions are
-translated too (``TU_IVA_NOTE_REFERENCES``), when the PDF is printed: a
+translated too (``models/account_move.py``), when the PDF is printed: a
 note edited by the user, or translated into a language whose wording
 this module does not ship, is printed as it is. The notes are translated
 data shipped by ``l10n_it``, so they are not updated in the database and
@@ -215,10 +222,10 @@ dicitura precedente viene copiata nel campo *Law Reference until 2026*
 dell'imposta.
 
 I riferimenti sono definiti in ``models/account_tax.py``
-(``TU_IVA_REFERENCES``). Lo stesso aggiornamento viene eseguito al
-caricamento del piano dei conti italiano, quindi vengono aggiornate
-anche le imposte di un'azienda il cui piano dei conti viene creato dopo
-l'installazione.
+(``_l10n_it_tu_iva_get_tu_iva_reference``). Lo stesso aggiornamento
+viene eseguito al caricamento del piano dei conti italiano, quindi
+vengono aggiornate anche le imposte di un'azienda il cui piano dei conti
+viene creato dopo l'installazione.
 
 L'articolo viene ricavato dal codice di esonero dell'imposta, quindi
 l'aggiornamento non dipende da come è scritta la dicitura corrente; le
@@ -244,26 +251,28 @@ viene creata di nuovo, con il campo vuoto.
 Un riferimento limitato a un comma o a una lettera di un articolo viene
 sostituito dall'articolo del codice di esonero: la dicitura più stretta
 resta nel campo *Law Reference until 2026* e il nuovo riferimento può
-essere precisato sull'imposta. ``N4`` cita sia l'art. 37 sia l'art. 38,
-perché l'articolo dipende dall'operazione.
+essere precisato sull'imposta. I codici che coprono più articoli
+(``N3.2``, ``N3.4``, ``N4``, ``N5``) citano tutti gli articoli del
+codice, perché è l'operazione a determinare l'articolo applicabile.
 
-``N2.1``, ``N2.2`` e ``N7`` non sono mappati, perché l'articolo del
-Testo Unico IVA dipende dall'operazione specifica: le specifiche
-tecniche v1.10 citano più articoli (``N2.1``: art. 2, c. 1, art. 15,
-artt. 17-20, art. 22; ``N7``: art. 23 e artt. 149-151) oppure nessuno
-(``N2.2``, "altri casi" di non soggezione). L'articolo della singola
-operazione va impostato nel riferimento normativo dell'imposta: copiare
-prima la dicitura usata fino al 2026 nel campo *Law Reference until
-2026*, altrimenti anche i documenti datati fino al 2026 citano il nuovo
-articolo. Le imposte create dall'utente si configurano allo stesso modo:
-il modulo non indovina mai un articolo per una dicitura che non conosce.
-I codici ``N6.5``, ``N6.6`` e ``N6.8`` sono ancora nelle specifiche
-1.10, quindi un'imposta che li usa va verificata e le va assegnato il
-riferimento: il modulo non decide se l'operazione si applica ancora.
-Finché l'articolo non viene impostato, un'imposta di questo tipo
-continua a citare il D.P.R. 633/1972 nei documenti datati 2027. Gli
-articoli degli altri codici sono il riferimento generale di ogni codice:
-verificare sull'imposta il comma o la lettera dell'operazione.
+``N2.1``, ``N2.2``, ``N3.6`` e ``N7`` non sono mappati, perché
+l'articolo del Testo Unico IVA dipende dall'operazione specifica: le
+specifiche tecniche v1.10 citano più articoli (``N2.1``: art. 2, c. 1,
+art. 15, artt. 17-20, art. 22; ``N3.6``: ad esempio artt. 51 e 53;
+``N7``: art. 23 e artt. 149-151) oppure nessuno (``N2.2``, "altri casi"
+di non soggezione). L'articolo della singola operazione va impostato nel
+riferimento normativo dell'imposta: copiare prima la dicitura usata fino
+al 2026 nel campo *Law Reference until 2026*, altrimenti anche i
+documenti datati fino al 2026 citano il nuovo articolo. Le imposte
+create dall'utente si configurano allo stesso modo: il modulo non
+indovina mai un articolo per un codice non mappato. I codici ``N6.5``,
+``N6.6`` e ``N6.8`` sono ancora nelle specifiche 1.10, quindi un'imposta
+che li usa va verificata e le va assegnato il riferimento: il modulo non
+decide se l'operazione si applica ancora. Finché l'articolo non viene
+impostato, un'imposta di questo tipo continua a citare il D.P.R.
+633/1972 nei documenti datati 2027. Gli articoli degli altri codici sono
+il riferimento generale di ogni codice: verificare sull'imposta il comma
+o la lettera dell'operazione.
 
 Il riferimento normativo dell'imposta viene scritto nella fattura
 elettronica in latin-1 e per un massimo di 100 caratteri:
@@ -290,7 +299,7 @@ in un registro o in una liquidazione lo usano al posto del nome
 dell'imposta.
 
 Vengono tradotti anche i riferimenti delle note delle posizioni fiscali
-italiane (``TU_IVA_NOTE_REFERENCES``), al momento della stampa del PDF:
+italiane (``models/account_move.py``), al momento della stampa del PDF:
 una nota modificata dall'utente, o tradotta in una lingua di cui il
 modulo non fornisce la dicitura, viene stampata invariata. Le note sono
 dati tradotti forniti da ``l10n_it``, quindi non vengono aggiornate nel
