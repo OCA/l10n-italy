@@ -45,10 +45,7 @@ class AccountMove(models.Model):
     @api.onchange("l10n_it_edi_doi_ids")
     def _onchange_l10n_it_edi_doi_ids(self):
         """Sync the first declaration with the standard field."""
-        if self.l10n_it_edi_doi_ids:
-            self.l10n_it_edi_doi_id = self.l10n_it_edi_doi_ids[0].declaration_id
-        else:
-            self.l10n_it_edi_doi_id = False
+        self.l10n_it_edi_doi_id = self.l10n_it_edi_doi_ids[:1].declaration_id
 
     @api.depends("move_type")
     def _compute_l10n_it_edi_doi_type(self):
